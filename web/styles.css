@@ -351,3 +351,11 @@ table.ai-table th {
   .cell .num { font-size: 0.5rem; }
   .button-row button { font-size: 0.85rem; padding: 0.4rem 0.6rem; }
 }
+
+.puzzle-note {
+  margin: 0.75rem 1rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--ink);
+  font-size: 0.9rem;
+  font-style: italic;
+}

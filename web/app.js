@@ -16,7 +16,8 @@
     btnCheckWord: document.getElementById("btn-check-word"),
     btnRevealWord: document.getElementById("btn-reveal-word"),
     btnCheckPuzzle: document.getElementById("btn-check-puzzle"),
-    btnClear: document.getElementById("btn-clear")
+    btnClear: document.getElementById("btn-clear"),
+    puzzleNote: document.getElementById("puzzle-note")
   };
 
   var state = null;
@@ -63,47 +64,120 @@
 
   // ---------- Loading ----------
 
-  function loadIndex() {
-    fetch("puzzles/index.json")
+  // Two indexes: puzzles/index.json holds the final puzzles (written by
+  // `run.py final`, which overwrites it), puzzles/training/index.json holds
+  // training-round puzzles (curated by hand, never touched by `final`).
+  // Either may be missing or empty; only both failing is an error.
+  var FINAL_GROUP = "Final puzzles";
+  var INDEXES = [
+    { url: "puzzles/index.json", group: FINAL_GROUP },
+    { url: "puzzles/training/index.json", group: "Training rounds" }
+  ];
+
+  function fetchIndex(spec) {
+    return fetch(spec.url)
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
       .then(function (list) {
-        if (!Array.isArray(list) || list.length === 0) {
-          throw new Error("empty index");
-        }
-        populatePuzzlePicker(list);
-        var first = list.slice().sort(function (a, b) {
-          return (a.news_date < b.news_date) ? 1 : -1;
-        })[0];
-        els.puzzleSelect.value = first.file;
-        loadPuzzle(first.file);
+        if (!Array.isArray(list)) throw new Error("index is not a list");
+        return list.filter(function (e) { return e && typeof e.file === "string"; })
+          .map(function (e) {
+            return {
+              file: e.file,
+              puzzle_id: String(e.puzzle_id || ""),
+              news_date: String(e.news_date || ""),
+              group: typeof e.group === "string" && e.group ? e.group : spec.group,
+              label: typeof e.label === "string" ? e.label : ""
+            };
+          });
       })
       .catch(function (err) {
-        console.error(err);
-        showError("We couldn't load the puzzle list (web/puzzles/index.json). Please check back later.");
+        console.error(spec.url, err);
+        return null;
       });
   }
 
-  function populatePuzzlePicker(list) {
-    var sorted = list.slice().sort(function (a, b) {
-      return (a.news_date < b.news_date) ? 1 : -1;
+  function loadIndex() {
+    Promise.all(INDEXES.map(fetchIndex)).then(function (lists) {
+      if (lists.every(function (l) { return l === null; })) {
+        showError("We couldn't load the puzzle list (web/puzzles/index.json). Please check back later.");
+        return;
+      }
+      var entries = [];
+      lists.forEach(function (l) { if (l) entries = entries.concat(l); });
+      var first = populatePuzzlePicker(entries);
+      if (!first) {
+        showError("No puzzles are published yet. Please check back later.");
+        return;
+      }
+      els.puzzleSelect.value = first.file;
+      loadPuzzle(first.file);
+    });
+  }
+
+  function byDateDesc(a, b) {
+    if (a.news_date === b.news_date) return a.file < b.file ? 1 : -1;
+    return a.news_date < b.news_date ? 1 : -1;
+  }
+
+  // Builds one <optgroup> per group (finals first, then the rest in index
+  // order). An empty finals group shows a disabled "coming soon" option.
+  // Returns the entry to open first: the newest final, else the newest
+  // puzzle of the first non-empty group.
+  function populatePuzzlePicker(entries) {
+    var groups = [FINAL_GROUP];
+    entries.forEach(function (e) {
+      if (groups.indexOf(e.group) === -1) groups.push(e.group);
     });
     els.puzzleSelect.innerHTML = "";
-    sorted.forEach(function (entry) {
-      var opt = document.createElement("option");
-      opt.value = entry.file;
-      opt.textContent = entry.news_date + " — " + entry.puzzle_id;
-      els.puzzleSelect.appendChild(opt);
+    var first = null;
+    groups.forEach(function (g) {
+      var members = entries.filter(function (e) { return e.group === g; });
+      if (g === FINAL_GROUP) members.sort(byDateDesc);
+      var og = document.createElement("optgroup");
+      og.label = g;
+      if (!members.length) {
+        var none = document.createElement("option");
+        none.disabled = true;
+        none.value = "";
+        none.textContent = "Coming soon";
+        og.appendChild(none);
+      }
+      members.forEach(function (entry) {
+        var opt = document.createElement("option");
+        opt.value = entry.file;
+        opt.textContent = entry.label || (entry.news_date + " — " + entry.puzzle_id);
+        og.appendChild(opt);
+        if (!first) first = entry;
+      });
+      els.puzzleSelect.appendChild(og);
     });
+    if (first && first.group !== FINAL_GROUP) {
+      var training = entries.filter(function (e) { return e.group === first.group; });
+      first = training.slice().sort(byDateDesc)[0];
+    }
     els.puzzleSelect.onchange = function () {
-      loadPuzzle(els.puzzleSelect.value);
+      if (els.puzzleSelect.value) loadPuzzle(els.puzzleSelect.value);
     };
+    return first;
+  }
+
+  var TRAINING_NOTE = "Training-round puzzle: made while the creator was still learning. " +
+    "Some contain creator bugs that were fixed before the final run (e.g. a truncated answer).";
+
+  function showPuzzleNote(file) {
+    if (!els.puzzleNote) return;
+    var opt = els.puzzleSelect.querySelector('option[value="' + (window.CSS && CSS.escape ? CSS.escape(file) : file) + '"]');
+    var group = opt && opt.parentNode && opt.parentNode.label;
+    els.puzzleNote.textContent = group && group !== FINAL_GROUP ? TRAINING_NOTE : "";
+    els.puzzleNote.hidden = !els.puzzleNote.textContent;
   }
 
   function loadPuzzle(file) {
     clearError();
+    showPuzzleNote(file);
     els.solvedBanner.hidden = true;
     stopTimer();
     fetch("puzzles/" + file)
