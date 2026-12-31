@@ -162,9 +162,15 @@ class GuardianClient:
         total_pages: int | None = None
         while total_pages is None or page <= total_pages:
             cache_file = day_cache_dir / f"page-{page}.json"
+            data = None
             if cache_file.exists() and not refresh:
-                data = json.loads(cache_file.read_text(encoding="utf-8"))
-            else:
+                try:
+                    data = json.loads(cache_file.read_text(encoding="utf-8"))
+                    if not isinstance(data, dict) or "response" not in data:
+                        data = None
+                except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+                    data = None
+            if data is None:
                 data = self._request(
                     {
                         "from-date": from_date.isoformat(),

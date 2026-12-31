@@ -11,7 +11,7 @@ from engine.llm.client import (
     wrap_untrusted,
 )
 from engine.llm.config import MODELS
-from engine.llm.errors import RateLimited
+from engine.llm.errors import RateLimited, ServiceUnavailable
 from tests.llm.conftest import gemini_ok_response, groq_ok_response, read_jsonl
 
 
@@ -115,6 +115,31 @@ def test_daily_quota_exhaustion_with_no_fallback_raises_quota_exhausted():
         call_llm("creator_bulk", "sys", "hi")
     assert excinfo.value.model == primary.model_id
     assert excinfo.value.resets_at is not None
+
+
+def test_503_storm_on_primary_falls_back_to_fallback_model(monkeypatch):
+    primary = MODELS["gemini-3.8-flash"]
+    fallback = MODELS["gemini-4-hydrogen"]
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        if primary.model_id in url:
+            return httpx.Response(503, json={})
+        assert fallback.model_id in url
+        return gemini_ok_response("fallback saved the day")
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    result = call_llm("creator_polish", "sys", "hi")
+    assert result.text == "fallback saved the day"
+    assert result.model == fallback.model_id
+
+
+def test_503_storm_with_no_fallback_configured_raises_service_unavailable(monkeypatch):
+    def fake_post(url, json=None, headers=None, timeout=None):
+        return httpx.Response(503, json={})
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    with pytest.raises(ServiceUnavailable):
+        call_llm("creator_bulk", "sys", "hi")
 
 
 def test_invalid_json_is_retried_same_seed_then_succeeds(monkeypatch):

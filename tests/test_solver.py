@@ -62,6 +62,26 @@ def test_solver_respects_topic_limits():
     assert 1 <= counts.get("entertainment", 0) <= 2
 
 
+def test_no_shared_letters_fails_fast_within_time_budget():
+    # Every word uses a disjoint alphabet subset, so no two can ever cross;
+    # only the first word placed has any chance, the rest never fit.
+    candidates = [
+        Candidate(answer="ABC"),
+        Candidate(answer="DEF"),
+        Candidate(answer="GHI"),
+        Candidate(answer="JKL"),
+        Candidate(answer="MNO"),
+        Candidate(answer="PQR"),
+        Candidate(answer="STU"),
+        Candidate(answer="VWX"),
+    ]
+    start = time.monotonic()
+    result = solve_grid(candidates, seed=1, restarts=50, time_budget=2.0)
+    elapsed = time.monotonic() - start
+    assert result is None
+    assert elapsed < 2.5
+
+
 def test_solver_success_rate_over_fifty_draws():
     successes = 0
     trials = 50

@@ -48,10 +48,17 @@ def _path(key: str) -> Path:
 
 
 def load(key: str) -> dict | None:
+    """Returns the cached entry, or None on a cache miss -- including a
+    corrupt or unreadable cache file, which is treated as a miss (the
+    caller re-fetches live) rather than crashing the whole run."""
     path = _path(key)
     if not path.exists():
         return None
-    return json.loads(path.read_text(encoding="utf-8"))
+    try:
+        raw = path.read_text(encoding="utf-8")
+        return json.loads(raw)
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+        return None
 
 
 def save(
