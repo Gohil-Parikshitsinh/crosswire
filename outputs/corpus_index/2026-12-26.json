@@ -1,0 +1,727 @@
+{
+  "date": "2026-12-26",
+  "corpus_sha256": "73588d7a5e8573d6ba3cdf960a88ecfec1d79063d10d87bf44d4a9f3d2164ae2",
+  "fetched_at": "2026-12-31T08:41:20.555107+00:00",
+  "articles": [
+    {
+      "id": "australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks",
+      "title": "Electrolux Australia suspends online payments after potential breach detected on five websites",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 497
+    },
+    {
+      "id": "australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
+      "title": "Iran designates Australian navy as terrorist organisation in political retaliation ",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 618
+    },
+    {
+      "id": "australia-news/2026/dec/26/more-wild-weather-on-way-for-australias-south-east-as-queensland-braces-for-cyclone",
+      "title": "More wild weather on way for Australia’s south-east as Queensland braces for cyclone ",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/26/more-wild-weather-on-way-for-australias-south-east-as-queensland-braces-for-cyclone",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 371
+    },
+    {
+      "id": "books/2026/dec/26/english-town-cirencester-two-new-romance-bookshops",
+      "title": "‘We all need a bit more love in this world’: the English town home to two new romance bookshops",
+      "url": "https://www.theguardian.com/books/2026/dec/26/english-town-cirencester-two-new-romance-bookshops",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "books",
+      "word_count": 891
+    },
+    {
+      "id": "business/2026/dec/26/ai-crash-el-nino-threats-global-economy-2027",
+      "title": "From AI crash to El Niño: five threats to the global economy in 2027",
+      "url": "https://www.theguardian.com/business/2026/dec/26/ai-crash-el-nino-threats-global-economy-2027",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 1295
+    },
+    {
+      "id": "business/2026/dec/26/drugs-britain-economy-burnham-10-year-plan",
+      "title": "Drugs are a drain on Britain’s economy. Politicians must tackle the issue head on ",
+      "url": "https://www.theguardian.com/business/2026/dec/26/drugs-britain-economy-burnham-10-year-plan",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 969
+    },
+    {
+      "id": "business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
+      "title": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
+      "url": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 1129
+    },
+    {
+      "id": "business/2026/dec/26/fewer-shoppers-expected-on-uk-high-streets-for-boxing-day-sales-as-households-squeezed",
+      "title": "Fewer shoppers expected on UK high streets for Boxing Day sales as households squeezed",
+      "url": "https://www.theguardian.com/business/2026/dec/26/fewer-shoppers-expected-on-uk-high-streets-for-boxing-day-sales-as-households-squeezed",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 680
+    },
+    {
+      "id": "business/2026/dec/26/pickle-juice-brine-soft-drinks-christmas",
+      "title": "Pass the brine! Pickle juice drinks prove popular this Christmas",
+      "url": "https://www.theguardian.com/business/2026/dec/26/pickle-juice-brine-soft-drinks-christmas",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 561
+    },
+    {
+      "id": "culture/2026/dec/22/dont-listen-to-us-these-are-your-favourite-films-music-and-tv-of-2026",
+      "title": "The Guide #275: Don’t listen to us – these are your favourite films, music and TV of 2026",
+      "url": "https://www.theguardian.com/culture/2026/dec/22/dont-listen-to-us-these-are-your-favourite-films-music-and-tv-of-2026",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
+      "word_count": 785
+    },
+    {
+      "id": "culture/2026/dec/26/best-songs-2026-you-might-not-have-heard",
+      "title": "The best songs of 2026 … you might not have heard",
+      "url": "https://www.theguardian.com/culture/2026/dec/26/best-songs-2026-you-might-not-have-heard",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
+      "word_count": 1564
+    },
+    {
+      "id": "culture/2026/dec/26/jumanji-making-wallace-hokusai-gromit-your-complete-entertainment-guide-to-the-week-ahead",
+      "title": "From Jumanji to The Traitors: your complete entertainment guide to the week ahead",
+      "url": "https://www.theguardian.com/culture/2026/dec/26/jumanji-making-wallace-hokusai-gromit-your-complete-entertainment-guide-to-the-week-ahead",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
+      "word_count": 1523
+    },
+    {
+      "id": "environment/2026/dec/26/country-diary-heres-a-local-speciality-christmas-pudding-in-rock-form",
+      "title": "Country diary: Here’s a local speciality – Christmas pudding in rock form",
+      "url": "https://www.theguardian.com/environment/2026/dec/26/country-diary-heres-a-local-speciality-christmas-pudding-in-rock-form",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
+      "word_count": 382
+    },
+    {
+      "id": "environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru",
+      "title": "Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70",
+      "url": "https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
+      "word_count": 427
+    },
+    {
+      "id": "environment/2026/dec/26/el-nino-climate-crisis",
+      "title": "Effects of ‘Godzilla’ El Niño could revive US interest in climate crisis, experts say",
+      "url": "https://www.theguardian.com/environment/2026/dec/26/el-nino-climate-crisis",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
+      "word_count": 1033
+    },
+    {
+      "id": "film/2026/dec/26/films-tv-for-christmas-holiday-best-2026-family-favourites-classics",
+      "title": "The ultimate slobbing-out guide: 40 old and new films and TV shows to binge on",
+      "url": "https://www.theguardian.com/film/2026/dec/26/films-tv-for-christmas-holiday-best-2026-family-favourites-classics",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "film",
+      "word_count": 2413
+    },
+    {
+      "id": "food/2026/dec/26/how-to-turn-leftover-turkey-into-a-lip-smacking-curry-recipe",
+      "title": "How to turn leftover turkey into a lip-smacking curry – recipe",
+      "url": "https://www.theguardian.com/food/2026/dec/26/how-to-turn-leftover-turkey-into-a-lip-smacking-curry-recipe",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "food",
+      "word_count": 514
+    },
+    {
+      "id": "food/2026/dec/26/roast-potato-stir-fry-curry-spiced-roast-potato-and-turkey-biryani-recipes-maunika-gowardhan",
+      "title": "Indian-style Christmas leftovers: Maunika Gowardhan’s recipes for roast potato and spinach stir-fry, turkey biryani and curried garlic roast spuds",
+      "url": "https://www.theguardian.com/food/2026/dec/26/roast-potato-stir-fry-curry-spiced-roast-potato-and-turkey-biryani-recipes-maunika-gowardhan",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "food",
+      "word_count": 915
+    },
+    {
+      "id": "food/2026/dec/26/the-art-of-the-perfect-christmas-leftovers-sandwich",
+      "title": "The art of the perfect Christmas leftovers sandwich",
+      "url": "https://www.theguardian.com/food/2026/dec/26/the-art-of-the-perfect-christmas-leftovers-sandwich",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "food",
+      "word_count": 579
+    },
+    {
+      "id": "football/2026/dec/25/de-zerbi-says-tottenham-must-spend-in-january-to-keep-up-with-competition",
+      "title": "De Zerbi says Tottenham must spend in January to keep up with competition",
+      "url": "https://www.theguardian.com/football/2026/dec/25/de-zerbi-says-tottenham-must-spend-in-january-to-keep-up-with-competition",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 897
+    },
+    {
+      "id": "football/2026/dec/25/united-in-struggle-how-lausanne-another-ineos-club-also-sit-rock-bottom",
+      "title": "United in struggle: how Lausanne, another Ineos club, also sit rock bottom",
+      "url": "https://www.theguardian.com/football/2026/dec/25/united-in-struggle-how-lausanne-another-ineos-club-also-sit-rock-bottom",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 1049
+    },
+    {
+      "id": "football/2026/dec/26/aston-villa-leeds-premier-league-match-report",
+      "title": "Gruev’s comedy long-range own goal sinks Leeds as Aston Villa extend unbeaten run",
+      "url": "https://www.theguardian.com/football/2026/dec/26/aston-villa-leeds-premier-league-match-report",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 700
+    },
+    {
+      "id": "football/2026/dec/26/everton-sunderland-premier-league-match-report",
+      "title": "Everton fans pile misery on Moyes as Sadiki ensures Sunderland win",
+      "url": "https://www.theguardian.com/football/2026/dec/26/everton-sunderland-premier-league-match-report",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 697
+    },
+    {
+      "id": "football/2026/dec/26/fulham-brighton-premier-league-match-report",
+      "title": "Jack Hinshelwood double keeps Brighton riding high and Fulham in tailspin",
+      "url": "https://www.theguardian.com/football/2026/dec/26/fulham-brighton-premier-league-match-report",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 1233
+    },
+    {
+      "id": "football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league",
+      "title": "Manchester United’s tussle with Forest a ‘must-win’, says Pochettino ",
+      "url": "https://www.theguardian.com/football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 432
+    },
+    {
+      "id": "football/2026/dec/26/tottenham-bournemouth-premier-league-match-report",
+      "title": "Maddison rewards tenacious Spurs and extends Bournemouth’s lean run",
+      "url": "https://www.theguardian.com/football/2026/dec/26/tottenham-bournemouth-premier-league-match-report",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 742
+    },
+    {
+      "id": "games/2026/dec/26/games-for-christmas-best-of-2026-for-family-massive-missions",
+      "title": "Massive missions and family play-alongs: 15 great games to binge on into next year",
+      "url": "https://www.theguardian.com/games/2026/dec/26/games-for-christmas-best-of-2026-for-family-massive-missions",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
+      "word_count": 973
+    },
+    {
+      "id": "global-development/2026/dec/26/women-india-tiger-safaris-guides-drivers-naturalists",
+      "title": "Guides, drivers and naturalists: the women transforming India’s tiger safaris",
+      "url": "https://www.theguardian.com/global-development/2026/dec/26/women-india-tiger-safaris-guides-drivers-naturalists",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1224
+    },
+    {
+      "id": "lifeandstyle/2026/dec/26/ava-wick-best-phone-picture-savannah-georgia",
+      "title": "‘It was 1am in Savannah, Georgia – it was almost as if the rose was greeting me’: Ava Wick’s best phone picture",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/ava-wick-best-phone-picture-savannah-georgia",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 236
+    },
+    {
+      "id": "lifeandstyle/2026/dec/26/blind-date-becca-ben",
+      "title": "Blind date: ‘I accidentally pulled a face when he mentioned a mutual acquaintance’",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/blind-date-becca-ben",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 382
+    },
+    {
+      "id": "lifeandstyle/2026/dec/26/the-party-that-went-wrong-quirky-people-and-strong-cocktails-a-terrible-mix-for-christmas-drinks",
+      "title": "The party that went wrong: quirky people and strong cocktails – a terrible mix for Christmas drinks",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/the-party-that-went-wrong-quirky-people-and-strong-cocktails-a-terrible-mix-for-christmas-drinks",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 484
+    },
+    {
+      "id": "lifeandstyle/2026/dec/26/tim-dowling-2026-in-numbers",
+      "title": "Tim Dowling’s 2026 in numbers: books read (and forgotten), sons still at home, things I didn’t fix …",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/tim-dowling-2026-in-numbers",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 738
+    },
+    {
+      "id": "lifeandstyle/2026/dec/26/what-guardian-journalists-learned-in-2026",
+      "title": "From sugar swaps to patient parenting: 13 wellness hacks that changed our lives in 2026",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/what-guardian-journalists-learned-in-2026",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 2152
+    },
+    {
+      "id": "lifeandstyle/2026/dec/26/what-links-joan-jett-and-diana-princess-of-wales-the-saturday-quiz",
+      "title": "What links Joan Jett and Diana, Princess of Wales? The Saturday quiz",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/26/what-links-joan-jett-and-diana-princess-of-wales-the-saturday-quiz",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 279
+    },
+    {
+      "id": "media/2026/dec/26/king-charles-wins-christmas-day-tv-ratings-battle",
+      "title": "King Charles wins Christmas Day TV ratings battle",
+      "url": "https://www.theguardian.com/media/2026/dec/26/king-charles-wins-christmas-day-tv-ratings-battle",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "media",
+      "word_count": 462
+    },
+    {
+      "id": "media/2026/dec/26/silver-dollar-influencers-50-plus-influencers-fashion-beauty",
+      "title": "The silver dollar: why 50-plus influencers are fashion and beauty’s hottest ticket",
+      "url": "https://www.theguardian.com/media/2026/dec/26/silver-dollar-influencers-50-plus-influencers-fashion-beauty",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "media",
+      "word_count": 630
+    },
+    {
+      "id": "politics/2026/dec/26/john-crace-2026-alternative-politics-awards",
+      "title": "Flounce of the year? Keir – it’s our 2026 alternative politics awards",
+      "url": "https://www.theguardian.com/politics/2026/dec/26/john-crace-2026-alternative-politics-awards",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "politics",
+      "word_count": 1746
+    },
+    {
+      "id": "society/2026/dec/26/here-to-meet-those-who-helped-me-rough-sleepers-tuck-in-at-streets-kitchens-festive-meal",
+      "title": "‘Here to meet those who helped me’: rough sleepers tuck in at Streets Kitchen’s festive meal",
+      "url": "https://www.theguardian.com/society/2026/dec/26/here-to-meet-those-who-helped-me-rough-sleepers-tuck-in-at-streets-kitchens-festive-meal",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "society",
+      "word_count": 807
+    },
+    {
+      "id": "society/2026/dec/26/hurricane-melissa-guardian-charity-appeal-caribbean",
+      "title": "‘My house blew into the mangrove’: rebuilding the lives torn apart by Hurricane Melissa",
+      "url": "https://www.theguardian.com/society/2026/dec/26/hurricane-melissa-guardian-charity-appeal-caribbean",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "society",
+      "word_count": 979
+    },
+    {
+      "id": "society/2026/dec/26/she-said-your-eyes-just-took-my-breath-away-the-women-groomed-by-their-female-therapists",
+      "title": "‘She said, your eyes just took my breath away’: the women ‘groomed’ by their female therapists",
+      "url": "https://www.theguardian.com/society/2026/dec/26/she-said-your-eyes-just-took-my-breath-away-the-women-groomed-by-their-female-therapists",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "society",
+      "word_count": 3184
+    },
+    {
+      "id": "society/2026/dec/26/this-is-going-to-take-longer-than-christmas-tracking-the-impact-of-burnhams-rough-sleeper-programme",
+      "title": "‘This is going to take longer than Christmas’: how homelessness charities met Burnham’s rough-sleeper challenge",
+      "url": "https://www.theguardian.com/society/2026/dec/26/this-is-going-to-take-longer-than-christmas-tracking-the-impact-of-burnhams-rough-sleeper-programme",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "society",
+      "word_count": 1674
+    },
+    {
+      "id": "society/2026/dec/26/unregulated-gambling-firms-to-be-banned-from-sponsoring-premier-league-clubs",
+      "title": "Unregulated gambling firms to be banned from sponsoring Premier League clubs",
+      "url": "https://www.theguardian.com/society/2026/dec/26/unregulated-gambling-firms-to-be-banned-from-sponsoring-premier-league-clubs",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 543
+    },
+    {
+      "id": "society/2026/dec/26/water-infrastructure-upgrade-delays-holding-up-67000-new-homes-england-survey-finds",
+      "title": "Water upgrade delays holding up 67,000 new homes in England and Wales, survey finds",
+      "url": "https://www.theguardian.com/society/2026/dec/26/water-infrastructure-upgrade-delays-holding-up-67000-new-homes-england-survey-finds",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "society",
+      "word_count": 515
+    },
+    {
+      "id": "sport/2026/dec/26/england-seize-upper-hand-against-south-africa-in-second-test-despite-bavuma-defiance",
+      "title": "England seize upper hand against South Africa in second Test despite Bavuma defiance",
+      "url": "https://www.theguardian.com/sport/2026/dec/26/england-seize-upper-hand-against-south-africa-in-second-test-despite-bavuma-defiance",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "cricket",
+      "word_count": 841
+    },
+    {
+      "id": "sport/2026/dec/26/ground-staff-remove-boundary-stakes-injury-england-captain-joe-root-south-africa-cricket-second-test",
+      "title": "Ground staff remove boundary stakes after injury to England captain Joe Root",
+      "url": "https://www.theguardian.com/sport/2026/dec/26/ground-staff-remove-boundary-stakes-injury-england-captain-joe-root-south-africa-cricket-second-test",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "cricket",
+      "word_count": 438
+    },
+    {
+      "id": "sport/2026/dec/26/lulamba-serious-gold-cup-statement-outstanding-king-george-vi-chase-win-horse-racing-tips",
+      "title": "Lulamba makes serious Gold Cup statement with outstanding King George win",
+      "url": "https://www.theguardian.com/sport/2026/dec/26/lulamba-serious-gold-cup-statement-outstanding-king-george-vi-chase-win-horse-racing-tips",
+      "date": "2026-12-26",
+      "topic": "sports",
+      "subtopic": "other_sport",
+      "word_count": 963
+    },
+    {
+      "id": "technology/2026/dec/26/artificial-intelligence-economy",
+      "title": "AI is everywhere. Why aren’t more businesses embracing it? ",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/artificial-intelligence-economy",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "tech",
+      "word_count": 1460
+    },
+    {
+      "id": "technology/2026/dec/26/tech-bros-buying-their-way-into-fashion-film-silicon-valley",
+      "title": "Cash for cachet: tech bros are buying their way into fashion and film",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/tech-bros-buying-their-way-into-fashion-film-silicon-valley",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "tech",
+      "word_count": 1129
+    },
+    {
+      "id": "technology/2026/dec/26/the-year-the-big-tech-backlash-got-real",
+      "title": "The year the big tech backlash got real",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/the-year-the-big-tech-backlash-got-real",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "tech",
+      "word_count": 1200
+    },
+    {
+      "id": "technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+      "title": "Western public opinion towards AI defined by distrust, survey finds",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "tech",
+      "word_count": 599
+    },
+    {
+      "id": "thefilter-us/2026/dec/26/best-hot-chocolate",
+      "title": "‘The most posh’: we tested three hot chocolates – and Starbucks did not win",
+      "url": "https://www.theguardian.com/thefilter-us/2026/dec/26/best-hot-chocolate",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "thefilter-us",
+      "word_count": 849
+    },
+    {
+      "id": "thefilter/2026/dec/27/best-picky-bits-snacks-twixmas-feast",
+      "title": "‘Don’t knock it until you’ve tried it’: the best picky bits for a lazy but chic Twixmas feast",
+      "url": "https://www.theguardian.com/thefilter/2026/dec/27/best-picky-bits-snacks-twixmas-feast",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "thefilter",
+      "word_count": 687
+    },
+    {
+      "id": "travel/2026/dec/26/readers-best-uk-winter-walks-travel",
+      "title": "‘Sweeping views across rugged fells and a shimmering lake’: readers’ favourite UK winter walks",
+      "url": "https://www.theguardian.com/travel/2026/dec/26/readers-best-uk-winter-walks-travel",
+      "date": "2026-12-26",
+      "topic": "other",
+      "subtopic": "travel",
+      "word_count": 1193
+    },
+    {
+      "id": "tv-and-radio/2026/dec/25/amandaland-the-ghost-of-christmas-past-review-a-perfectly-curled-ribbon-of-festive-ridiculousness",
+      "title": "Amandaland: The Ghost of Christmas Past review – a perfectly curled ribbon of festive ridiculousness",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/amandaland-the-ghost-of-christmas-past-review-a-perfectly-curled-ribbon-of-festive-ridiculousness",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 784
+    },
+    {
+      "id": "tv-and-radio/2026/dec/25/call-the-midwife-sisters-in-arms-review-bbc",
+      "title": "Call the Midwife: Sisters in Arms review – the TV equivalent of swapping turkey for trout ",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/call-the-midwife-sisters-in-arms-review-bbc",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 828
+    },
+    {
+      "id": "tv-and-radio/2026/dec/26/boxing-day-tv-david-suchet-stars-in-the-fun-ludwig-christmas-special",
+      "title": "Boxing Day TV: David Suchet stars in the fun Ludwig Christmas special",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/boxing-day-tv-david-suchet-stars-in-the-fun-ludwig-christmas-special",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 657
+    },
+    {
+      "id": "tv-and-radio/2026/dec/26/the-lowdown-review-can-someone-please-shower-ethan-hawke-with-all-the-awards",
+      "title": "The Lowdown review – can someone please shower Ethan Hawke with all the awards?",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/the-lowdown-review-can-someone-please-shower-ethan-hawke-with-all-the-awards",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 752
+    },
+    {
+      "id": "tv-and-radio/2026/dec/26/the-trust-review-netflix-idris-elba-king-charles-brilliant-chemistry",
+      "title": "The Trust review – longtime friends Idris Elba and King Charles have brilliant chemistry",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/the-trust-review-netflix-idris-elba-king-charles-brilliant-chemistry",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 864
+    },
+    {
+      "id": "uk-news/2026/dec/26/astronomers-stargazers-dark-sky-reserve-scottish-highlands",
+      "title": "‘Darkest accessible skies in Europe’: astronomers back reserve in Scottish Highlands",
+      "url": "https://www.theguardian.com/uk-news/2026/dec/26/astronomers-stargazers-dark-sky-reserve-scottish-highlands",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 738
+    },
+    {
+      "id": "uk-news/2026/dec/26/campaigners-government-manifesto-promise-ban-trail-hunting",
+      "title": "Campaigners urge government to fulfil manifesto promise to ban trail hunting in UK",
+      "url": "https://www.theguardian.com/uk-news/2026/dec/26/campaigners-government-manifesto-promise-ban-trail-hunting",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 802
+    },
+    {
+      "id": "uk-news/2026/dec/26/heavy-rain-forecast-weather-boxing-day-one-of-warmest-christmas-days-on-record",
+      "title": "Flood warnings announced after one of UK’s warmest Christmas Days on record",
+      "url": "https://www.theguardian.com/uk-news/2026/dec/26/heavy-rain-forecast-weather-boxing-day-one-of-warmest-christmas-days-on-record",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 505
+    },
+    {
+      "id": "uk-news/2026/dec/26/labour-mps-fear-ministers-running-out-of-time-to-ban-trail-hunting",
+      "title": "Labour MPs fear ministers running out of time to ban trail hunting",
+      "url": "https://www.theguardian.com/uk-news/2026/dec/26/labour-mps-fear-ministers-running-out-of-time-to-ban-trail-hunting",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 488
+    },
+    {
+      "id": "uk-news/2026/dec/26/police-investigate-nine-new-allegations-against-rapist-and-murderer-simon-levy",
+      "title": "Police investigate nine new allegations against rapist and murderer Simon Levy",
+      "url": "https://www.theguardian.com/uk-news/2026/dec/26/police-investigate-nine-new-allegations-against-rapist-and-murderer-simon-levy",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 494
+    },
+    {
+      "id": "uk-news/2026/dec/26/shabana-mahmood-immigration-uk-europe-chaity",
+      "title": "UK warned immigration overhaul will leave country ‘out of step’ with Europe",
+      "url": "https://www.theguardian.com/uk-news/2026/dec/26/shabana-mahmood-immigration-uk-europe-chaity",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 617
+    },
+    {
+      "id": "us-news/2026/dec/25/new-york-kathy-hochul-datacenters",
+      "title": "New York governor extends moratorium on datacenters until end of 2027",
+      "url": "https://www.theguardian.com/us-news/2026/dec/25/new-york-kathy-hochul-datacenters",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 449
+    },
+    {
+      "id": "us-news/2026/dec/25/oregon-police-shooting",
+      "title": "‘Kept in the dark’: family of woman shot dead by Oregon police demand answers",
+      "url": "https://www.theguardian.com/us-news/2026/dec/25/oregon-police-shooting",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 576
+    },
+    {
+      "id": "us-news/2026/dec/26/black-preppers",
+      "title": "The Black people preparing for the end of the world",
+      "url": "https://www.theguardian.com/us-news/2026/dec/26/black-preppers",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1536
+    },
+    {
+      "id": "us-news/2026/dec/26/democrats-doj-epstein-documents",
+      "title": "Democrats ramp up pressure on DoJ to release additional Epstein documents",
+      "url": "https://www.theguardian.com/us-news/2026/dec/26/democrats-doj-epstein-documents",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 676
+    },
+    {
+      "id": "us-news/2026/dec/26/rupert-murdoch-vance-trump",
+      "title": "The Murdoch primary: mogul’s attacks threaten Vance bid to succeed Trump",
+      "url": "https://www.theguardian.com/us-news/2026/dec/26/rupert-murdoch-vance-trump",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1450
+    },
+    {
+      "id": "us-news/2026/dec/26/texas-muslims-islamphobia",
+      "title": "‘They spew hate’: Texas Muslims on edge after mosque attacks and Islamophobic threats",
+      "url": "https://www.theguardian.com/us-news/2026/dec/26/texas-muslims-islamphobia",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1630
+    },
+    {
+      "id": "us-news/2026/dec/26/washington-dc-rats-blue-collar-cats",
+      "title": "These feral cats fight DC’s rats: a non-profit initiative spreads love and reduces vermin",
+      "url": "https://www.theguardian.com/us-news/2026/dec/26/washington-dc-rats-blue-collar-cats",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1557
+    },
+    {
+      "id": "world/2026/dec/25/nato-bolster-defences-suspected-russian-missile-shot-down-over-finland",
+      "title": "Nato to bolster defences after suspected Russian missile shot down over Finland",
+      "url": "https://www.theguardian.com/world/2026/dec/25/nato-bolster-defences-suspected-russian-missile-shot-down-over-finland",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 511
+    },
+    {
+      "id": "world/2026/dec/25/russian-attacks-ukraine-christmas-truce-violations",
+      "title": "Russia and Ukraine ceasefire ends with accusations of breaches but no major strikes ",
+      "url": "https://www.theguardian.com/world/2026/dec/25/russian-attacks-ukraine-christmas-truce-violations",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 940
+    },
+    {
+      "id": "world/2026/dec/26/china-targets-childcare-to-arrest-population-decline",
+      "title": "China hopes boosting childcare will address looming demographic crisis",
+      "url": "https://www.theguardian.com/world/2026/dec/26/china-targets-childcare-to-arrest-population-decline",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 919
+    },
+    {
+      "id": "world/2026/dec/26/great-italian-wine-heist-30000-bottles-crime-marchesi-antinori",
+      "title": "The great Italian wine heist: who stole 30,000 bottles from high-end winery?",
+      "url": "https://www.theguardian.com/world/2026/dec/26/great-italian-wine-heist-30000-bottles-crime-marchesi-antinori",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1217
+    },
+    {
+      "id": "world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+      "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+      "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 440
+    },
+    {
+      "id": "world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
+      "title": "Kyiv hit with missiles shortly after Christmas ceasefire ends, mayor says",
+      "url": "https://www.theguardian.com/world/2026/dec/26/kyiv-hit-missiles-after-christmas-ceasefire-ends-russia",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 444
+    },
+    {
+      "id": "world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage",
+      "title": "Pakistan bans Al Jazeera from operating in country in move that ‘undermines press freedom’",
+      "url": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 473
+    },
+    {
+      "id": "world/2026/dec/26/ukraine-war-briefing-finland-reports-new-suspected-airspace-russian-violation",
+      "title": "Ukraine war briefing: Finland reports new suspected Russian violation of its airspace",
+      "url": "https://www.theguardian.com/world/2026/dec/26/ukraine-war-briefing-finland-reports-new-suspected-airspace-russian-violation",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 456
+    },
+    {
+      "id": "world/2026/dec/26/wildfires-britain-new-normal",
+      "title": "One day in burning Britain: inside the wildfire crisis that took hold this summer",
+      "url": "https://www.theguardian.com/world/2026/dec/26/wildfires-britain-new-normal",
+      "date": "2026-12-26",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 4076
+    }
+  ]
+}
