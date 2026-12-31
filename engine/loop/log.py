@@ -126,20 +126,24 @@ def render_markdown(entries: list[dict]) -> str:
         "One row per training round. E is the band-error sum (lower is better, 0 is the target); "
         "in band counts personas that solved 5 or 6 of 8 words.",
         "",
-        "| round | date | sports | ent | ca | E | in band | path | what changed |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| round | date | sports | ent | ca | E | in band | composition (target -> realized) | path | what changed |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for e in entries:
         personas = e.get("personas", {})
         sports = personas.get("sports_fan", {}).get("words_solved", "-")
         ent = personas.get("entertainment_fan", {}).get("words_solved", "-")
         ca = personas.get("current_affairs_fan", {}).get("words_solved", "-")
-        band_error_sum = e.get("metrics", {}).get("band_error_sum", "-")
-        in_band = e.get("metrics", {}).get("personas_in_band", "-")
+        metrics = e.get("metrics", {})
+        band_error_sum = metrics.get("band_error_sum", "-")
+        in_band = metrics.get("personas_in_band", "-")
+        target = metrics.get("target_composition") or {}
+        realized = metrics.get("realized_composition") or {}
+        composition = f"{target}" if target == realized else f"{target} -> {realized}"
         path = e.get("path", "")
         lines.append(
             f"| {e.get('round')} | {e.get('news_date')} | {sports} | {ent} | {ca} | "
-            f"{band_error_sum} | {in_band}/3 | {path} | {_applied_changes_summary(e)} |"
+            f"{band_error_sum} | {in_band}/3 | {composition} | {path} | {_applied_changes_summary(e)} |"
         )
 
     lines.append("")

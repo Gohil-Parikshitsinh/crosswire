@@ -53,6 +53,8 @@ def test_create_puzzle_happy_path_passes_official_checker(synthetic_corpus, stra
     assert trace.llm_calls == {"creator_bulk": 2, "creator_polish": 1, "judge": 1}
     assert llm.polish_calls == 1
     assert llm.judge_calls == 1
+    assert trace.target_composition == strategy.composition.as_dict()
+    assert trace.realized_composition == trace.target_composition
 
     assert _check_with_scripted_plays(puzzle) == []
 

@@ -40,7 +40,10 @@ def _play_one(strategy: Strategy, news_date: date, puzzle_id: str, seed: int):
     closed_book_plays = {play_obj.persona: play_obj for play_obj, _ in closed_book_results}
 
     errs = check(json.loads(puzzle.model_dump_json()))
-    metrics = compute_round_metrics(puzzle, trace.placed_words, closed_book_plays)
+    metrics = compute_round_metrics(
+        puzzle, trace.placed_words, closed_book_plays,
+        target_composition=trace.target_composition, realized_composition=trace.realized_composition,
+    )
     return puzzle, metrics, errs
 
 

@@ -81,6 +81,14 @@ def render_corpus_for_extraction(corpus: DayCorpus, visible_body_words: int = VI
     return "\n".join(lines)
 
 
+def render_headline_list(corpus: DayCorpus) -> str:
+    """Every article's own title, one per line -- shown to a targeted
+    retry so it can avoid proposing an answer that appears in any of
+    them (such an answer is always classified "headline" visibility,
+    regardless of which group the retry is trying to fill)."""
+    return "\n".join(f"- {a.title}" for a in sorted(corpus.articles, key=lambda a: a.id))
+
+
 def _parse_candidates(data: object) -> list[RawCandidate]:
     if not isinstance(data, dict) or not isinstance(data.get("candidates"), list):
         return []
@@ -157,6 +165,7 @@ def extract_targeted_candidates(
         groups=", ".join(missing_groups),
         min_len=strategy.answers.min_len,
         max_len=strategy.answers.max_len,
+        avoid_headlines=render_headline_list(corpus),
     )
     result = llm(
         role="creator_bulk", system=system, user=user, schema=EXTRACT_SCHEMA,

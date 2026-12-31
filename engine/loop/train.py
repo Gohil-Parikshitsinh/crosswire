@@ -145,7 +145,10 @@ def run_round(
     if validator_errors:
         raise TrainingError(f"round {round_num} puzzle failed the official checker: {validator_errors}")
 
-    metrics = compute_round_metrics(puzzle, trace.placed_words, closed_book_plays)
+    metrics = compute_round_metrics(
+        puzzle, trace.placed_words, closed_book_plays,
+        target_composition=trace.target_composition, realized_composition=trace.realized_composition,
+    )
     (round_dir / "metrics.json").write_text(
         json.dumps(metrics.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8"
     )

@@ -54,6 +54,8 @@ class RoundMetrics:
     band_error_sum: int
     personas_in_band: int
     signed_bias: float
+    target_composition: dict[str, int] = field(default_factory=dict)
+    realized_composition: dict[str, int] = field(default_factory=dict)
     closed_book_leakage: dict[str, list[str]] = field(default_factory=dict)
 
     def to_dict(self) -> dict:
@@ -63,6 +65,8 @@ class RoundMetrics:
             "band_error_sum": self.band_error_sum,
             "personas_in_band": self.personas_in_band,
             "signed_bias": self.signed_bias,
+            "target_composition": self.target_composition,
+            "realized_composition": self.realized_composition,
             "closed_book_leakage": self.closed_book_leakage,
         }
 
@@ -123,9 +127,15 @@ def compute_round_metrics(
     puzzle: Puzzle,
     words_meta: list[dict],
     closed_book_plays: dict[str, Play] | None = None,
+    target_composition: dict[str, int] | None = None,
+    realized_composition: dict[str, int] | None = None,
 ) -> RoundMetrics:
     """words_meta: the creator trace's placed_words (each with id/answer/
-    group/topic) -- the only place a word's visibility group is recorded."""
+    group/topic) -- the only place a word's visibility group is recorded.
+    target/realized_composition: the creator trace's own record of what
+    the strategy asked for vs. what this round's pool could actually
+    support (see engine/creator/select.py) -- they differ only when the
+    fallback ladder had to relax the composition."""
     plays_by_persona = {p.persona: p for p in puzzle.plays}
     personas = {
         persona: persona_metrics(plays_by_persona[persona], words_meta)
@@ -145,5 +155,7 @@ def compute_round_metrics(
         band_error_sum=band_error_sum,
         personas_in_band=personas_in_band,
         signed_bias=signed_bias,
+        target_composition=target_composition or {},
+        realized_composition=realized_composition or {},
         closed_book_leakage=leakage,
     )

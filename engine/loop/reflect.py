@@ -131,6 +131,16 @@ def _render_trajectory_block(history: list[HistoryEntry]) -> str:
 
 def _render_diagnosis_block(metrics: RoundMetrics, diagnosis: RoundDiagnosis) -> str:
     lines = [f"band_error_sum E={metrics.band_error_sum}, personas_in_band={metrics.personas_in_band}/3"]
+    if metrics.target_composition:
+        lines.append(f"composition requested by the strategy (target): {metrics.target_composition}")
+        lines.append(f"composition the news actually supported (realized): {metrics.realized_composition}")
+        if metrics.realized_composition != metrics.target_composition:
+            lines.append(
+                "(the two differ -- today's news could not fill every group the strategy "
+                "asked for, so the creator's fallback relaxed the composition; a knob "
+                "change that keeps asking for an unavailable group each round will keep "
+                "being relaxed rather than actually changing anything)"
+            )
     for persona, pm in metrics.personas.items():
         pd = diagnosis.personas.get(persona)
         lines.append(
