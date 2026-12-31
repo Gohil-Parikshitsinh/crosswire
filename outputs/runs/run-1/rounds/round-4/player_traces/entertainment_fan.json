@@ -1,0 +1,170 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "round-4",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "80daea2944bad091148d26e8e273c0df2d994db19bd5a23339f273472cbb1a75",
+  "context_token_estimate": 10854,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3A": 0,
+    "4D": 0,
+    "5D": 0,
+    "6D": 0,
+    "7D": 0,
+    "8A": 0
+  },
+  "order": [
+    "1A",
+    "6D",
+    "7D",
+    "2D",
+    "3A",
+    "4D",
+    "5D",
+    "8A"
+  ],
+  "attempts": [
+    {
+      "word": "1A",
+      "clue": "Andy Burnham’s pet canine slated to move into Downing Street (pet dog)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "LARRY",
+          "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
+          "normalized": "LARRY"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "LARRY",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Retired resident of Edinburgh who shared a meal with a Green party member (dining guest)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "7D",
+      "clue": "Rapper whose scheduled performance preceded a tragic stadium crush in Cameroon (musician)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Tiakola",
+          "evidence_quote": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+          "normalized": "TIAKOLA"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "Tiakola",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "The longtime Downing Street mouser potentially facing a new canine housemate (cat)",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "LARRY",
+          "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
+          "normalized": "LARRY"
+        }
+      ],
+      "rejections": [],
+      "guess": "LARRY",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3A",
+      "clue": "He suggested potential military action against Cuba on Christmas Eve (US politics)",
+      "pattern": "Length 5. Pattern: _ R _ _ _ . Known: letter 2 = R",
+      "candidates_tried": [
+        {
+          "answer": "TRUMP",
+          "evidence_quote": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
+          "normalized": "TRUMP"
+        }
+      ],
+      "rejections": [],
+      "guess": "TRUMP",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Village in Kent where volunteers monitor rare turtle doves (location)",
+      "pattern": "Length 6. Pattern: M _ _ _ _ _ . Known: letter 1 = M",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Police operation calling for new roadside drug testing powers (law enforcement)",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "LIMIT",
+          "evidence_quote": "Uphill battle against drug driving Britain police operation limit",
+          "normalized": "LIMIT"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "LIMIT",
+          "reason": "ungrounded"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Band whose frontman, Iva Davies, reunited with a fan from Poland (group)",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ICEHOUSE",
+          "evidence_quote": "Iva Davies from Icehouse: ‘It was extraordinary after 30-odd years to meet Robert from Poland!’",
+          "normalized": "ICEHOUSE"
+        }
+      ],
+      "rejections": [],
+      "guess": "ICEHOUSE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

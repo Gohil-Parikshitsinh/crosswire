@@ -1,0 +1,161 @@
+{
+  "words": [
+    {
+      "word_id": "1A",
+      "answer": "BEAU",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Greaves, the history-making PDC World Championship competitor (darts)",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "1D",
+      "answer": "BAYER",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Company resuming a program for UK patients to receive free early access to medications",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "SLADE",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Henry who landed a 76th-minute penalty in his 200th league game for Exeter (rugby)",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3D",
+      "answer": "LUCIE",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "Character told to leave by a Frenchman in a poorly reviewed Dickens production (theater)",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3A",
+      "answer": "LIZARD",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Island included in the weekend tropical cyclone warning zone for far north Queensland",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4D",
+      "answer": "DART",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "What landed on double four at 9.57pm to help Beau Greaves reach the PDC last 16? (sports)",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5A",
+      "answer": "BRACQ",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Designer of iconic Mercedes and BMW vehicles who passed away at 92",
+      "solved_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6A",
+      "answer": "VIETJET",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Airline newcomer aiming to compete with Qantas and Virgin on Australian domestic routes",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    }
+  ],
+  "personas": {
+    "sports_fan": {
+      "persona": "sports_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment"
+      ]
+    },
+    "entertainment_fan": {
+      "persona": "entertainment_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "current_affairs_fan": {
+      "persona": "current_affairs_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_entertainment",
+        "body_sports"
+      ]
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "words": [
+    {
+      "word_id": "1D",
+      "answer": "CLADACH",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "One of this year's top ten folk albums, titled Peaks",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2A",
+      "answer": "SORATA",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Flood-hit Bolivian town 92 miles north of La Paz",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3D",
+      "answer": "THORNS",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Portland NWSL team Sophia Wilson is departing after seven years in the league",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4A",
+      "answer": "AMAD",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Premier League runner-up in an alternative awards category, ___ Diallo",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5D",
+      "answer": "DOLOSSE",
+      "group": "headline",
+      "topic": "other",
+      "clue": "Y-shaped concrete blocks used to defend against waves (coastline protection)",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6D",
+      "answer": "FARAGE",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Politician receiving taxpayer-funded armed protection (Reform UK leader)",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "GLASNER",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Crystal Palace manager suggested as a sensible recruitment target",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "8A",
+      "answer": "IMPERIAL",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Tobacco company considering its fifth buyout bid from competitors",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    }
+  ],
+  "personas": {
+    "sports_fan": {
+      "persona": "sports_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment"
+      ]
+    },
+    "entertainment_fan": {
+      "persona": "entertainment_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_sports"
+      ]
+    },
+    "current_affairs_fan": {
+      "persona": "current_affairs_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_entertainment",
+        "body_sports",
+        "headline"
+      ]
+    }
+  }
+}

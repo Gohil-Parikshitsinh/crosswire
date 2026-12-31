@@ -1,0 +1,95 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-5",
+  "closed_book": true,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "context_token_estimate": 0,
+  "visible_body_words": 0,
+  "triage_scores": {
+    "1A": 0,
+    "1D": 0,
+    "2D": 0,
+    "3D": 0,
+    "3A": 0,
+    "4D": 0,
+    "5A": 0,
+    "6A": 0
+  },
+  "order": [
+    "1A",
+    "4D",
+    "1D",
+    "2D",
+    "3D",
+    "5A"
+  ],
+  "attempts": [
+    {
+      "word": "1A",
+      "clue": "Greaves, the history-making PDC World Championship competitor (darts)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "What landed on double four at 9.57pm to help Beau Greaves reach the PDC last 16? (sports)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Company resuming a program for UK patients to receive free early access to medications",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Henry who landed a 76th-minute penalty in his 200th league game for Exeter (rugby)",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 4,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Character told to leave by a Frenchman in a poorly reviewed Dickens production (theater)",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 5,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Designer of iconic Mercedes and BMW vehicles who passed away at 92",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 6,
+      "llm_error": false
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-4",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "e95999c26bdc2bc39c3286f9801e8087a68be84cc65806dd3871bc6f5b4681e3",
+  "context_token_estimate": 26745,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3A": 0,
+    "4D": 0,
+    "5D": 0,
+    "6D": 0,
+    "7D": 0,
+    "8A": 0
+  },
+  "order": [
+    "1A",
+    "6D",
+    "7D",
+    "2D",
+    "3A",
+    "4D",
+    "8A",
+    "5D"
+  ],
+  "attempts": [
+    {
+      "word": "1A",
+      "clue": "Andy Burnham’s pet canine slated to move into Downing Street (pet dog)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "PAWS",
+          "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
+          "normalized": "PAWS"
+        }
+      ],
+      "rejections": [],
+      "guess": "PAWS",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Retired resident of Edinburgh who shared a meal with a Green party member (dining guest)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "7D",
+      "clue": "Rapper whose scheduled performance preceded a tragic stadium crush in Cameroon (musician)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Tiakola",
+          "evidence_quote": "At least 21 people have been killed and 31 others injured in a crush at a stadium in Cameroon as fans queued for a concert by the French-Congolese rapper Tiakola.",
+          "normalized": "TIAKOLA"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "Tiakola",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "The longtime Downing Street mouser potentially facing a new canine housemate (cat)",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "LARRY",
+          "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
+          "normalized": "LARRY"
+        }
+      ],
+      "rejections": [],
+      "guess": "LARRY",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3A",
+      "clue": "He suggested potential military action against Cuba on Christmas Eve (US politics)",
+      "pattern": "Length 5. Pattern: _ R _ _ _ . Known: letter 2 = R",
+      "candidates_tried": [
+        {
+          "answer": "TRUMP",
+          "evidence_quote": "After Donald Trump hinted on Christmas Eve that US military action against Cuba could be imminent, the specter of another foreign conflict has drawn backlash from legislators in both major parties.",
+          "normalized": "TRUMP"
+        }
+      ],
+      "rejections": [],
+      "guess": "TRUMP",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Village in Kent where volunteers monitor rare turtle doves (location)",
+      "pattern": "Length 6. Pattern: M _ _ _ _ _ . Known: letter 1 = M",
+      "candidates_tried": [
+        {
+          "answer": "Marden",
+          "evidence_quote": "Volunteers for Marden Wildlife group in the village of Marden in the Low Weald of Kent have tracked turtle doves with satellite tags, leg rings and passive acoustic monitoring.",
+          "normalized": "MARDEN"
+        }
+      ],
+      "rejections": [],
+      "guess": "MARDEN",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Band whose frontman, Iva Davies, reunited with a fan from Poland (group)",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ _ _ E . Known: letter 8 = E",
+      "candidates_tried": [
+        {
+          "answer": "ICEHOUSE",
+          "evidence_quote": "Iva Davies from Icehouse: ‘It was extraordinary after 30-odd years to meet Robert from Poland!’",
+          "normalized": "ICEHOUSE"
+        }
+      ],
+      "rejections": [],
+      "guess": "ICEHOUSE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Police operation calling for new roadside drug testing powers (law enforcement)",
+      "pattern": "Length 5. Pattern: _ _ _ I _ . Known: letter 4 = I",
+      "candidates_tried": [
+        {
+          "answer": "LIMIT",
+          "evidence_quote": "The introduction of routine drug testing is part of Operation Limit, the national drink- and drug-driving campaign, and aims to highlight the scale of drug-driving across all forces.",
+          "normalized": "LIMIT"
+        }
+      ],
+      "rejections": [],
+      "guess": "LIMIT",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

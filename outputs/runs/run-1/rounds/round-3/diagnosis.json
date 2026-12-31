@@ -1,0 +1,181 @@
+{
+  "words": [
+    {
+      "word_id": "1A",
+      "answer": "ADASS",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Melbourne synagogue targeted by Iran in political retaliation",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "1D",
+      "answer": "ALJAZEE",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "News network whose Islamabad bureau was ordered closed by Pakistan's government",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [
+        "entertainment_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "PUDDING",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Rare geological formation in Hertfordshire that shares its name with a traditional holiday dessert",
+      "solved_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [
+        "entertainment_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3D",
+      "answer": "TAIZ",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Yemeni municipality where 60 were wounded in a school strike (city)",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4D",
+      "answer": "POPLAR",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "East London neighborhood home to the midwives and nuns of the long-running TV drama",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [
+        "entertainment_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5A",
+      "answer": "FORD",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Automaker planning to cease operations at its Cologne-Niehl facility by 2028",
+      "solved_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6A",
+      "answer": "KITZ",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Heavily backed favorite in the recent King George horse race",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "ELBA",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "Presenter of 'The Trust' aided by a grant earlier in his career",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    }
+  ],
+  "personas": {
+    "sports_fan": {
+      "persona": "sports_fan",
+      "gave_up": true,
+      "give_up_streak_words": [
+        "7A",
+        "1A",
+        "1D"
+      ],
+      "give_up_streak_groups": [
+        "body_current_affairs",
+        "headline"
+      ],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "entertainment_fan": {
+      "persona": "entertainment_fan",
+      "gave_up": true,
+      "give_up_streak_words": [
+        "6A",
+        "5A",
+        "7A",
+        "1A"
+      ],
+      "give_up_streak_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "current_affairs_fan": {
+      "persona": "current_affairs_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_entertainment",
+        "body_sports",
+        "headline"
+      ]
+    }
+  }
+}
