@@ -6,6 +6,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-24 | 5 | 4 | 4 | 2 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 2, 'headline': 4, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
 | 2 | 2026-12-25 | 5 | 4 | 4 | 2 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | fallback | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} |
+| 3 | 2026-12-26 | 3 | 4 | 4 | 4 | 0/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.wordplay_max(llm)->0 |
 
 ## Per-round notes
 
@@ -23,3 +24,13 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 - allocator: composition {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}, expected_solves {'current_affairs_fan': 4.586363636363637, 'entertainment_fan': 4.790909090909091, 'sports_fan': 5.1909090909090905} (no further move)
 - fallback reason: RateLimited: rate limited, retry_after=None
   - knob `composition.move` (allocator) -> `None`: applied -- model-based allocation from pooled per-group solve-rate history
+- next round outcome: {'band_error_sum': 4, 'improved': False, 'personas_in_band': 0, 'round': 3, 'signed_bias': -1.8333333333333335}
+
+### Round 3 (2026-12-26)
+- strategy: v2 -> v3
+- reverted base to v0 (this round's E=4 >= best prior E=2 + 2)
+- allocator: composition {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}, expected_solves {'current_affairs_fan': 4.404166666666667, 'entertainment_fan': 4.516666666666667, 'sports_fan': 4.65} (moved stretch -> headline, expected E 1.43, was 2.12)
+- reflection diagnosis: All three personas scored below the 5-6 target (sports 3, entertainment 4, current affairs 4). Headline words 2D and 7A were missed by all three personas despite headlines usually being universally solvable, and sports_fan missed its own domain word 5D (body_sports). This indicates that remaining wordplay allowance (wordplay_max=1) or overly tricky clue construction is depressing solve rates across all personas.
+  - knob `composition.move` (allocator) -> `{'from': 'stretch', 'to': 'headline'}`: applied -- model-based allocation from pooled per-group solve-rate history
+  - knob `clues.wordplay_max` (llm) -> `0`: applied -- Headline clues 2D and 7A failed across all three personas; reducing wordplay to 0 eliminates punny or oblique cluing that undermines headline accessibility.
+- lessons added: ['Round 3: Headline words 2D and 7A missed by all personas, showing that wordplay allowance can cause universal misses even on high-visibility headline items.', 'Round 3: 5D (body_sports) was missed by sports_fan, confirming body words need purely literal definitions or fill-in-the-blank formats to avoid domain misses.']

@@ -1,0 +1,170 @@
+{
+  "persona": "sports_fan",
+  "puzzle_id": "round-3",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "dc7778ebcf276605c33ef18546cebb43d7be7d9b72c29ec1146c3e89f169ffca",
+  "context_token_estimate": 8658,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4D": 0,
+    "5D": 0,
+    "6A": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "2D",
+    "5D",
+    "8A",
+    "4D",
+    "6A",
+    "7A",
+    "1A",
+    "3D"
+  ],
+  "attempts": [
+    {
+      "word": "2D",
+      "clue": "Idris who shares a long-standing friendship with King Charles (entertainment)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Idris",
+          "evidence_quote": "The Trust review – longtime friends Idris Elba and King Charles have brilliant chemistry",
+          "normalized": "IDRIS"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "Idris",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Resort town in Austria that entered the King George as the betting favorite (sports)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Kitzbuhel",
+          "evidence_quote": "Kitzbuhel, the favourite for the race until late money arrived for Lulamba, was fourth.",
+          "normalized": "KITZBUHEL"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "Kitzbuhel",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Yemeni city where a drone strike recently hit a school (current affairs)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Taiz",
+          "evidence_quote": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+          "normalized": "TAIZ"
+        }
+      ],
+      "rejections": [],
+      "guess": "TAIZ",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Racehorse that claimed an impressive victory at the King George (sports)",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ A . Known: letter 7 = A",
+      "candidates_tried": [
+        {
+          "answer": "Lulamba",
+          "evidence_quote": "Lulamba makes serious Gold Cup statement with outstanding King George win",
+          "normalized": "LULAMBA"
+        }
+      ],
+      "rejections": [],
+      "guess": "LULAMBA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Classic board game-themed film featured in this week's entertainment guide",
+      "pattern": "Length 7. Pattern: _ U _ _ _ _ _ . Known: letter 2 = U",
+      "candidates_tried": [
+        {
+          "answer": "JUMANJI",
+          "evidence_quote": "From Jumanji to The Traitors: your complete entertainment guide to the week ahead",
+          "normalized": "JUMANJI"
+        }
+      ],
+      "rejections": [],
+      "guess": "JUMANJI",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Broadcaster whose operations were recently banned by Pakistan (current affairs)",
+      "pattern": "Length 7. Pattern: _ _ _ A _ _ _ . Known: letter 4 = A",
+      "candidates_tried": [
+        {
+          "answer": "AL JAZEERA",
+          "evidence_quote": "Pakistan bans Al Jazeera from operating in country in move that ‘undermines press freedom’",
+          "normalized": "ALJAZEERA"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "AL JAZEERA",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Social media handle for 62-year-old influencer Morag Atkinson (beauty and fashion trends)",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "East London neighborhood home to the midwives and nuns of the hit TV drama (entertainment)",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    }
+  ]
+}
