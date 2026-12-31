@@ -19,6 +19,7 @@ from engine.creator.creator import create_puzzle
 from engine.creator.strategy import Strategy, load_strategy
 from engine.llm.client import QuotaExhausted
 from engine.llm.errors import RateLimited, ServiceUnavailable
+from engine.loop import allocate
 from engine.loop import log as log_mod
 from engine.loop.controller import decide_next_strategy, save_strategy
 from engine.loop.diagnose import diagnose_round
@@ -52,6 +53,22 @@ def load_all_strategies(strategy_dir: Path = STRATEGY_DIR) -> dict[str, Strategy
         strat = Strategy.model_validate(json.loads(path.read_text(encoding="utf-8")))
         out[strat.version] = strat
     return out
+
+
+def _load_prior_rounds_words(round_num: int) -> list[list[dict]]:
+    """One word-outcome list per round strictly before round_num, oldest
+    first, read from each round's already-committed diagnosis.json --
+    the allocator's pooled model needs every completed round's data, not
+    just the in-memory history this process happens to have resumed
+    from."""
+    rounds_words: list[list[dict]] = []
+    for n in range(1, round_num):
+        diagnosis_path = ROUNDS_DIR / f"round-{n}" / "diagnosis.json"
+        if not diagnosis_path.exists():
+            continue
+        diag = json.loads(diagnosis_path.read_text(encoding="utf-8"))
+        rounds_words.append(diag.get("words", []))
+    return rounds_words
 
 
 def _history_entry_from_log(entry: dict) -> HistoryEntry:
@@ -160,15 +177,21 @@ def run_round(
         json.dumps(diagnosis.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
-    def _reflect_fn():
+    prior_rounds_words = _load_prior_rounds_words(round_num)
+    allocator_stats = allocate.pooled_stats_from_rounds(
+        prior_rounds_words + [[w.to_dict() for w in diagnosis.words]]
+    )
+
+    def _reflect_fn(allocation):
         return reflect_mod.reflect(
-            current_strategy, prior_history, metrics, diagnosis,
+            current_strategy, prior_history, metrics, diagnosis, allocation,
             news_date.isoformat(), round_num, llm=None, seed=seed,
         )
 
     next_version = f"v{round_num}"
     next_strategy, controller_log = decide_next_strategy(
         current_strategy, metrics, prior_history, strategy_by_version, next_version, _reflect_fn,
+        allocator_stats,
     )
     save_strategy(next_strategy, STRATEGY_DIR)
 

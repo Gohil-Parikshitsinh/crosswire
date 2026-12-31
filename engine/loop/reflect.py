@@ -1,12 +1,21 @@
-"""Reflection: ONE "reflection" LLM call per round. Reads the current
-strategy, the trajectory of all past rounds (OPRO-style: summary -> metrics,
-sorted best-E-first) and this round's diagnosis, and proposes up to 2
-knob changes plus lesson updates for the next puzzle.
+"""Reflection: ONE "reflection" LLM call per round, narrowed to what an
+LLM actually does well: word-level diagnosis of this round's misses (bad
+clue? obscure answer? the player never reached it before giving up?), at
+most ONE clue-style knob change, and lesson updates. It no longer touches
+composition -- clue-style knobs (directness, wordplay, fill-in-blank) move
+every persona's solve rate together and can't correct a single persona's
+deficit, which is exactly what composition.move changes kept failing to
+do across run 1 (entertainment_fan stayed below band in 4 of 5 rounds
+while every applied change was a clue-style knob). engine/loop/allocate.py
+now owns composition with a pooled per-group solve-rate model; reflection
+is shown that decision and the expected solves it implies, as context,
+and must not propose a composition change itself -- the controller
+discards and logs any it does.
 
 Sees only play logs and the creator's own puzzle/trace, never player
 prompts, player code or ordering rules -- diagnose.py already enforces
-that boundary; this module only renders what diagnose.py/metrics.py
-produced into text.
+that boundary; this module only renders what diagnose.py/metrics.py/
+allocate.py produced into text.
 """
 from __future__ import annotations
 
@@ -15,6 +24,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from engine.creator.strategy import GROUP_KEYS, Strategy
+from engine.loop.allocate import AllocationDecision
 from engine.loop.diagnose import RoundDiagnosis
 from engine.loop.metrics import RoundMetrics
 from engine.loop.prompts import get_prompt_version, get_sections
@@ -26,7 +36,7 @@ REFLECT_SCHEMA = {
         "diagnosis": {"type": "string"},
         "changes": {
             "type": "array",
-            "maxItems": 2,
+            "maxItems": 1,
             "items": {
                 "type": "object",
                 "properties": {
@@ -90,7 +100,8 @@ def _render_strategy_block(strategy: Strategy) -> str:
     comp = strategy.composition.as_dict()
     lines = [
         f"version: {strategy.version}",
-        f"composition (groups must sum to 8): {comp}",
+        f"composition (groups must sum to 8): {comp} -- NOT yours to change; "
+        "a separate code-based allocator owns composition, see below.",
         f"clues.directness (1-5): {strategy.clues.directness}",
         f"clues.fill_in_blank_max (0-8): {strategy.clues.fill_in_blank_max}",
         f"clues.wordplay_max (0-8): {strategy.clues.wordplay_max}",
@@ -165,6 +176,23 @@ def _render_diagnosis_block(metrics: RoundMetrics, diagnosis: RoundDiagnosis) ->
     return "\n".join(lines)
 
 
+def _render_allocation_block(allocation: AllocationDecision) -> str:
+    lines = [
+        f"next puzzle's composition (already decided, for your information only): {allocation.composition}",
+        f"expected solves per persona under that composition: "
+        + ", ".join(f"{p}={s:.2f}" for p, s in allocation.expected_solves.items()),
+    ]
+    if allocation.changed and allocation.move:
+        lines.append(
+            f"the allocator moved one word from {allocation.move['from']} to {allocation.move['to']} "
+            f"this round (expected band-error sum {allocation.expected_band_error_sum:.2f}, "
+            f"was {allocation.current_expected_band_error_sum:.2f})"
+        )
+    else:
+        lines.append("the allocator kept the current composition (no single move was expected to help)")
+    return "\n".join(lines)
+
+
 def _parse_reflection(data: object) -> ReflectionResult:
     if not isinstance(data, dict):
         return ReflectionResult(diagnosis="", changes=[], lessons_add=[], lessons_remove=[])
@@ -178,7 +206,7 @@ def _parse_reflection(data: object) -> ReflectionResult:
     )
     return ReflectionResult(
         diagnosis=str(data.get("diagnosis", "")),
-        changes=changes[:2],
+        changes=changes[:1],
         lessons_add=lessons_add[:2],
         lessons_remove=lessons_remove,
     )
@@ -189,14 +217,18 @@ def reflect(
     history: list[HistoryEntry],
     metrics: RoundMetrics,
     diagnosis: RoundDiagnosis,
+    allocation: AllocationDecision,
     news_date: str,
     round_num: int,
     llm: Callable | None = None,
     seed: int = 0,
 ) -> tuple[ReflectionResult, object]:
-    """ONE reflection call. Raises whatever the llm callable raises (e.g.
+    """ONE reflection call. `allocation` is the allocator's already-decided
+    composition for the next puzzle (shown as context only -- reflection
+    must not propose a composition change; the controller discards one if
+    it does). Raises whatever the llm callable raises (e.g.
     QuotaExhausted) -- the caller (controller/train) is responsible for
-    falling back to the deterministic rule when this call is unavailable."""
+    falling back when this call is unavailable."""
     llm = resolve_llm(llm)
     sections = get_sections()
     prompt_version = get_prompt_version()
@@ -209,6 +241,7 @@ def reflect(
         news_date=news_date,
         round_num=round_num,
         diagnosis_block=_render_diagnosis_block(metrics, diagnosis),
+        allocation_block=_render_allocation_block(allocation),
     )
     result = llm(
         role="reflection", system=system, user=user, schema=REFLECT_SCHEMA,
