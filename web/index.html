@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crosswire — Daily News Crossword</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-row">
+    <h1>Crosswire</h1>
+    <p class="tagline">Today's headlines, clued.</p>
+  </div>
+  <div class="controls">
+    <label for="puzzle-select">Puzzle</label>
+    <select id="puzzle-select" aria-label="Choose a puzzle by date"></select>
+    <div class="timer" id="timer" role="timer" aria-live="off">00:00</div>
+  </div>
+</header>
+
+<div id="error-banner" class="error-banner" role="alert" hidden></div>
+<div id="solved-banner" class="solved-banner" role="status" hidden></div>
+
+<main id="app" hidden>
+  <section class="grid-panel">
+    <div id="grid-wrap" class="grid-wrap">
+      <div id="grid" class="grid" role="grid" aria-label="Crossword grid"></div>
+    </div>
+    <p id="active-clue" class="active-clue" aria-live="polite"></p>
+    <div class="button-row">
+      <button type="button" id="btn-check-word">Check word</button>
+      <button type="button" id="btn-reveal-word">Reveal word</button>
+      <button type="button" id="btn-check-puzzle">Check puzzle</button>
+      <button type="button" id="btn-clear">Clear</button>
+    </div>
+  </section>
+
+  <section class="clues-panel" aria-label="Clues">
+    <div class="clue-list" id="across-wrap">
+      <h2>Across</h2>
+      <ul id="across-list"></ul>
+    </div>
+    <div class="clue-list" id="down-wrap">
+      <h2>Down</h2>
+      <ul id="down-list"></ul>
+    </div>
+  </section>
+</main>
+
+<section id="ai-panel" class="ai-panel" hidden>
+  <h2>How our AI players did</h2>
+  <div id="ai-table-wrap"></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
