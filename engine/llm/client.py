@@ -170,7 +170,7 @@ def call_llm(
     candidate_keys = [role_cfg.primary] + ([role_cfg.fallback] if role_cfg.fallback else [])
     mode = _llm_mode()
 
-    last_error: DailyQuotaExceeded | ServiceUnavailable | httpx.TimeoutException | None = None
+    last_error: DailyQuotaExceeded | ServiceUnavailable | httpx.TimeoutException | RateLimited | None = None
     for model_key in candidate_keys:
         spec = MODELS[model_key]
         params = {"temperature": spec.temperature} if spec.temperature is not None else {}
@@ -197,16 +197,17 @@ def call_llm(
         except DailyQuotaExceeded as exc:
             last_error = exc
             continue
-        except (ServiceUnavailable, httpx.TimeoutException) as exc:
-            # A 503 storm or a persistent network/read timeout (the
-            # provider itself is down or unreachable) after exhausting
-            # in-model retries moves on to this role's fallback model,
-            # exactly like a daily-quota exhaustion would.
+        except (ServiceUnavailable, httpx.TimeoutException, RateLimited) as exc:
+            # A 503 storm, a persistent network/read timeout, or a 429
+            # that outlasted every in-model retry (the provider itself is
+            # down, unreachable, or genuinely out of per-minute headroom)
+            # all move on to this role's fallback model, exactly like a
+            # daily-quota exhaustion would.
             last_error = exc
             continue
 
     if isinstance(last_error, DailyQuotaExceeded):
         raise QuotaExhausted(model=last_error.model, resets_at=next_midnight_pt())
-    if isinstance(last_error, (ServiceUnavailable, httpx.TimeoutException)):
+    if isinstance(last_error, (ServiceUnavailable, httpx.TimeoutException, RateLimited)):
         raise last_error
     raise QuotaExhausted(model=candidate_keys[-1], resets_at=next_midnight_pt())

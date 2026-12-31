@@ -89,6 +89,22 @@ def test_429_exhausts_max_retries_and_raises(monkeypatch):
         call_llm("creator_bulk", "sys", "hi")
 
 
+def test_persistent_429_falls_back_to_role_fallback_model(monkeypatch):
+    primary = MODELS["gemini-3.8-flash"]
+    fallback = MODELS["gemini-4-hydrogen"]
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        if primary.model_id in url:
+            return httpx.Response(429, headers={}, json={})
+        assert fallback.model_id in url
+        return gemini_ok_response("fallback after rate limit")
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    result = call_llm("creator_polish", "sys", "hi")
+    assert result.text == "fallback after rate limit"
+    assert result.model == fallback.model_id
+
+
 def test_daily_quota_exhaustion_falls_back_to_role_fallback_model(monkeypatch):
     limiter = client.get_rate_limiter()
     primary = MODELS["gemini-3.8-flash"]

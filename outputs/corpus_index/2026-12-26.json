@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26",
-  "corpus_sha256": "73588d7a5e8573d6ba3cdf960a88ecfec1d79063d10d87bf44d4a9f3d2164ae2",
-  "fetched_at": "2026-12-31T08:41:20.555107+00:00",
+  "corpus_sha256": "f71e51619c33a8e53e579fc671e7c73f9c3c4d972a6b8654387c5e47a4e3b2d0",
+  "fetched_at": "2026-12-31T11:00:25.175141+00:00",
   "articles": [
     {
       "id": "australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks",
@@ -253,7 +253,7 @@
       "date": "2026-12-26",
       "topic": "current_affairs",
       "subtopic": "world",
-      "word_count": 1224
+      "word_count": 1249
     },
     {
       "id": "lifeandstyle/2026/dec/26/ava-wick-best-phone-picture-savannah-georgia",
@@ -314,8 +314,8 @@
       "title": "King Charles wins Christmas Day TV ratings battle",
       "url": "https://www.theguardian.com/media/2026/dec/26/king-charles-wins-christmas-day-tv-ratings-battle",
       "date": "2026-12-26",
-      "topic": "other",
-      "subtopic": "media",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
       "word_count": 462
     },
     {
@@ -323,8 +323,8 @@
       "title": "The silver dollar: why 50-plus influencers are fashion and beauty’s hottest ticket",
       "url": "https://www.theguardian.com/media/2026/dec/26/silver-dollar-influencers-50-plus-influencers-fashion-beauty",
       "date": "2026-12-26",
-      "topic": "other",
-      "subtopic": "media",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
       "word_count": 630
     },
     {
@@ -454,24 +454,6 @@
       "word_count": 599
     },
     {
-      "id": "thefilter-us/2026/dec/26/best-hot-chocolate",
-      "title": "‘The most posh’: we tested three hot chocolates – and Starbucks did not win",
-      "url": "https://www.theguardian.com/thefilter-us/2026/dec/26/best-hot-chocolate",
-      "date": "2026-12-26",
-      "topic": "other",
-      "subtopic": "thefilter-us",
-      "word_count": 849
-    },
-    {
-      "id": "thefilter/2026/dec/27/best-picky-bits-snacks-twixmas-feast",
-      "title": "‘Don’t knock it until you’ve tried it’: the best picky bits for a lazy but chic Twixmas feast",
-      "url": "https://www.theguardian.com/thefilter/2026/dec/27/best-picky-bits-snacks-twixmas-feast",
-      "date": "2026-12-26",
-      "topic": "other",
-      "subtopic": "thefilter",
-      "word_count": 687
-    },
-    {
       "id": "travel/2026/dec/26/readers-best-uk-winter-walks-travel",
       "title": "‘Sweeping views across rugged fells and a shimmering lake’: readers’ favourite UK winter walks",
       "url": "https://www.theguardian.com/travel/2026/dec/26/readers-best-uk-winter-walks-travel",
@@ -497,6 +479,15 @@
       "topic": "entertainment",
       "subtopic": "tv",
       "word_count": 828
+    },
+    {
+      "id": "tv-and-radio/2026/dec/26/aj-odudu-on-her-im-a-celebrity-jungle-nightmare-mariella-frostrup",
+      "title": "‘It was psychological warfare’: AJ Odudu on her I’m a Celebrity jungle nightmare",
+      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/aj-odudu-on-her-im-a-celebrity-jungle-nightmare-mariella-frostrup",
+      "date": "2026-12-26",
+      "topic": "entertainment",
+      "subtopic": "celebrity",
+      "word_count": 3303
     },
     {
       "id": "tv-and-radio/2026/dec/26/boxing-day-tv-david-suchet-stars-in-the-fun-ludwig-christmas-special",
