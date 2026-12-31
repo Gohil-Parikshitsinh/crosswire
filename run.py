@@ -44,6 +44,10 @@ def train(
         ..., "--dates",
         help="Exactly 5 training dates, e.g. '2026-12-24..2026-12-28' (never a held-out date).",
     ),
+    closed_book: bool = typer.Option(
+        False, "--closed-book/--no-closed-book",
+        help="Also play every puzzle closed-book to measure answer leakage (doubles player calls; off by default).",
+    ),
 ) -> None:
     try:
         parsed = news_cli.parse_dates(dates)
@@ -51,7 +55,7 @@ def train(
         typer.echo(f"Invalid --dates value: {exc}", err=True)
         raise typer.Exit(code=1)
     try:
-        code = train_mod.train(parsed)
+        code = train_mod.train(parsed, closed_book=closed_book)
     except train_mod.TrainingError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1)

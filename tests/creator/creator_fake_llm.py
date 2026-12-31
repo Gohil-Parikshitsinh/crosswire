@@ -46,6 +46,7 @@ class ScriptedCreatorLLM:
             "breakfast_ok": True,
             "news_specific": True,
             "all_claims_supported": True,
+            "solvable_from_title": True,
             "fairness": 4,
         }
         self.polish_calls = 0

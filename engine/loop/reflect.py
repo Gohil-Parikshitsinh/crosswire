@@ -182,6 +182,11 @@ def _render_allocation_block(allocation: AllocationDecision) -> str:
         f"expected solves per persona under that composition: "
         + ", ".join(f"{p}={s:.2f}" for p, s in allocation.expected_solves.items()),
     ]
+    if allocation.projected_from:
+        lines.append(
+            f"the previous composition {allocation.projected_from} was outside the allocator's "
+            "bounds (each body group >= 1, headline 3-5, stretch 0-1) and was first moved back inside them"
+        )
     if allocation.changed and allocation.move:
         lines.append(
             f"the allocator moved one word from {allocation.move['from']} to {allocation.move['to']} "

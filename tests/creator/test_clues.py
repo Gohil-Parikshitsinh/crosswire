@@ -55,3 +55,19 @@ def test_good_draft_clue_needs_no_retry(strategy):
     assert len(llm_results) == 1
     assert violations["1A"] == []
     assert clue_map["1A"] == "He'll step behind the camera for the first time"
+
+
+def test_headline_words_are_drafted_from_their_title_only():
+    from engine.creator.clues import _build_words_block
+
+    words = [
+        {"id": "1A", "answer": "SINGER", "topic": "entertainment", "group": "headline",
+         "source_title": "Singer adds five tour dates", "evidence_quote": "body text that must not appear"},
+        {"id": "2D", "answer": "MEDAL", "topic": "sports", "group": "body_sports",
+         "source_title": "Sprinter wins", "evidence_quote": "She took home the medal"},
+    ]
+    block = _build_words_block(words).splitlines()
+    assert 'clue_from="title only"' in block[0]
+    assert "evidence=" not in block[0]
+    assert "body text that must not appear" not in block[0]
+    assert 'evidence="She took home the medal"' in block[1]

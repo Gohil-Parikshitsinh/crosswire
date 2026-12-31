@@ -235,3 +235,46 @@ def test_duplicate_answers_deduped_and_one_word_per_article(synthetic_corpus, st
     )
     assert len(accepted) == 1
     assert rejections[0]["reason"] == "duplicate_answer"
+
+
+def test_headline_word_sourced_from_another_articles_body_is_resourced_to_its_title(synthetic_corpus, strategy):
+    # SINGER appears in ent-1's TITLE, but the LLM sourced it from the body
+    # of a different article. Title-only readers can never see that body,
+    # so grounding must re-source it to ent-1 and use the title itself as
+    # its only evidence.
+    recap = make_article("ent-9", "Award night recap", "The singer thanked her band on stage.", "entertainment")
+    corpus = DayCorpus(
+        date=synthetic_corpus.date, articles=list(synthetic_corpus.articles) + [recap],
+        corpus_sha256="0" * 64, fetched_at=datetime.now(timezone.utc),
+    )
+    raw = _raw("SINGER", article_id="ent-9", evidence_quote="The singer thanked her band on stage.")
+    accepted, rejections = ground_candidates(
+        [raw], corpus, NEWS_DATE.isoformat(),
+        min_len=strategy.answers.min_len, max_len=strategy.answers.max_len,
+    )
+    assert rejections == []
+    [cand] = accepted
+    assert cand.group == "headline"
+    assert cand.article_id == WORDS["SINGER"]["article"]
+    assert cand.source_title == WORDS["SINGER"]["title"]
+    assert cand.evidence_quote == WORDS["SINGER"]["title"]
+
+
+def test_headline_word_already_sourced_from_its_own_title_keeps_that_source(synthetic_corpus, strategy):
+    accepted, _ = ground_candidates(
+        [_raw("WICKET")], synthetic_corpus, NEWS_DATE.isoformat(),
+        min_len=strategy.answers.min_len, max_len=strategy.answers.max_len,
+    )
+    [cand] = accepted
+    assert cand.article_id == WORDS["WICKET"]["article"]
+    assert cand.evidence_quote == WORDS["WICKET"]["title"]
+
+
+def test_body_word_keeps_its_body_evidence(synthetic_corpus, strategy):
+    accepted, _ = ground_candidates(
+        [_raw("MEDAL")], synthetic_corpus, NEWS_DATE.isoformat(),
+        min_len=strategy.answers.min_len, max_len=strategy.answers.max_len,
+    )
+    [cand] = accepted
+    assert cand.group == "body_sports"
+    assert cand.evidence_quote == WORDS["MEDAL"]["quote"]

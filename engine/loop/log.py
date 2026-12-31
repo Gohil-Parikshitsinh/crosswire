@@ -165,11 +165,16 @@ def render_markdown(entries: list[dict]) -> str:
                 f"- allocator: composition {allocation['composition']}, "
                 f"expected_solves {allocation['expected_solves']}"
                 + (
+                    f" (projected into bounds from {allocation['projected_from']})"
+                    if allocation.get("projected_from")
+                    else ""
+                )
+                + (
                     f" (moved {allocation['move']['from']} -> {allocation['move']['to']}, "
                     f"expected E {allocation['expected_band_error_sum']:.2f}, "
                     f"was {allocation['current_expected_band_error_sum']:.2f})"
-                    if allocation.get("changed")
-                    else " (kept current composition)"
+                    if allocation.get("move")
+                    else " (no further move)"
                 )
             )
         if e.get("reflection_diagnosis"):

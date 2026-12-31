@@ -91,7 +91,9 @@ def _build_words_meta(solve_result: SolveResult, pool: list[GroundedCandidate], 
                 "source_url": cand.source_url,
                 "source_date": cand.source_date,
                 "evidence_quote": cand.evidence_quote,
-                "visible_body": _visible_body(article, VISIBLE_BODY_WORDS),
+                # A headline word must be clued (and judged) from its title
+                # alone -- that is all a non-topic persona ever sees of it.
+                "visible_body": "" if cand.group == "headline" else _visible_body(article, VISIBLE_BODY_WORDS),
             }
         )
     return words_meta

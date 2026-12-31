@@ -129,6 +129,7 @@ def run_round(
     prior_history: list[HistoryEntry],
     strategy_by_version: dict[str, Strategy],
     seed: int = 1,
+    closed_book: bool = False,
 ) -> tuple[HistoryEntry, Strategy]:
     if is_heldout(news_date):
         raise TrainingError(f"refusing to train on held-out date {news_date.isoformat()}")
@@ -155,11 +156,16 @@ def run_round(
     )
     puzzle.plays = [play_obj for play_obj, _ in results]
 
-    closed_book_results = play_all(
-        puzzle, corpus, llm=None, closed_book=True, seed=seed,
-        traces_dir=round_dir / "player_traces_closed_book",
-    )
-    closed_book_plays = {play_obj.persona: play_obj for play_obj, _ in closed_book_results}
+    # Closed-book leakage play is an optional diagnostic: it doubles the
+    # player calls per round, so training leaves it off unless asked.
+    closed_book_results = []
+    closed_book_plays = None
+    if closed_book:
+        closed_book_results = play_all(
+            puzzle, corpus, llm=None, closed_book=True, seed=seed,
+            traces_dir=round_dir / "player_traces_closed_book",
+        )
+        closed_book_plays = {play_obj.persona: play_obj for play_obj, _ in closed_book_results}
 
     (round_dir / "puzzle.json").write_text(puzzle.model_dump_json(indent=2), encoding="utf-8")
 
@@ -232,7 +238,7 @@ def run_round(
     return history_entry, next_strategy
 
 
-def train(dates: list[date], commit: bool = True) -> int:
+def train(dates: list[date], commit: bool = True, closed_book: bool = False) -> int:
     if len(dates) != TOTAL_ROUNDS:
         raise TrainingError(f"train needs exactly {TOTAL_ROUNDS} dates, got {len(dates)}: {dates}")
     for d in dates:
@@ -261,6 +267,7 @@ def train(dates: list[date], commit: bool = True) -> int:
         try:
             history_entry, next_strategy = run_round(
                 i, news_date, current_strategy, prior_history, strategy_by_version,
+                closed_book=closed_book,
             )
         except QuotaExhausted as exc:
             if commit:

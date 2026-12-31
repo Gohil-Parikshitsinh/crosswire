@@ -86,6 +86,18 @@ def classify_visibility(
     return None
 
 
+def _title_source(norm_answer: str, proposed: Article, corpus: DayCorpus, news_date: str) -> Article | None:
+    """The article a headline word must be sourced from: the proposed one
+    if its own title contains the answer, else the first same-day article
+    (by id) whose title does."""
+    if norm_answer in normalize_answer(proposed.title):
+        return proposed
+    for article in sorted(corpus.articles, key=lambda a: a.id):
+        if article.published_date_ist.isoformat() == news_date and norm_answer in normalize_answer(article.title):
+            return article
+    return None
+
+
 def _check_candidate(
     raw: RawCandidate,
     articles_by_id: dict[str, Article],
@@ -128,13 +140,26 @@ def _check_candidate(
     if group is None:
         return None, "visibility_unresolved"
 
+    evidence_quote = raw.evidence_quote
+    if group == "headline":
+        # Personas see every title but no trail text, and only their own
+        # topic's bodies -- so a headline word is solvable only from a
+        # title. Its source must be an article whose TITLE contains the
+        # answer, and its evidence (all its clue may use) is that title,
+        # never a body sentence from some other article.
+        title_article = _title_source(norm_answer, article, corpus, news_date)
+        if title_article is None:
+            return None, "headline_title_source_missing"
+        article = title_article
+        evidence_quote = article.title
+
     candidate = GroundedCandidate(
         answer=norm_answer,
         display_form=raw.display_form or norm_answer.title(),
-        article_id=raw.article_id,
+        article_id=article.id,
         article_topic=article.topic,
         group=group,
-        evidence_quote=raw.evidence_quote,
+        evidence_quote=evidence_quote,
         why_newsworthy=raw.why_newsworthy,
         answer_type=raw.answer_type,
         source_title=article.title,
