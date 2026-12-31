@@ -8,7 +8,7 @@
     "stretch": 0
   },
   "clues": {
-    "directness": 4,
+    "directness": 5,
     "fill_in_blank_max": 2,
     "wordplay_max": 1,
     "context_hint": true
@@ -29,7 +29,7 @@
     "beam": 4
   },
   "lessons": [
-    "Round 1 (4A, 7A): Requesting stretch=1 relaxed into an extra body_sports word, disproportionately benefiting sports_fan.",
-    "Round 1 (6D): Personas can still miss an own-topic headline word, so 5 headlines provide needed buffer to stay in the 5-6 band."
+    "Round 1: 1D (body_entertainment) and 4A (body_sports) missed by their own domain fans, showing directness=4 allows clues to be too oblique for obscure body terms.",
+    "Round 1: 6D (headline) was missed by current_affairs_fan despite topic alignment, indicating headline clues also require unambiguous framing."
   ]
 }

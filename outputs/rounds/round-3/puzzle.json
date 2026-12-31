@@ -2,80 +2,52 @@
   "puzzle_id": "round-3",
   "news_date": "2026-12-26",
   "grid": [
-    "###ADASS#",
-    "###L####P",
-    "#T#J##P#U",
-    "#A#A#FORD",
-    "KITZ##P#D",
-    "#Z#E##L#I",
-    "###ELBA#N",
-    "######R#G",
-    "#########"
+    "#MOGZEE##",
+    "P####L###",
+    "O##L#B##K",
+    "P#JUMANJI",
+    "L##L####T",
+    "ALJAZEE#Z",
+    "R##M#####",
+    "###B#####",
+    "##TAIZ###"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 4,
-      "answer": "ADASS",
-      "clue": "Melbourne synagogue targeted by Iran in political retaliation",
+      "col": 2,
+      "answer": "MOGZEE",
+      "clue": "Social media handle for 62-year-old influencer Morag Atkinson (beauty and fashion trends)",
       "topic": "current_affairs",
       "source": {
-        "title": "Iran designates Australian navy as terrorist organisation in political retaliation ",
-        "url": "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
-        "published_date": "2026-12-26"
-      }
-    },
-    {
-      "id": "1D",
-      "direction": "down",
-      "row": 1,
-      "col": 4,
-      "answer": "ALJAZEE",
-      "clue": "News network whose Islamabad bureau was ordered closed by Pakistan's government",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Pakistan bans Al Jazeera from operating in country in move that ‘undermines press freedom’",
-        "url": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage",
+        "title": "The silver dollar: why 50-plus influencers are fashion and beauty’s hottest ticket",
+        "url": "https://www.theguardian.com/media/2026/dec/26/silver-dollar-influencers-50-plus-influencers-fashion-beauty",
         "published_date": "2026-12-26"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 2,
-      "col": 9,
-      "answer": "PUDDING",
-      "clue": "Rare geological formation in Hertfordshire that shares its name with a traditional holiday dessert",
-      "topic": "current_affairs",
+      "row": 1,
+      "col": 6,
+      "answer": "ELBA",
+      "clue": "Idris who shares a long-standing friendship with King Charles (entertainment)",
+      "topic": "entertainment",
       "source": {
-        "title": "Country diary: Here’s a local speciality – Christmas pudding in rock form",
-        "url": "https://www.theguardian.com/environment/2026/dec/26/country-diary-heres-a-local-speciality-christmas-pudding-in-rock-form",
+        "title": "The Trust review – longtime friends Idris Elba and King Charles have brilliant chemistry",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/the-trust-review-netflix-idris-elba-king-charles-brilliant-chemistry",
         "published_date": "2026-12-26"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 3,
-      "col": 2,
-      "answer": "TAIZ",
-      "clue": "Yemeni municipality where 60 were wounded in a school strike (city)",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
-        "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
-        "published_date": "2026-12-26"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 3,
-      "col": 7,
+      "row": 2,
+      "col": 1,
       "answer": "POPLAR",
-      "clue": "East London neighborhood home to the midwives and nuns of the long-running TV drama",
+      "clue": "East London neighborhood home to the midwives and nuns of the hit TV drama (entertainment)",
       "topic": "entertainment",
       "source": {
         "title": "Call the Midwife: Sisters in Arms review – the TV equivalent of swapping turkey for trout ",
@@ -84,26 +56,12 @@
       }
     },
     {
-      "id": "5A",
-      "direction": "across",
-      "row": 4,
-      "col": 6,
-      "answer": "FORD",
-      "clue": "Automaker planning to cease operations at its Cologne-Niehl facility by 2028",
-      "topic": "current_affairs",
-      "source": {
-        "title": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
-        "url": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
-        "published_date": "2026-12-26"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 5,
-      "col": 1,
-      "answer": "KITZ",
-      "clue": "Heavily backed favorite in the recent King George horse race",
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "LULAMBA",
+      "clue": "Racehorse that claimed an impressive victory at the King George (sports)",
       "topic": "sports",
       "source": {
         "title": "Lulamba makes serious Gold Cup statement with outstanding King George win",
@@ -112,16 +70,58 @@
       }
     },
     {
-      "id": "7A",
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "KITZ",
+      "clue": "Resort town in Austria that entered the King George as the betting favorite (sports)",
+      "topic": "sports",
+      "source": {
+        "title": "Lulamba makes serious Gold Cup statement with outstanding King George win",
+        "url": "https://www.theguardian.com/sport/2026/dec/26/lulamba-serious-gold-cup-statement-outstanding-king-george-vi-chase-win-horse-racing-tips",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
       "direction": "across",
-      "row": 7,
-      "col": 4,
-      "answer": "ELBA",
-      "clue": "Presenter of 'The Trust' aided by a grant earlier in his career",
+      "row": 4,
+      "col": 3,
+      "answer": "JUMANJI",
+      "clue": "Classic board game-themed film featured in this week's entertainment guide",
       "topic": "entertainment",
       "source": {
-        "title": "The Trust review – longtime friends Idris Elba and King Charles have brilliant chemistry",
-        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/the-trust-review-netflix-idris-elba-king-charles-brilliant-chemistry",
+        "title": "From Jumanji to The Traitors: your complete entertainment guide to the week ahead",
+        "url": "https://www.theguardian.com/culture/2026/dec/26/jumanji-making-wallace-hokusai-gromit-your-complete-entertainment-guide-to-the-week-ahead",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "ALJAZEE",
+      "clue": "Broadcaster whose operations were recently banned by Pakistan (current affairs)",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Pakistan bans Al Jazeera from operating in country in move that ‘undermines press freedom’",
+        "url": "https://www.theguardian.com/world/2026/dec/26/pakistan-shuts-al-jazeeras-islamabad-bureau-after-taking-issue-with-separatist-attack-coverage",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "TAIZ",
+      "clue": "Yemeni city where a drone strike recently hit a school (current affairs)",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+        "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
         "published_date": "2026-12-26"
       }
     }
@@ -131,24 +131,24 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "3D",
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
           "guess": "TAIZ"
         },
         {
-          "word": "6A",
-          "guess": ""
-        },
-        {
-          "word": "5A",
-          "guess": "FORD"
-        },
-        {
           "word": "4D",
-          "guess": ""
+          "guess": "LULAMBA"
         },
         {
-          "word": "2D",
-          "guess": "PUDDING"
+          "word": "6A",
+          "guess": "JUMANJI"
         },
         {
           "word": "7A",
@@ -159,7 +159,7 @@
           "guess": ""
         },
         {
-          "word": "1D",
+          "word": "3D",
           "guess": ""
         }
       ],
@@ -170,16 +170,24 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "3D",
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
           "guess": "TAIZ"
         },
         {
-          "word": "6A",
-          "guess": ""
+          "word": "4D",
+          "guess": "LULAMBA"
         },
         {
-          "word": "5A",
-          "guess": ""
+          "word": "6A",
+          "guess": "JUMANJI"
         },
         {
           "word": "7A",
@@ -188,33 +196,37 @@
         {
           "word": "1A",
           "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "POPLAR"
         }
       ],
-      "gave_up": true,
-      "words_solved": 1
+      "gave_up": false,
+      "words_solved": 4
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "3D",
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
           "guess": "TAIZ"
         },
         {
-          "word": "6A",
-          "guess": ""
-        },
-        {
-          "word": "5A",
-          "guess": "FORD"
-        },
-        {
           "word": "4D",
-          "guess": ""
+          "guess": "LULAMBA"
         },
         {
-          "word": "2D",
-          "guess": "PUDDING"
+          "word": "6A",
+          "guess": "JUMANJI"
         },
         {
           "word": "7A",
@@ -222,10 +234,10 @@
         },
         {
           "word": "1A",
-          "guess": "ADASS"
+          "guess": "MOGZEE"
         },
         {
-          "word": "1D",
+          "word": "3D",
           "guess": ""
         }
       ],

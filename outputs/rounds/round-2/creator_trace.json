@@ -146,6 +146,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -157,6 +158,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -168,6 +170,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -179,6 +182,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -190,6 +194,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -201,6 +206,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -212,6 +218,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -223,13 +230,14 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     }
   },
   "excluded_after_judge": [],
   "llm_calls": {
-    "creator_bulk": 4,
+    "creator_bulk": 3,
     "creator_polish": 1,
     "judge": 1
   }

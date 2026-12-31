@@ -29,7 +29,7 @@
   "attempts": [
     {
       "word": "2D",
-      "clue": "Character whose brother teased that she had gone mad while talking to plants",
+      "clue": "Sister accused of talking to plants in a personal story about a music box",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
       "candidates_tried": [],
       "rejections": [],
@@ -40,7 +40,7 @@
     },
     {
       "word": "8A",
-      "clue": "Pop duo that claimed the UK Christmas number one spot for the third time",
+      "clue": "Band whose hit topped the holiday charts for the third time",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
       "candidates_tried": [
         {
@@ -57,7 +57,7 @@
     },
     {
       "word": "4D",
-      "clue": "US defense secretary who reportedly authorized military aid for domestic immigration transport missions.",
+      "clue": "Official who reportedly authorized military aid for immigration enforcement air travel",
       "pattern": "Length 7. Pattern: _ _ _ _ _ _ H . Known: letter 7 = H",
       "candidates_tried": [
         {
@@ -74,12 +74,12 @@
     },
     {
       "word": "5A",
-      "clue": "New presenter tasked with bringing a fresh feel to Desert Island Discs",
+      "clue": "Presenter named the new face of Desert Island Discs",
       "pattern": "Length 5. Pattern: _ _ _ _ E . Known: letter 5 = E",
       "candidates_tried": [
         {
           "answer": "CLARE",
-          "evidence_quote": "Your editorial on Desert Island Discs (18 December) says that Clare Balding, its new host, “is sure to have a Thermos mug of tea",
+          "evidence_quote": "Clare Balding will give a new lease of life to Desert Island Discs",
           "normalized": "CLARE"
         }
       ],
@@ -91,7 +91,7 @@
     },
     {
       "word": "7A",
-      "clue": "Ukrainian president who joined European leaders in pushing for extended holiday truces",
+      "clue": "Leader who advocated extending the halt to fighting between Russia and Ukraine",
       "pattern": "Length 8. Pattern: _ _ _ E _ _ _ _ . Known: letter 4 = E",
       "candidates_tried": [
         {
@@ -113,24 +113,24 @@
     },
     {
       "word": "1A",
-      "clue": "First word in the name of Rio's Bowie-inspired carnival bloc",
+      "clue": "Part of the name of a Bowie-themed Brazilian carnival bloc",
       "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "QUEEN",
+          "answer": "BOWIE",
           "evidence_quote": "Queen, Bowie and the Beatles: British invasion sweeps Brazil’s carnival groups",
-          "normalized": "QUEEN"
+          "normalized": "BOWIE"
         }
       ],
       "rejections": [],
-      "guess": "QUEEN",
+      "guess": "BOWIE",
       "correct": false,
       "streak_after": 2,
       "llm_error": false
     },
     {
       "word": "3D",
-      "clue": "Aquatic devices emitting ultraviolet light to clear toxic algae from US waterways",
+      "clue": "Floating devices using ultraviolet light to remove lake algae",
       "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
@@ -147,17 +147,22 @@
     },
     {
       "word": "6D",
-      "clue": "Avoid relegation, as cited amid Manchester United's recent Premier League slump",
+      "clue": "What Manchester United aim to do to avoid relegation from the top division",
       "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "BATTLE",
+          "answer": "SURVIVE",
           "evidence_quote": "Manchester United are in a tough spot in battle against drop – but history shows it is not over yet",
-          "normalized": "BATTLE"
+          "normalized": "SURVIVE"
         }
       ],
-      "rejections": [],
-      "guess": "BATTLE",
+      "rejections": [
+        {
+          "answer": "SURVIVE",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
       "correct": false,
       "streak_after": 1,
       "llm_error": false

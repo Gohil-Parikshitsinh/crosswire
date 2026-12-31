@@ -5,13 +5,12 @@
       "answer": "BUMBA",
       "group": "body_current_affairs",
       "topic": "current_affairs",
-      "clue": "First word in the name of Rio's Bowie-inspired carnival bloc",
-      "solved_by": [
-        "current_affairs_fan"
-      ],
+      "clue": "Part of the name of a Bowie-themed Brazilian carnival bloc",
+      "solved_by": [],
       "missed_by": [
         "sports_fan",
-        "entertainment_fan"
+        "entertainment_fan",
+        "current_affairs_fan"
       ],
       "never_reached_by": [],
       "closed_book_solved_by": []
@@ -21,7 +20,7 @@
       "answer": "MONA",
       "group": "body_entertainment",
       "topic": "other",
-      "clue": "Character whose brother teased that she had gone mad while talking to plants",
+      "clue": "Sister accused of talking to plants in a personal story about a music box",
       "solved_by": [],
       "missed_by": [
         "sports_fan",
@@ -36,7 +35,7 @@
       "answer": "DRONES",
       "group": "headline",
       "topic": "current_affairs",
-      "clue": "Aquatic devices emitting ultraviolet light to clear toxic algae from US waterways",
+      "clue": "Floating devices using ultraviolet light to remove lake algae",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -51,7 +50,7 @@
       "answer": "HEGSETH",
       "group": "headline",
       "topic": "current_affairs",
-      "clue": "US defense secretary who reportedly authorized military aid for domestic immigration transport missions.",
+      "clue": "Official who reportedly authorized military aid for immigration enforcement air travel",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -66,7 +65,7 @@
       "answer": "CLARE",
       "group": "headline",
       "topic": "entertainment",
-      "clue": "New presenter tasked with bringing a fresh feel to Desert Island Discs",
+      "clue": "Presenter named the new face of Desert Island Discs",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -81,7 +80,7 @@
       "answer": "STAYUP",
       "group": "body_sports",
       "topic": "sports",
-      "clue": "Avoid relegation, as cited amid Manchester United's recent Premier League slump",
+      "clue": "What Manchester United aim to do to avoid relegation from the top division",
       "solved_by": [
         "sports_fan"
       ],
@@ -97,7 +96,7 @@
       "answer": "ZELENSKY",
       "group": "headline",
       "topic": "current_affairs",
-      "clue": "Ukrainian president who joined European leaders in pushing for extended holiday truces",
+      "clue": "Leader who advocated extending the halt to fighting between Russia and Ukraine",
       "solved_by": [],
       "missed_by": [
         "sports_fan",
@@ -112,7 +111,7 @@
       "answer": "WHAM",
       "group": "headline",
       "topic": "entertainment",
-      "clue": "Pop duo that claimed the UK Christmas number one spot for the third time",
+      "clue": "Band whose hit topped the holiday charts for the third time",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -153,6 +152,7 @@
       "give_up_streak_words": [],
       "give_up_streak_groups": [],
       "missed_groups": [
+        "body_current_affairs",
         "body_entertainment",
         "body_sports",
         "headline"

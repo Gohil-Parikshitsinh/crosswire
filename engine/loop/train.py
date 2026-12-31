@@ -16,9 +16,11 @@ from pathlib import Path
 import httpx
 
 from engine.creator.creator import create_puzzle
+from engine.creator.errors import CreatorError
 from engine.creator.strategy import Strategy, load_strategy
 from engine.llm.client import QuotaExhausted
 from engine.llm.errors import RateLimited, ServiceUnavailable
+from engine.loop import allocate
 from engine.loop import log as log_mod
 from engine.loop.controller import decide_next_strategy, save_strategy
 from engine.loop.diagnose import diagnose_round
@@ -37,7 +39,7 @@ STRATEGY_DIR = Path("strategy")
 COMMIT_PATHS = ["outputs", "strategy", "cache/llm"]
 
 COMMIT_FOOTER = (
-    "\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n"
+    "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
     "Claude-Session: https://claude.ai/code/session_014Y4WV76ZLBjK85UYo8FGYq\n"
 )
 
@@ -52,6 +54,22 @@ def load_all_strategies(strategy_dir: Path = STRATEGY_DIR) -> dict[str, Strategy
         strat = Strategy.model_validate(json.loads(path.read_text(encoding="utf-8")))
         out[strat.version] = strat
     return out
+
+
+def _load_prior_rounds_words(round_num: int) -> list[list[dict]]:
+    """One word-outcome list per round strictly before round_num, oldest
+    first, read from each round's already-committed diagnosis.json --
+    the allocator's pooled model needs every completed round's data, not
+    just the in-memory history this process happens to have resumed
+    from."""
+    rounds_words: list[list[dict]] = []
+    for n in range(1, round_num):
+        diagnosis_path = ROUNDS_DIR / f"round-{n}" / "diagnosis.json"
+        if not diagnosis_path.exists():
+            continue
+        diag = json.loads(diagnosis_path.read_text(encoding="utf-8"))
+        rounds_words.append(diag.get("words", []))
+    return rounds_words
 
 
 def _history_entry_from_log(entry: dict) -> HistoryEntry:
@@ -111,6 +129,7 @@ def run_round(
     prior_history: list[HistoryEntry],
     strategy_by_version: dict[str, Strategy],
     seed: int = 1,
+    closed_book: bool = False,
 ) -> tuple[HistoryEntry, Strategy]:
     if is_heldout(news_date):
         raise TrainingError(f"refusing to train on held-out date {news_date.isoformat()}")
@@ -123,9 +142,12 @@ def run_round(
     with client:
         corpus = corpus_mod.build_day(news_date, client, refresh=False)
 
-    puzzle, trace = create_puzzle(
-        corpus, current_strategy, llm=None, puzzle_id=puzzle_id, seed=seed, traces_dir=round_dir,
-    )
+    try:
+        puzzle, trace = create_puzzle(
+            corpus, current_strategy, llm=None, puzzle_id=puzzle_id, seed=seed, traces_dir=round_dir,
+        )
+    except CreatorError as exc:
+        raise TrainingError(f"round {round_num} creator could not assemble a valid puzzle: {exc}") from exc
     (round_dir / f"{puzzle_id}.json").rename(round_dir / "creator_trace.json")
 
     results = play_all(
@@ -134,11 +156,16 @@ def run_round(
     )
     puzzle.plays = [play_obj for play_obj, _ in results]
 
-    closed_book_results = play_all(
-        puzzle, corpus, llm=None, closed_book=True, seed=seed,
-        traces_dir=round_dir / "player_traces_closed_book",
-    )
-    closed_book_plays = {play_obj.persona: play_obj for play_obj, _ in closed_book_results}
+    # Closed-book leakage play is an optional diagnostic: it doubles the
+    # player calls per round, so training leaves it off unless asked.
+    closed_book_results = []
+    closed_book_plays = None
+    if closed_book:
+        closed_book_results = play_all(
+            puzzle, corpus, llm=None, closed_book=True, seed=seed,
+            traces_dir=round_dir / "player_traces_closed_book",
+        )
+        closed_book_plays = {play_obj.persona: play_obj for play_obj, _ in closed_book_results}
 
     (round_dir / "puzzle.json").write_text(puzzle.model_dump_json(indent=2), encoding="utf-8")
 
@@ -160,15 +187,21 @@ def run_round(
         json.dumps(diagnosis.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
-    def _reflect_fn():
+    prior_rounds_words = _load_prior_rounds_words(round_num)
+    allocator_stats = allocate.pooled_stats_from_rounds(
+        prior_rounds_words + [[w.to_dict() for w in diagnosis.words]]
+    )
+
+    def _reflect_fn(allocation):
         return reflect_mod.reflect(
-            current_strategy, prior_history, metrics, diagnosis,
+            current_strategy, prior_history, metrics, diagnosis, allocation,
             news_date.isoformat(), round_num, llm=None, seed=seed,
         )
 
     next_version = f"v{round_num}"
     next_strategy, controller_log = decide_next_strategy(
         current_strategy, metrics, prior_history, strategy_by_version, next_version, _reflect_fn,
+        allocator_stats,
     )
     save_strategy(next_strategy, STRATEGY_DIR)
 
@@ -205,7 +238,7 @@ def run_round(
     return history_entry, next_strategy
 
 
-def train(dates: list[date], commit: bool = True) -> int:
+def train(dates: list[date], commit: bool = True, closed_book: bool = False) -> int:
     if len(dates) != TOTAL_ROUNDS:
         raise TrainingError(f"train needs exactly {TOTAL_ROUNDS} dates, got {len(dates)}: {dates}")
     for d in dates:
@@ -234,6 +267,7 @@ def train(dates: list[date], commit: bool = True) -> int:
         try:
             history_entry, next_strategy = run_round(
                 i, news_date, current_strategy, prior_history, strategy_by_version,
+                closed_book=closed_book,
             )
         except QuotaExhausted as exc:
             if commit:

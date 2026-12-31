@@ -29,7 +29,7 @@
   "attempts": [
     {
       "word": "4A",
-      "clue": "Premier League runner-up in an alternative awards category, ___ Diallo",
+      "clue": "Runner-up for a 2026 Premier League supersub award",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
       "candidates_tried": [],
       "rejections": [],
@@ -40,7 +40,7 @@
     },
     {
       "word": "2A",
-      "clue": "Flood-hit Bolivian town 92 miles north of La Paz",
+      "clue": "Bolivian town located 92 miles north of La Paz (geography)",
       "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
       "candidates_tried": [],
       "rejections": [],
@@ -51,7 +51,7 @@
     },
     {
       "word": "3D",
-      "clue": "Portland NWSL team Sophia Wilson is departing after seven years in the league",
+      "clue": "NWSL team departing Sophia Wilson after seven seasons (soccer)",
       "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
@@ -68,7 +68,7 @@
     },
     {
       "word": "7A",
-      "clue": "Crystal Palace manager suggested as a sensible recruitment target",
+      "clue": "Crystal Palace manager suggested as a potential Manchester United recruit",
       "pattern": "Length 7. Pattern: _ _ _ _ N _ _ . Known: letter 5 = N",
       "candidates_tried": [],
       "rejections": [],
@@ -79,7 +79,7 @@
     },
     {
       "word": "6D",
-      "clue": "Politician receiving taxpayer-funded armed protection (Reform UK leader)",
+      "clue": "Political leader receiving state-funded armed protection (surname)",
       "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
@@ -96,24 +96,24 @@
     },
     {
       "word": "1D",
-      "clue": "One of this year's top ten folk albums, titled Peaks",
+      "clue": "Tenth-ranked 2026 folk record by Peaks (Scottish Gaelic term for a shoreline)",
       "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "CLADACH",
+          "answer": "Mullach",
           "evidence_quote": "10. Peaks – Cladach/Mullach A magical album in two distinct halves, showing the potential for chamber and traditional music to collide adventurously.",
-          "normalized": "CLADACH"
+          "normalized": "MULLACH"
         }
       ],
       "rejections": [],
-      "guess": "CLADACH",
-      "correct": true,
-      "streak_after": 0,
+      "guess": "MULLACH",
+      "correct": false,
+      "streak_after": 1,
       "llm_error": false
     },
     {
       "word": "5D",
-      "clue": "Y-shaped concrete blocks used to defend against waves (coastline protection)",
+      "clue": "Y-shaped concrete blocks used as coastal defenses (coastal protection)",
       "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
@@ -130,7 +130,7 @@
     },
     {
       "word": "8A",
-      "clue": "Tobacco company considering its fifth buyout bid from competitors",
+      "clue": "Tobacco firm considering the fifth bid received from competitors (headline)",
       "pattern": "Length 8. Pattern: _ _ _ E _ _ _ _ . Known: letter 4 = E",
       "candidates_tried": [
         {

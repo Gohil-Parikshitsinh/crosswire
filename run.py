@@ -44,6 +44,10 @@ def train(
         ..., "--dates",
         help="Exactly 5 training dates, e.g. '2026-12-24..2026-12-28' (never a held-out date).",
     ),
+    closed_book: bool = typer.Option(
+        False, "--closed-book/--no-closed-book",
+        help="Also play every puzzle closed-book to measure answer leakage (doubles player calls; off by default).",
+    ),
 ) -> None:
     try:
         parsed = news_cli.parse_dates(dates)
@@ -51,7 +55,7 @@ def train(
         typer.echo(f"Invalid --dates value: {exc}", err=True)
         raise typer.Exit(code=1)
     try:
-        code = train_mod.train(parsed)
+        code = train_mod.train(parsed, closed_book=closed_book)
     except train_mod.TrainingError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1)
@@ -85,15 +89,29 @@ def eval(
     allow_not_ended: bool = typer.Option(
         False, "--allow-not-ended", help="Skip the check that every held-out day's IST calendar day has ended."
     ),
+    seeds: int = typer.Option(
+        1, "--seeds", min=1,
+        help="Build every held-out puzzle with creator seeds 1..N (player seed fixed); report per seed + mean.",
+    ),
 ) -> None:
     try:
-        summary = eval_mod.run_eval(allow_not_ended=allow_not_ended)
+        summary = eval_mod.run_eval(allow_not_ended=allow_not_ended, seeds=seeds)
     except ValueError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1)
     typer.echo(f"latest strategy: {summary['latest_strategy_version']}")
-    typer.echo(f"mean E diff (latest - v0): {summary['mean_E_diff']:+.2f}")
-    typer.echo(f"sign count: {summary['sign_count']}")
+    for seed_summary in summary["per_seed"]:
+        typer.echo(
+            f"seed {seed_summary['seed']}: mean E v0 {seed_summary['mean_E_v0']:.2f}, "
+            f"latest {seed_summary['mean_E_latest']:.2f}, diff {seed_summary['mean_E_diff']:+.2f}, "
+            f"sign count {seed_summary['sign_count']}"
+        )
+    mean = summary["mean_over_seeds"]
+    typer.echo(
+        f"mean over {summary['seeds']} seed(s): E v0 {mean['mean_E_v0']:.2f}, "
+        f"latest {mean['mean_E_latest']:.2f}, diff (latest - v0) {mean['mean_E_diff']:+.2f}"
+    )
+    typer.echo(f"sign count over all (seed, day) pairs: {summary['sign_count']}")
     raise typer.Exit(code=0)
 
 

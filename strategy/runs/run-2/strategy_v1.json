@@ -1,0 +1,35 @@
+{
+  "version": "v1",
+  "composition": {
+    "headline": 5,
+    "body_sports": 0,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 1
+  },
+  "clues": {
+    "directness": 4,
+    "fill_in_blank_max": 2,
+    "wordplay_max": 0,
+    "context_hint": true
+  },
+  "answers": {
+    "min_len": 4,
+    "max_len": 8,
+    "max_len8plus": 1,
+    "prefer_short_name_form": true
+  },
+  "candidates": {
+    "count": 22,
+    "min_per_topic": 4
+  },
+  "grid": {
+    "restarts": 500,
+    "time_budget_s": 10.0,
+    "beam": 4
+  },
+  "lessons": [
+    "Round 1 (1D, 2A, 4A, 7A): body_<topic> words are solved reliably by their own topic fan and missed by the other two personas.",
+    "Round 1 (6D): even a headline word in a persona's own topic can be missed if clue style introduces trickiness, pushing a borderline persona below the 5-6 band."
+  ]
+}

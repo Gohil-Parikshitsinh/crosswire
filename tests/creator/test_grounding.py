@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from engine.creator.extract import RawCandidate
-from engine.creator.grounding import classify_visibility, ground_candidates
+from engine.creator.grounding import classify_visibility, contains_whole_word, ground_candidates
 from engine.news.models import DayCorpus
 from engine.player.normalize import normalize_answer
 
@@ -144,21 +144,22 @@ def test_answer_normalizes_digits_away_entirely_and_is_rejected(synthetic_corpus
     assert rejections[0]["reason"] == "answer_not_in_quote"
 
 
-def test_alphanumeric_answer_like_f1_normalizes_too_short_and_is_rejected(synthetic_corpus, strategy):
-    # "F1" normalizes to "F" (a single letter). The quote happens to
-    # contain a bare "F" (from "firms"), so it clears the substring check
-    # but is still too short regardless of the digit that was stripped away.
+def test_alphanumeric_answer_like_f1_is_rejected_as_a_word_fragment(synthetic_corpus, strategy):
+    # "F1" normalizes to "F" (a single letter). The quote contains an "F"
+    # only inside "firms" -- a fragment of a word, not a whole word -- so
+    # it is rejected before it ever reaches the length check.
     raw = _raw("MERGER", answer="F1")
     accepted, rejections = ground_candidates(
         [raw], synthetic_corpus, NEWS_DATE.isoformat(),
         min_len=strategy.answers.min_len, max_len=strategy.answers.max_len,
     )
     assert accepted == []
-    assert rejections[0]["reason"] == "length_out_of_bounds"
+    assert rejections[0]["reason"] == "answer_not_whole_word"
 
 
 def test_answer_under_three_letters_is_rejected_with_default_bounds(synthetic_corpus, strategy):
-    raw = _raw("SINGER", answer="SI", evidence_quote=WORDS["SINGER"]["quote"])
+    # "at" is a complete word of the ALBUM title, so only its length fails.
+    raw = _raw("ALBUM", answer="AT")
     accepted, rejections = ground_candidates(
         [raw], synthetic_corpus, NEWS_DATE.isoformat(),
         min_len=strategy.answers.min_len, max_len=strategy.answers.max_len,
@@ -235,3 +236,206 @@ def test_duplicate_answers_deduped_and_one_word_per_article(synthetic_corpus, st
     )
     assert len(accepted) == 1
     assert rejections[0]["reason"] == "duplicate_answer"
+
+
+def test_headline_word_sourced_from_another_articles_body_is_resourced_to_its_title(synthetic_corpus, strategy):
+    # SINGER appears in ent-1's TITLE, but the LLM sourced it from the body
+    # of a different article. Title-only readers can never see that body,
+    # so grounding must re-source it to ent-1 and use the title itself as
+    # its only evidence.
+    recap = make_article("ent-9", "Award night recap", "The singer thanked her band on stage.", "entertainment")
+    corpus = DayCorpus(
+        date=synthetic_corpus.date, articles=list(synthetic_corpus.articles) + [recap],
+        corpus_sha256="0" * 64, fetched_at=datetime.now(timezone.utc),
+    )
+    raw = _raw("SINGER", article_id="ent-9", evidence_quote="The singer thanked her band on stage.")
+    accepted, rejections = ground_candidates(
+        [raw], corpus, NEWS_DATE.isoformat(),
+        min_len=strategy.answers.min_len, max_len=strategy.answers.max_len,
+    )
+    assert rejections == []
+    [cand] = accepted
+    assert cand.group == "headline"
+    assert cand.article_id == WORDS["SINGER"]["article"]
+    assert cand.source_title == WORDS["SINGER"]["title"]
+    assert cand.evidence_quote == WORDS["SINGER"]["title"]
+
+
+def test_headline_word_already_sourced_from_its_own_title_keeps_that_source(synthetic_corpus, strategy):
+    accepted, _ = ground_candidates(
+        [_raw("WICKET")], synthetic_corpus, NEWS_DATE.isoformat(),
+        min_len=strategy.answers.min_len, max_len=strategy.answers.max_len,
+    )
+    [cand] = accepted
+    assert cand.article_id == WORDS["WICKET"]["article"]
+    assert cand.evidence_quote == WORDS["WICKET"]["title"]
+
+
+def test_body_word_keeps_its_body_evidence(synthetic_corpus, strategy):
+    accepted, _ = ground_candidates(
+        [_raw("MEDAL")], synthetic_corpus, NEWS_DATE.isoformat(),
+        min_len=strategy.answers.min_len, max_len=strategy.answers.max_len,
+    )
+    [cand] = accepted
+    assert cand.group == "body_sports"
+    assert cand.evidence_quote == WORDS["MEDAL"]["quote"]
+
+
+# --- Whole-word answers (run 3: ALJAZEE, TYRANNOS; run 2: ZELENSKY) -------
+
+
+def _corpus(*articles) -> DayCorpus:
+    return DayCorpus(
+        date=NEWS_DATE, articles=list(articles), corpus_sha256="0" * 64, fetched_at=datetime.now(timezone.utc),
+    )
+
+
+def _ground(raws, corpus, min_len=3, max_len=9):
+    return ground_candidates(raws, corpus, NEWS_DATE.isoformat(), min_len=min_len, max_len=max_len)
+
+
+AL_JAZEERA_TITLE = "Pakistan bans Al Jazeera from operating in country in move that \u2018undermines press freedom\u2019"
+TYRANNOSAURUS_BODY = (
+    "In the very early days of the band, we used to play an obscure Tyrannosaurus Rex song called Jewel."
+)
+
+
+def test_whole_word_matcher_exact_cases():
+    assert contains_whole_word("ALJAZEERA", AL_JAZEERA_TITLE)
+    assert not contains_whole_word("ALJAZEE", AL_JAZEERA_TITLE)
+    assert contains_whole_word("TYRANNOSAURUS", TYRANNOSAURUS_BODY)
+    assert not contains_whole_word("TYRANNOS", TYRANNOSAURUS_BODY)
+    assert not contains_whole_word("ZELENSKY", "Zelenskyy calls for the truce to be extended")
+    assert contains_whole_word("ZELENSKYY", "Zelenskyy calls for the truce to be extended")
+    assert not contains_whole_word("LNER", "the way it leaves them vulnerable to abuse online")
+    # Normalized token boundaries: hyphens split, accents fold, possessives drop.
+    assert contains_whole_word("ALJAZEERA", "the Al-Jazeera bureau")
+    assert contains_whole_word("SUPRE", "Supr\u00e9 enters administration")
+    assert contains_whole_word("RASHFORD", "Rashford\u2019s late goal")
+    assert contains_whole_word("OBRIEN", "O'Brien wins again")
+    assert not contains_whole_word("BRIEN", "O'Brien wins again")
+
+
+def test_aljazee_fragment_of_al_jazeera_is_rejected_and_full_name_accepted():
+    article = make_article("ca-9", AL_JAZEERA_TITLE, "The broadcaster said it would appeal.", "current_affairs")
+    corpus = _corpus(article)
+    fragment = RawCandidate(
+        answer="ALJAZEE", display_form="Al Jazee", article_id="ca-9", evidence_quote=AL_JAZEERA_TITLE,
+        why_newsworthy="n/a", answer_type="team_or_organization",
+    )
+    full = RawCandidate(
+        answer="ALJAZEERA", display_form="Al Jazeera", article_id="ca-9", evidence_quote=AL_JAZEERA_TITLE,
+        why_newsworthy="n/a", answer_type="team_or_organization",
+    )
+    accepted, rejections = _ground([fragment], corpus)
+    assert accepted == []
+    assert rejections[0]["reason"] == "answer_not_whole_word"
+    assert classify_visibility("ALJAZEE", corpus) is None
+
+    accepted, rejections = _ground([full], corpus)
+    assert rejections == []
+    assert accepted[0].answer == "ALJAZEERA"
+    assert accepted[0].group == "headline"
+
+
+def test_tyrannos_fragment_of_tyrannosaurus_is_rejected():
+    article = make_article("ent-9", "Iva Davies from Icehouse meets a fan", TYRANNOSAURUS_BODY, "entertainment")
+    corpus = _corpus(article)
+    raw = RawCandidate(
+        answer="TYRANNOS", display_form="Tyrannos", article_id="ent-9", evidence_quote=TYRANNOSAURUS_BODY,
+        why_newsworthy="n/a", answer_type="team_or_organization",
+    )
+    accepted, rejections = _ground([raw], corpus)
+    assert accepted == []
+    assert rejections[0]["reason"] == "answer_not_whole_word"
+    assert classify_visibility("TYRANNOS", corpus) is None
+    assert classify_visibility("TYRANNOSAURUS", corpus) == "body_entertainment"
+
+
+def test_zelensky_is_rejected_when_the_text_spells_zelenskyy():
+    title = "Zelenskyy calls for the truce to be extended"
+    corpus = _corpus(make_article("ca-9", title, "Talks continue.", "current_affairs"))
+    raw = RawCandidate(
+        answer="ZELENSKY", display_form="Zelensky", article_id="ca-9", evidence_quote=title,
+        why_newsworthy="n/a", answer_type="person",
+    )
+    accepted, rejections = _ground([raw], corpus)
+    assert accepted == []
+    assert rejections[0]["reason"] == "answer_not_whole_word"
+
+
+# --- Topic match (run 3 round 4: LNER labelled body_sports) ----------------
+
+
+def test_lner_inside_vulnerable_in_a_sports_body_does_not_make_it_a_sports_word():
+    # Run 3 round 4: LNER was only in a current-affairs article, but a
+    # sports article's visible body said "vuLNERable", so the old substring
+    # match classified it body_sports. It is a current-affairs body word.
+    sports = make_article(
+        "sports-9", "From sandpapergate to the Swans saga: a year in Australian sport",
+        "Players say the way it leaves them vulnerable to abuse online is the hardest part.", "sports",
+    )
+    rail_body = "LNER is aiming to run a full timetable despite the warnings."
+    rail = make_article(
+        "ca-9", "Rail passengers urged to avoid Sunday travel across northern England", rail_body, "current_affairs",
+    )
+    corpus = _corpus(sports, rail)
+    raw = RawCandidate(
+        answer="LNER", display_form="LNER", article_id="ca-9", evidence_quote=rail_body,
+        why_newsworthy="n/a", answer_type="team_or_organization",
+    )
+    assert classify_visibility("LNER", corpus) == "body_current_affairs"
+    accepted, rejections = _ground([raw], corpus)
+    assert rejections == []
+    [cand] = accepted
+    assert cand.group == "body_current_affairs"
+    assert cand.article_topic == "current_affairs"
+    assert cand.article_id == "ca-9"
+
+
+def test_body_word_sourced_from_another_topics_article_is_resourced_to_its_own_topic():
+    # WEMBLEY is in both a sports and a current-affairs visible body. The
+    # sports body wins the visibility class (body_sports), so the word must
+    # come from the sports article -- even though the LLM proposed the
+    # current-affairs one -- with evidence from the sports article's body.
+    sports = make_article(
+        "sports-9", "Cup final venue confirmed",
+        "Organisers met on Monday. The final will be played at Wembley next May.", "sports",
+    )
+    ca_body = "Police closed roads near Wembley after the protest."
+    ca = make_article("ca-9", "Protest disrupts north London traffic", ca_body, "current_affairs")
+    corpus = _corpus(sports, ca)
+    raw = RawCandidate(
+        answer="WEMBLEY", display_form="Wembley", article_id="ca-9", evidence_quote=ca_body,
+        why_newsworthy="n/a", answer_type="place",
+    )
+    accepted, rejections = _ground([raw], corpus)
+    assert rejections == []
+    [cand] = accepted
+    assert cand.group == "body_sports"
+    assert cand.article_id == "sports-9"
+    assert cand.article_topic == "sports"
+    assert cand.source_title == "Cup final venue confirmed"
+    assert cand.evidence_quote == "The final will be played at Wembley next May."
+
+
+def test_stretch_word_comes_only_from_an_other_topic_article(synthetic_corpus, strategy):
+    accepted, _ = ground_candidates(
+        [_raw("MERGER")], synthetic_corpus, NEWS_DATE.isoformat(),
+        min_len=strategy.answers.min_len, max_len=strategy.answers.max_len,
+    )
+    [cand] = accepted
+    assert cand.group == "stretch"
+    assert cand.article_topic == "other"
+
+
+def test_every_grounded_body_and_stretch_word_matches_its_articles_topic(synthetic_corpus, strategy):
+    accepted, _ = ground_candidates(
+        [_raw(a) for a in WORDS], synthetic_corpus, NEWS_DATE.isoformat(),
+        min_len=strategy.answers.min_len, max_len=strategy.answers.max_len,
+    )
+    for cand in accepted:
+        if cand.group.startswith("body_"):
+            assert cand.article_topic == cand.group.removeprefix("body_")
+        elif cand.group == "stretch":
+            assert cand.article_topic == "other"

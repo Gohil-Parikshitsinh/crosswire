@@ -19,7 +19,7 @@
       "row": 1,
       "col": 1,
       "answer": "BUMBA",
-      "clue": "First word in the name of Rio's Bowie-inspired carnival bloc",
+      "clue": "Part of the name of a Bowie-themed Brazilian carnival bloc",
       "topic": "current_affairs",
       "source": {
         "title": "Queen, Bowie and the Beatles: British invasion sweeps Brazil’s carnival groups",
@@ -33,7 +33,7 @@
       "row": 1,
       "col": 3,
       "answer": "MONA",
-      "clue": "Character whose brother teased that she had gone mad while talking to plants",
+      "clue": "Sister accused of talking to plants in a personal story about a music box",
       "topic": "other",
       "source": {
         "title": "The gift that changed me: I opened the music box – and was suddenly in another world",
@@ -47,7 +47,7 @@
       "row": 2,
       "col": 7,
       "answer": "DRONES",
-      "clue": "Aquatic devices emitting ultraviolet light to clear toxic algae from US waterways",
+      "clue": "Floating devices using ultraviolet light to remove lake algae",
       "topic": "current_affairs",
       "source": {
         "title": "Floating drones use UV light to clear US lakes of dangerous algae",
@@ -61,7 +61,7 @@
       "row": 3,
       "col": 5,
       "answer": "HEGSETH",
-      "clue": "US defense secretary who reportedly authorized military aid for domestic immigration transport missions.",
+      "clue": "Official who reportedly authorized military aid for immigration enforcement air travel",
       "topic": "current_affairs",
       "source": {
         "title": "Hegseth reportedly approves Pentagon support for ICE deportation flights",
@@ -75,7 +75,7 @@
       "row": 4,
       "col": 1,
       "answer": "CLARE",
-      "clue": "New presenter tasked with bringing a fresh feel to Desert Island Discs",
+      "clue": "Presenter named the new face of Desert Island Discs",
       "topic": "entertainment",
       "source": {
         "title": "Clare Balding will give a new lease of life to Desert Island Discs",
@@ -89,7 +89,7 @@
       "row": 4,
       "col": 9,
       "answer": "STAYUP",
-      "clue": "Avoid relegation, as cited amid Manchester United's recent Premier League slump",
+      "clue": "What Manchester United aim to do to avoid relegation from the top division",
       "topic": "sports",
       "source": {
         "title": "Manchester United are in a tough spot in battle against drop – but history shows it is not over yet",
@@ -103,7 +103,7 @@
       "row": 7,
       "col": 2,
       "answer": "ZELENSKY",
-      "clue": "Ukrainian president who joined European leaders in pushing for extended holiday truces",
+      "clue": "Leader who advocated extending the halt to fighting between Russia and Ukraine",
       "topic": "current_affairs",
       "source": {
         "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
@@ -117,7 +117,7 @@
       "row": 9,
       "col": 4,
       "answer": "WHAM",
-      "clue": "Pop duo that claimed the UK Christmas number one spot for the third time",
+      "clue": "Band whose hit topped the holiday charts for the third time",
       "topic": "entertainment",
       "source": {
         "title": "Wham!’s Last Christmas becomes UK Christmas No 1 for third time",
@@ -152,7 +152,7 @@
         },
         {
           "word": "1A",
-          "guess": "DAVID"
+          "guess": "QUEEN"
         },
         {
           "word": "3D",
@@ -191,7 +191,7 @@
         },
         {
           "word": "1A",
-          "guess": "QUEEN"
+          "guess": "BOWIE"
         },
         {
           "word": "3D",
@@ -199,7 +199,7 @@
         },
         {
           "word": "6D",
-          "guess": "BATTLE"
+          "guess": ""
         }
       ],
       "gave_up": false,
@@ -230,7 +230,7 @@
         },
         {
           "word": "1A",
-          "guess": "BUMBA"
+          "guess": "BOWIE"
         },
         {
           "word": "3D",
@@ -238,11 +238,11 @@
         },
         {
           "word": "6D",
-          "guess": "BATTLE"
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 4
     }
   ]
 }

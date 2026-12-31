@@ -6,7 +6,8 @@ import pytest
 
 from engine.creator.errors import CreatorError
 from engine.creator.grounding import GroundedCandidate
-from engine.creator.select import select_words
+from engine.creator.select import _feasible_compositions, select_words
+from engine.creator.strategy import GROUP_KEYS, Composition, composition_within_bounds
 
 from conftest import WORDS
 
@@ -72,24 +73,81 @@ def test_raises_creator_error_when_pool_stays_too_small(fast_strategy):
         select_words(short_pool, fast_strategy, seed=1)
 
 
-def test_relaxed_composition_rung_used_when_two_groups_are_empty(fast_strategy):
+def test_relaxed_composition_rung_stays_within_bounds_when_stretch_is_empty(fast_strategy):
     # The exact same known-good, reliably-interlocking 8-word set FULL_POOL
-    # always uses -- but RUPEE and MERGER are relabelled to "headline" (as
-    # if grounding had found them only in some other article's title), so
-    # body_current_affairs and stretch have zero real candidates at once.
-    # solve_grid can still place all 8 words (nothing about their answers
-    # or geometry changed); only the composition the strategy wanted is
-    # infeasible, which is exactly what this rung exists to relax.
+    # always uses -- but MERGER is relabelled to "headline" (as if grounding
+    # had found it only in some other article's title), so the stretch
+    # group has zero real candidates. solve_grid can still place all 8 words;
+    # only the target composition is infeasible, and the nearest composition
+    # INSIDE the bounds (headline 5, stretch 0) is what the relaxed rung uses.
+    pool = [dataclasses.replace(c, group="headline") if c.answer == "MERGER" else c for c in FULL_POOL]
+
+    solve_result, final_pool, rung, realized = select_words(pool, fast_strategy, seed=1)
+    assert rung == "relaxed_composition"
+    assert realized == {
+        "headline": 5, "body_sports": 1, "body_entertainment": 1, "body_current_affairs": 1, "stretch": 0,
+    }
+    assert composition_within_bounds(realized)
+    assert {p.answer for p in solve_result.placements} == set(WORDS)
+
+
+def test_empty_body_group_fails_cleanly_instead_of_breaking_its_floor(fast_strategy):
+    # RUPEE and MERGER both relabelled "headline": body_current_affairs is
+    # empty and headline has 6. Every placeable 8-word grid would need
+    # body_current_affairs = 0 (below its floor of 1) or headline = 6 (above
+    # its cap of 5), so after the targeted extra-candidate call for the
+    # missing group comes back empty, selection must raise -- never
+    # silently place an out-of-bounds grid.
     pool = [
         dataclasses.replace(c, group="headline") if c.answer in {"RUPEE", "MERGER"} else c
         for c in FULL_POOL
     ]
+    asked_for: list[str] = []
 
-    solve_result, final_pool, rung, realized = select_words(pool, fast_strategy, seed=1)
-    assert rung == "relaxed_composition"
-    assert realized != fast_strategy.composition.as_dict()
-    assert realized["body_current_affairs"] == 0
-    assert realized["stretch"] == 0
-    assert sum(realized.values()) == 8
-    assert len(solve_result.placements) == 8
-    assert {p.answer for p in solve_result.placements} == set(WORDS)
+    def more_candidates(missing_groups: list[str]) -> list[GroundedCandidate]:
+        asked_for.extend(missing_groups)
+        return []
+
+    with pytest.raises(CreatorError, match="within the composition bounds"):
+        select_words(pool, fast_strategy, seed=1, more_candidates_fn=more_candidates)
+    assert "body_current_affairs" in asked_for  # (stretch is short of its target too)
+
+
+def test_round4_case_two_stretch_words_is_never_placed(fast_strategy):
+    # Run 3 round 4 (2026-12-27): too few headline candidates, and the old
+    # fill-in placed headline 3 + stretch 2. Reproduce the shape: ALBUM
+    # relabelled to "stretch" leaves headline 3 and stretch 2 -- the only
+    # placeable 8-word grid. Stretch is capped at 1, so this must fail
+    # (after asking for more headline candidates), not exceed the cap.
+    pool = [dataclasses.replace(c, group="stretch") if c.answer == "ALBUM" else c for c in FULL_POOL]
+    asked_for: list[str] = []
+
+    def more_candidates(missing_groups: list[str]) -> list[GroundedCandidate]:
+        asked_for.extend(missing_groups)
+        return []
+
+    with pytest.raises(CreatorError):
+        select_words(pool, fast_strategy, seed=1, more_candidates_fn=more_candidates)
+    assert asked_for == ["headline"]
+
+
+def test_target_outside_bounds_is_refused(fast_strategy):
+    out_of_bounds = Composition(
+        headline=4, body_sports=1, body_entertainment=1, body_current_affairs=0, stretch=2
+    )
+    strategy = fast_strategy.model_copy(update={"composition": out_of_bounds})
+    with pytest.raises(CreatorError, match="outside the hard bounds"):
+        select_words(FULL_POOL, strategy, seed=1)
+
+
+def test_feasible_compositions_never_leave_the_bounds():
+    plenty = {g: 8 for g in GROUP_KEYS}
+    target = {"headline": 4, "body_sports": 1, "body_entertainment": 1, "body_current_affairs": 1, "stretch": 1}
+    compositions = _feasible_compositions(target, plenty)
+    assert compositions, "the bounds admit many compositions"
+    assert all(composition_within_bounds(c) for c in compositions)
+    assert compositions[0] == target
+    for c in compositions:
+        assert 3 <= c["headline"] <= 5
+        assert c["stretch"] <= 1
+        assert min(c["body_sports"], c["body_entertainment"], c["body_current_affairs"]) >= 1

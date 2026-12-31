@@ -2,10 +2,10 @@
   "words": [
     {
       "word_id": "1A",
-      "answer": "ADASS",
+      "answer": "MOGZEE",
       "group": "body_current_affairs",
       "topic": "current_affairs",
-      "clue": "Melbourne synagogue targeted by Iran in political retaliation",
+      "clue": "Social media handle for 62-year-old influencer Morag Atkinson (beauty and fashion trends)",
       "solved_by": [
         "current_affairs_fan"
       ],
@@ -17,43 +17,42 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "1D",
-      "answer": "ALJAZEE",
+      "word_id": "2D",
+      "answer": "ELBA",
       "group": "headline",
-      "topic": "current_affairs",
-      "clue": "News network whose Islamabad bureau was ordered closed by Pakistan's government",
+      "topic": "entertainment",
+      "clue": "Idris who shares a long-standing friendship with King Charles (entertainment)",
       "solved_by": [],
       "missed_by": [
         "sports_fan",
+        "entertainment_fan",
         "current_affairs_fan"
       ],
-      "never_reached_by": [
-        "entertainment_fan"
-      ],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "2D",
-      "answer": "PUDDING",
-      "group": "headline",
-      "topic": "current_affairs",
-      "clue": "Rare geological formation in Hertfordshire that shares its name with a traditional holiday dessert",
-      "solved_by": [
-        "sports_fan",
-        "current_affairs_fan"
-      ],
-      "missed_by": [],
-      "never_reached_by": [
-        "entertainment_fan"
-      ],
+      "never_reached_by": [],
       "closed_book_solved_by": []
     },
     {
       "word_id": "3D",
-      "answer": "TAIZ",
+      "answer": "POPLAR",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "East London neighborhood home to the midwives and nuns of the hit TV drama (entertainment)",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4D",
+      "answer": "LULAMBA",
       "group": "headline",
-      "topic": "current_affairs",
-      "clue": "Yemeni municipality where 60 were wounded in a school strike (city)",
+      "topic": "sports",
+      "clue": "Racehorse that claimed an impressive victory at the King George (sports)",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -64,43 +63,41 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "4D",
-      "answer": "POPLAR",
-      "group": "body_entertainment",
-      "topic": "entertainment",
-      "clue": "East London neighborhood home to the midwives and nuns of the long-running TV drama",
+      "word_id": "5D",
+      "answer": "KITZ",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Resort town in Austria that entered the King George as the betting favorite (sports)",
       "solved_by": [],
       "missed_by": [
         "sports_fan",
+        "entertainment_fan",
         "current_affairs_fan"
-      ],
-      "never_reached_by": [
-        "entertainment_fan"
-      ],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "5A",
-      "answer": "FORD",
-      "group": "headline",
-      "topic": "current_affairs",
-      "clue": "Automaker planning to cease operations at its Cologne-Niehl facility by 2028",
-      "solved_by": [
-        "sports_fan",
-        "current_affairs_fan"
-      ],
-      "missed_by": [
-        "entertainment_fan"
       ],
       "never_reached_by": [],
       "closed_book_solved_by": []
     },
     {
       "word_id": "6A",
-      "answer": "KITZ",
-      "group": "body_sports",
-      "topic": "sports",
-      "clue": "Heavily backed favorite in the recent King George horse race",
+      "answer": "JUMANJI",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "Classic board game-themed film featured in this week's entertainment guide",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "ALJAZEE",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Broadcaster whose operations were recently banned by Pakistan (current affairs)",
       "solved_by": [],
       "missed_by": [
         "sports_fan",
@@ -111,17 +108,17 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "7A",
-      "answer": "ELBA",
+      "word_id": "8A",
+      "answer": "TAIZ",
       "group": "headline",
-      "topic": "entertainment",
-      "clue": "Presenter of 'The Trust' aided by a grant earlier in his career",
-      "solved_by": [],
-      "missed_by": [
+      "topic": "current_affairs",
+      "clue": "Yemeni city where a drone strike recently hit a school (current affairs)",
+      "solved_by": [
         "sports_fan",
         "entertainment_fan",
         "current_affairs_fan"
       ],
+      "missed_by": [],
       "never_reached_by": [],
       "closed_book_solved_by": []
     }
@@ -133,10 +130,11 @@
       "give_up_streak_words": [
         "7A",
         "1A",
-        "1D"
+        "3D"
       ],
       "give_up_streak_groups": [
         "body_current_affairs",
+        "body_entertainment",
         "headline"
       ],
       "missed_groups": [
@@ -148,18 +146,9 @@
     },
     "entertainment_fan": {
       "persona": "entertainment_fan",
-      "gave_up": true,
-      "give_up_streak_words": [
-        "6A",
-        "5A",
-        "7A",
-        "1A"
-      ],
-      "give_up_streak_groups": [
-        "body_current_affairs",
-        "body_sports",
-        "headline"
-      ],
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
       "missed_groups": [
         "body_current_affairs",
         "body_sports",

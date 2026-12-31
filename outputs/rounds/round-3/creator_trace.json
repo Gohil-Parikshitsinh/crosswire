@@ -96,7 +96,7 @@
       "reason": "answer_not_in_quote"
     }
   ],
-  "selection_rung": "targeted_extraction",
+  "selection_rung": "exact",
   "target_composition": {
     "headline": 5,
     "body_sports": 1,
@@ -114,51 +114,51 @@
   "placed_words": [
     {
       "id": "1A",
-      "answer": "ADASS",
+      "answer": "MOGZEE",
       "group": "body_current_affairs",
       "topic": "current_affairs"
     },
     {
-      "id": "1D",
-      "answer": "ALJAZEE",
-      "group": "headline",
-      "topic": "current_affairs"
-    },
-    {
       "id": "2D",
-      "answer": "PUDDING",
+      "answer": "ELBA",
       "group": "headline",
-      "topic": "current_affairs"
+      "topic": "entertainment"
     },
     {
       "id": "3D",
-      "answer": "TAIZ",
-      "group": "headline",
-      "topic": "current_affairs"
-    },
-    {
-      "id": "4D",
       "answer": "POPLAR",
       "group": "body_entertainment",
       "topic": "entertainment"
     },
     {
-      "id": "5A",
-      "answer": "FORD",
+      "id": "4D",
+      "answer": "LULAMBA",
       "group": "headline",
-      "topic": "current_affairs"
+      "topic": "sports"
     },
     {
-      "id": "6A",
+      "id": "5D",
       "answer": "KITZ",
       "group": "body_sports",
       "topic": "sports"
     },
     {
-      "id": "7A",
-      "answer": "ELBA",
+      "id": "6A",
+      "answer": "JUMANJI",
       "group": "headline",
       "topic": "entertainment"
+    },
+    {
+      "id": "7A",
+      "answer": "ALJAZEE",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "8A",
+      "answer": "TAIZ",
+      "group": "headline",
+      "topic": "current_affairs"
     }
   ],
   "judge_results": {
@@ -167,11 +167,12 @@
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
-      "breakfast_ok": true,
+      "breakfast_ok": false,
       "news_specific": true,
       "all_claims_supported": true,
-      "fairness": 5,
-      "passed": true
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
     },
     "1D": {
       "word_id": "1D",
@@ -181,6 +182,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -192,6 +194,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -203,6 +206,7 @@
       "breakfast_ok": false,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 4,
       "passed": false
     },
@@ -214,6 +218,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -225,35 +230,40 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
     "6A": {
       "word_id": "6A",
-      "supported": true,
-      "unique_fit": true,
-      "leaks_answer": false,
-      "breakfast_ok": true,
-      "news_specific": true,
-      "all_claims_supported": true,
-      "fairness": 5,
-      "passed": true
+      "supported": false,
+      "unique_fit": false,
+      "leaks_answer": true,
+      "breakfast_ok": false,
+      "news_specific": false,
+      "all_claims_supported": false,
+      "solvable_from_title": false,
+      "fairness": 0,
+      "passed": false
     },
     "7A": {
       "word_id": "7A",
-      "supported": true,
-      "unique_fit": true,
-      "leaks_answer": false,
-      "breakfast_ok": true,
-      "news_specific": true,
-      "all_claims_supported": true,
-      "fairness": 5,
-      "passed": true
+      "supported": false,
+      "unique_fit": false,
+      "leaks_answer": true,
+      "breakfast_ok": false,
+      "news_specific": false,
+      "all_claims_supported": false,
+      "solvable_from_title": false,
+      "fairness": 0,
+      "passed": false
     }
   },
-  "excluded_after_judge": [],
+  "excluded_after_judge": [
+    "1A"
+  ],
   "llm_calls": {
-    "creator_bulk": 5,
+    "creator_bulk": 10,
     "creator_polish": 1,
     "judge": 1
   }

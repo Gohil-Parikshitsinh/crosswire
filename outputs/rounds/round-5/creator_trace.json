@@ -3,7 +3,7 @@
   "strategy_version": "v4",
   "news_date": "2026-12-28",
   "candidates_extracted": 20,
-  "candidates_accepted": 14,
+  "candidates_accepted": 13,
   "rejections": [
     {
       "answer": "BORROLOOLA",
@@ -34,6 +34,12 @@
       "article_id": "tv-and-radio/2026/dec/28/tv-tonight-charlotte-church-claudia-winkleman-the-piano",
       "evidence_quote": "The last critics’ cook-off saw Jay Rayner triumph. Can he hang on to his crown?",
       "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "SARA",
+      "article_id": "tv-and-radio/2026/dec/28/in-bed-with-michelle-de-swarte-and-jordan-stephens-best-podcasts-of-the-week",
+      "evidence_quote": "Yet a mistrial was declared, and Sara Colucci’s incredibly strange death has never",
+      "reason": "article_already_used"
     },
     {
       "answer": "OASIS",
@@ -125,65 +131,78 @@
   },
   "placed_words": [
     {
-      "id": "1A",
-      "answer": "BEAU",
-      "group": "headline",
-      "topic": "sports"
-    },
-    {
       "id": "1D",
-      "answer": "BAYER",
-      "group": "headline",
-      "topic": "current_affairs"
-    },
-    {
-      "id": "2D",
-      "answer": "SLADE",
+      "answer": "RASHFORD",
       "group": "headline",
       "topic": "sports"
     },
     {
-      "id": "3D",
-      "answer": "LUCIE",
-      "group": "body_entertainment",
-      "topic": "entertainment"
-    },
-    {
-      "id": "3A",
-      "answer": "LIZARD",
-      "group": "body_current_affairs",
-      "topic": "current_affairs"
-    },
-    {
-      "id": "4D",
-      "answer": "DART",
-      "group": "body_sports",
-      "topic": "sports"
-    },
-    {
-      "id": "5A",
+      "id": "2A",
       "answer": "BRACQ",
       "group": "headline",
       "topic": "current_affairs"
     },
     {
+      "id": "2D",
+      "answer": "BEAU",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "3A",
+      "answer": "SLADE",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "4D",
+      "answer": "ELLIS",
+      "group": "body_entertainment",
+      "topic": "entertainment"
+    },
+    {
+      "id": "5D",
+      "answer": "BRENT",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
       "id": "6A",
+      "answer": "LIZARD",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "7A",
       "answer": "VIETJET",
       "group": "headline",
       "topic": "current_affairs"
     }
   ],
   "judge_results": {
-    "1A": {
-      "word_id": "1A",
+    "1D": {
+      "word_id": "1D",
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
+    },
+    "2A": {
+      "word_id": "2A",
+      "supported": false,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": false,
+      "all_claims_supported": false,
+      "solvable_from_title": false,
+      "fairness": 2,
+      "passed": false
     },
     "2D": {
       "word_id": "2D",
@@ -193,30 +212,33 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
-    "3D": {
-      "word_id": "3D",
+    "3A": {
+      "word_id": "3A",
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
-    "4A": {
-      "word_id": "4A",
-      "supported": false,
+    "4D": {
+      "word_id": "4D",
+      "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
       "breakfast_ok": true,
       "news_specific": true,
-      "all_claims_supported": false,
-      "fairness": 2,
-      "passed": false
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
     },
     "5D": {
       "word_id": "5D",
@@ -226,17 +248,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
-      "fairness": 5,
-      "passed": true
-    },
-    "5A": {
-      "word_id": "5A",
-      "supported": true,
-      "unique_fit": true,
-      "leaks_answer": false,
-      "breakfast_ok": true,
-      "news_specific": true,
-      "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -248,6 +260,7 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     },
@@ -259,15 +272,14 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
+      "solvable_from_title": true,
       "fairness": 5,
       "passed": true
     }
   },
-  "excluded_after_judge": [
-    "4A"
-  ],
+  "excluded_after_judge": [],
   "llm_calls": {
-    "creator_bulk": 8,
+    "creator_bulk": 6,
     "creator_polish": 1,
     "judge": 1
   }

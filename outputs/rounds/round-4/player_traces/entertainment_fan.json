@@ -7,163 +7,81 @@
   "context_token_estimate": 10854,
   "visible_body_words": 250,
   "triage_scores": {
-    "1A": 0,
+    "1D": 0,
+    "2A": 0,
     "2D": 0,
-    "3A": 0,
-    "4D": 0,
+    "3D": 0,
+    "4A": 0,
     "5D": 0,
-    "6D": 0,
-    "7D": 0,
-    "8A": 0
+    "6A": 0,
+    "7A": 0
   },
   "order": [
-    "1A",
-    "6D",
-    "7D",
-    "2D",
-    "3A",
-    "4D",
-    "5D",
-    "8A"
+    "6A",
+    "4A",
+    "7A",
+    "1D"
   ],
   "attempts": [
     {
-      "word": "1A",
-      "clue": "Andy Burnham’s pet canine slated to move into Downing Street (pet dog)",
+      "word": "6A",
+      "clue": "Operator aiming to run a full timetable despite Sunday travel warnings (rail)",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "LARRY",
-          "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
-          "normalized": "LARRY"
-        }
-      ],
-      "rejections": [
-        {
-          "answer": "LARRY",
-          "reason": "wrong_length"
-        }
-      ],
+      "candidates_tried": [],
+      "rejections": [],
       "guess": "",
       "correct": false,
       "streak_after": 1,
       "llm_error": false
     },
     {
-      "word": "6D",
-      "clue": "Retired resident of Edinburgh who shared a meal with a Green party member (dining guest)",
-      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [],
-      "rejections": [],
+      "word": "4A",
+      "clue": "Television comedy series credited to Philippa Dunne alongside Motherland",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "AMANDALAND",
+          "evidence_quote": "Philippa Dunne looks back: ‘Anne in Motherland is me at 13, trying to fit in’",
+          "normalized": "AMANDALAND"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "AMANDALAND",
+          "reason": "wrong_length"
+        }
+      ],
       "guess": "",
       "correct": false,
       "streak_after": 2,
       "llm_error": false
     },
     {
-      "word": "7D",
-      "clue": "Rapper whose scheduled performance preceded a tragic stadium crush in Cameroon (musician)",
-      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "Tiakola",
-          "evidence_quote": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
-          "normalized": "TIAKOLA"
-        }
-      ],
-      "rejections": [
-        {
-          "answer": "Tiakola",
-          "reason": "wrong_length"
-        }
-      ],
+      "word": "7A",
+      "clue": "Drink consumed in three cruisers by a teenager before a party began",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
       "guess": "",
       "correct": false,
       "streak_after": 3,
       "llm_error": false
     },
     {
-      "word": "2D",
-      "clue": "The longtime Downing Street mouser potentially facing a new canine housemate (cat)",
-      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "word": "1D",
+      "clue": "Character played by David Suchet in a critical holiday episode review",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "LARRY",
-          "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
-          "normalized": "LARRY"
+          "answer": "SUCHET",
+          "evidence_quote": "Ludwig Christmas special review – not even David Suchet can save this weak, will-this-do festive aside",
+          "normalized": "SUCHET"
         }
       ],
       "rejections": [],
-      "guess": "LARRY",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "3A",
-      "clue": "He suggested potential military action against Cuba on Christmas Eve (US politics)",
-      "pattern": "Length 5. Pattern: _ R _ _ _ . Known: letter 2 = R",
-      "candidates_tried": [
-        {
-          "answer": "TRUMP",
-          "evidence_quote": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
-          "normalized": "TRUMP"
-        }
-      ],
-      "rejections": [],
-      "guess": "TRUMP",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "4D",
-      "clue": "Village in Kent where volunteers monitor rare turtle doves (location)",
-      "pattern": "Length 6. Pattern: M _ _ _ _ _ . Known: letter 1 = M",
-      "candidates_tried": [],
-      "rejections": [],
-      "guess": "",
+      "guess": "SUCHET",
       "correct": false,
-      "streak_after": 1,
-      "llm_error": false
-    },
-    {
-      "word": "5D",
-      "clue": "Police operation calling for new roadside drug testing powers (law enforcement)",
-      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "LIMIT",
-          "evidence_quote": "Uphill battle against drug driving Britain police operation limit",
-          "normalized": "LIMIT"
-        }
-      ],
-      "rejections": [
-        {
-          "answer": "LIMIT",
-          "reason": "ungrounded"
-        }
-      ],
-      "guess": "",
-      "correct": false,
-      "streak_after": 2,
-      "llm_error": false
-    },
-    {
-      "word": "8A",
-      "clue": "Band whose frontman, Iva Davies, reunited with a fan from Poland (group)",
-      "pattern": "Length 8. Pattern: _ _ _ _ _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "ICEHOUSE",
-          "evidence_quote": "Iva Davies from Icehouse: ‘It was extraordinary after 30-odd years to meet Robert from Poland!’",
-          "normalized": "ICEHOUSE"
-        }
-      ],
-      "rejections": [],
-      "guess": "ICEHOUSE",
-      "correct": true,
-      "streak_after": 0,
+      "streak_after": 4,
       "llm_error": false
     }
   ]

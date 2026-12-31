@@ -2,108 +2,38 @@
   "puzzle_id": "round-5",
   "news_date": "2026-12-28",
   "grid": [
-    "#BEAU#S##",
-    "#A####L##",
-    "#Y#LIZARD",
-    "#E#U##D#A",
-    "BRACQ#E#R",
-    "###I####T",
-    "#VIETJET#",
-    "#########",
-    "#########"
+    "R#BRACQ##",
+    "A#E######",
+    "SLADE####",
+    "H#U#L####",
+    "F###L##B#",
+    "O##LIZARD",
+    "R###S##E#",
+    "D######N#",
+    "#VIETJET#"
   ],
   "words": [
-    {
-      "id": "1A",
-      "direction": "across",
-      "row": 1,
-      "col": 2,
-      "answer": "BEAU",
-      "clue": "Greaves, the history-making PDC World Championship competitor (darts)",
-      "topic": "sports",
-      "source": {
-        "title": "Beau Greaves makes history as first woman to reach PDC World Championship last 16",
-        "url": "https://www.theguardian.com/sport/2026/dec/27/beau-graves-jack-drayton-luke-littler-pdc-world-championship-darts-history",
-        "published_date": "2026-12-28"
-      }
-    },
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 2,
-      "answer": "BAYER",
-      "clue": "Company resuming a program for UK patients to receive free early access to medications",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Bayer to resume scheme giving UK patients early access to cancer drugs ",
-        "url": "https://www.theguardian.com/business/2026/dec/28/bayer-early-uk-access-cancer-drugs-vat-lifted-pharma",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "2D",
-      "direction": "down",
-      "row": 1,
-      "col": 7,
-      "answer": "SLADE",
-      "clue": "Henry who landed a 76th-minute penalty in his 200th league game for Exeter (rugby)",
-      "topic": "sports",
-      "source": {
-        "title": "Slade delivers another Christmas hit for Exeter with tense win against Saracens",
-        "url": "https://www.theguardian.com/sport/2026/dec/27/exeter-saracens-prem-rugby-union-match-report",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 3,
-      "col": 4,
-      "answer": "LUCIE",
-      "clue": "Character told to leave by a Frenchman in a poorly reviewed Dickens production (theater)",
-      "topic": "entertainment",
-      "source": {
-        "title": "A Tale of Two Cities review – there are no best of times in this dire Dickens adaptation",
-        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/27/a-tale-of-two-cities-review-bbc-kit-harrington-dickens-adaptation",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 3,
-      "col": 4,
-      "answer": "LIZARD",
-      "clue": "Island included in the weekend tropical cyclone warning zone for far north Queensland",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Cyclone threat passes as heavy rain lashes far north Queensland",
-        "url": "https://www.theguardian.com/australia-news/2026/dec/28/queensland-tropical-low-downgraded-cyclone-unlikely-weather",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "DART",
-      "clue": "What landed on double four at 9.57pm to help Beau Greaves reach the PDC last 16? (sports)",
-      "topic": "sports",
-      "source": {
-        "title": "Beau Greaves makes history as first woman to reach PDC World Championship last 16",
-        "url": "https://www.theguardian.com/sport/2026/dec/27/beau-graves-jack-drayton-luke-littler-pdc-world-championship-darts-history",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 5,
       "col": 1,
+      "answer": "RASHFORD",
+      "clue": "Manchester United forward who helped defeat Nottingham Forest.",
+      "topic": "sports",
+      "source": {
+        "title": "Manchester United off bottom after Tielemans and Rashford floor Nottingham Forest",
+        "url": "https://www.theguardian.com/football/2026/dec/27/manchester-united-nottingham-forest-premier-league-match-report",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
       "answer": "BRACQ",
-      "clue": "Designer of iconic Mercedes and BMW vehicles who passed away at 92",
+      "clue": "Automotive designer of the iconic Mercedes-Benz 600",
       "topic": "current_affairs",
       "source": {
         "title": "Paul Bracq obituary",
@@ -112,12 +42,82 @@
       }
     },
     {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "BEAU",
+      "clue": "Darts player who reached the PDC World Championship last 16 in a milestone run.",
+      "topic": "sports",
+      "source": {
+        "title": "Beau Greaves makes history as first woman to reach PDC World Championship last 16",
+        "url": "https://www.theguardian.com/sport/2026/dec/27/beau-graves-jack-drayton-luke-littler-pdc-world-championship-darts-history",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "SLADE",
+      "clue": "Exeter rugby player who secured a festive victory over Saracens.",
+      "topic": "sports",
+      "source": {
+        "title": "Slade delivers another Christmas hit for Exeter with tense win against Saracens",
+        "url": "https://www.theguardian.com/sport/2026/dec/27/exeter-saracens-prem-rugby-union-match-report",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "ELLIS",
+      "clue": "Actor who played Captain Ross Poldark in the Cornish period drama.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Jill Townsend obituary",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/jill-townsend-obituary",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "BRENT",
+      "clue": "Premier League club where manager Drury previously held a position.",
+      "topic": "sports",
+      "source": {
+        "title": "Ipswich in advanced talks with Carlos Corberán over becoming head coach",
+        "url": "https://www.theguardian.com/football/2026/dec/28/ipswich-carlos-corberan-advanced-talks-head-coach",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
       "id": "6A",
       "direction": "across",
-      "row": 7,
+      "row": 6,
+      "col": 4,
+      "answer": "LIZARD",
+      "clue": "Queensland island located within the tropical cyclone warning zone.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Cyclone threat passes as heavy rain lashes far north Queensland",
+        "url": "https://www.theguardian.com/australia-news/2026/dec/28/queensland-tropical-low-downgraded-cyclone-unlikely-weather",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
       "col": 2,
       "answer": "VIETJET",
-      "clue": "Airline newcomer aiming to compete with Qantas and Virgin on Australian domestic routes",
+      "clue": "Airline aiming to compete with Qantas and Virgin in the Australian market.",
       "topic": "current_affairs",
       "source": {
         "title": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
@@ -131,74 +131,35 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "BEAU"
+          "word": "2D",
+          "guess": ""
         },
         {
-          "word": "1D",
-          "guess": "BAYER"
-        },
-        {
-          "word": "5A",
+          "word": "2A",
           "guess": "BRACQ"
         },
         {
-          "word": "3D",
-          "guess": ""
-        },
-        {
-          "word": "4D",
-          "guess": "DART"
-        },
-        {
           "word": "3A",
-          "guess": ""
-        },
-        {
-          "word": "2D",
           "guess": "SLADE"
         },
         {
-          "word": "6A",
-          "guess": "VIETJET"
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 6
-    },
-    {
-      "persona": "entertainment_fan",
-      "attempts": [
-        {
-          "word": "1A",
-          "guess": "BEAU"
+          "word": "4D",
+          "guess": ""
         },
         {
           "word": "1D",
-          "guess": "BAYER"
+          "guess": "RASHFORD"
         },
         {
-          "word": "5A",
-          "guess": ""
-        },
-        {
-          "word": "4D",
-          "guess": ""
-        },
-        {
-          "word": "2D",
-          "guess": "SLADE"
-        },
-        {
-          "word": "3A",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": ""
+          "word": "5D",
+          "guess": "LEEDS"
         },
         {
           "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
           "guess": "VIETJET"
         }
       ],
@@ -206,38 +167,77 @@
       "words_solved": 4
     },
     {
-      "persona": "current_affairs_fan",
+      "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "BEAU"
+          "word": "2D",
+          "guess": "LITT"
         },
         {
-          "word": "1D",
-          "guess": "BAYER"
-        },
-        {
-          "word": "5A",
+          "word": "2A",
           "guess": "BRACQ"
         },
         {
-          "word": "3D",
+          "word": "3A",
+          "guess": "SLADE"
+        },
+        {
+          "word": "4D",
+          "guess": "ELLIS"
+        },
+        {
+          "word": "6A",
           "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": "RASHFORD"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "VIETJET"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "BEAU"
+        },
+        {
+          "word": "2A",
+          "guess": "BRACQ"
+        },
+        {
+          "word": "3A",
+          "guess": "SLADE"
         },
         {
           "word": "4D",
           "guess": ""
         },
         {
-          "word": "2D",
-          "guess": "SLADE"
+          "word": "1D",
+          "guess": "RASHFORD"
         },
         {
-          "word": "3A",
-          "guess": "LIZARD"
+          "word": "5D",
+          "guess": ""
         },
         {
           "word": "6A",
+          "guess": "LIZARD"
+        },
+        {
+          "word": "7A",
           "guess": "VIETJET"
         }
       ],

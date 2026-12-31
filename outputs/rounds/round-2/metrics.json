@@ -43,28 +43,28 @@
     },
     "current_affairs_fan": {
       "persona": "current_affairs_fan",
-      "words_solved": 5,
-      "band_error": 0,
+      "words_solved": 4,
+      "band_error": 1,
       "gave_up": false,
       "attempts": 8,
-      "in_band": true,
+      "in_band": false,
       "solve_rate_by_group": {
-        "body_current_affairs": 1.0,
+        "body_current_affairs": 0.0,
         "body_entertainment": 0.0,
         "headline": 0.8,
         "body_sports": 0.0
       },
       "solve_rate_by_topic": {
-        "current_affairs": 0.75,
+        "current_affairs": 0.5,
         "other": 0.0,
         "entertainment": 1.0,
         "sports": 0.0
       }
     }
   },
-  "band_error_sum": 1,
-  "personas_in_band": 2,
-  "signed_bias": -0.833333333333333,
+  "band_error_sum": 2,
+  "personas_in_band": 1,
+  "signed_bias": -1.166666666666667,
   "target_composition": {
     "headline": 5,
     "body_sports": 1,

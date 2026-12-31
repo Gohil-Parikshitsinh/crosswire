@@ -4,6 +4,7 @@ that word's own article title, visible body, clue and answer.
 """
 from __future__ import annotations
 
+import dataclasses
 from dataclasses import dataclass
 from typing import Callable
 
@@ -25,11 +26,12 @@ JUDGE_SCHEMA = {
                     "breakfast_ok": {"type": "boolean"},
                     "news_specific": {"type": "boolean"},
                     "all_claims_supported": {"type": "boolean"},
+                    "solvable_from_title": {"type": "boolean"},
                     "fairness": {"type": "integer", "minimum": 1, "maximum": 5},
                 },
                 "required": [
                     "id", "supported", "unique_fit", "leaks_answer", "breakfast_ok",
-                    "news_specific", "all_claims_supported", "fairness",
+                    "news_specific", "all_claims_supported", "solvable_from_title", "fairness",
                 ],
             },
         }
@@ -50,6 +52,10 @@ class JudgeVerdict:
     news_specific: bool
     all_claims_supported: bool
     fairness: int
+    # Only meaningful for headline words (judge_puzzle forces it True for
+    # every other word); a headline word whose clue needs anything beyond
+    # its own title is unsolvable for the personas who only see titles.
+    solvable_from_title: bool = True
 
     @property
     def passed(self) -> bool:
@@ -60,6 +66,7 @@ class JudgeVerdict:
             and self.breakfast_ok
             and self.news_specific
             and self.all_claims_supported
+            and self.solvable_from_title
             and self.fairness >= MIN_FAIRNESS
         )
 
@@ -72,6 +79,7 @@ class JudgeVerdict:
             "breakfast_ok": self.breakfast_ok,
             "news_specific": self.news_specific,
             "all_claims_supported": self.all_claims_supported,
+            "solvable_from_title": self.solvable_from_title,
             "fairness": self.fairness,
             "passed": self.passed,
         }
@@ -80,17 +88,25 @@ class JudgeVerdict:
 def _fail_closed(word_id: str) -> JudgeVerdict:
     return JudgeVerdict(
         word_id, supported=False, unique_fit=False, leaks_answer=True, breakfast_ok=False,
-        news_specific=False, all_claims_supported=False, fairness=0,
+        news_specific=False, all_claims_supported=False, fairness=0, solvable_from_title=False,
     )
 
 
 def _build_judge_block(words: list[dict], clue_map: dict[str, str]) -> str:
     lines = []
     for w in words:
-        lines.append(
-            f'- id={w["id"]} answer="{w["answer"]}" article_title="{w["source_title"]}" '
-            f'visible_body="{w["visible_body"]}" clue="{clue_map.get(w["id"], "")}"'
-        )
+        if w.get("group") == "headline":
+            # Exactly what a title-only reader sees: no body at all.
+            lines.append(
+                f'- id={w["id"]} answer="{w["answer"]}" visibility="headline" '
+                f'article_title="{w["source_title"]}" clue="{clue_map.get(w["id"], "")}"'
+            )
+        else:
+            lines.append(
+                f'- id={w["id"]} answer="{w["answer"]}" visibility="{w.get("group", "")}" '
+                f'article_title="{w["source_title"]}" visible_body="{w["visible_body"]}" '
+                f'clue="{clue_map.get(w["id"], "")}"'
+            )
     return "\n".join(lines)
 
 
@@ -111,6 +127,7 @@ def _parse_verdicts(data: object) -> dict[str, JudgeVerdict]:
                 news_specific=bool(item.get("news_specific", False)),
                 all_claims_supported=bool(item.get("all_claims_supported", False)),
                 fairness=int(item.get("fairness", 0)),
+                solvable_from_title=bool(item.get("solvable_from_title", False)),
             )
         except (TypeError, ValueError):
             continue
@@ -132,6 +149,10 @@ def judge_puzzle(
     for w in words:
         if w["id"] not in verdicts:
             verdicts[w["id"]] = _fail_closed(w["id"])
+        elif w.get("group") != "headline":
+            # solvable_from_title only applies to headline words; a
+            # missing or stray false on any other word must not fail it.
+            verdicts[w["id"]] = dataclasses.replace(verdicts[w["id"]], solvable_from_title=True)
     return verdicts, result
 
 

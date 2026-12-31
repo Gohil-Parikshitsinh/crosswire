@@ -19,7 +19,7 @@
       "row": 1,
       "col": 1,
       "answer": "CLADACH",
-      "clue": "One of this year's top ten folk albums, titled Peaks",
+      "clue": "Tenth-ranked 2026 folk record by Peaks (Scottish Gaelic term for a shoreline)",
       "topic": "entertainment",
       "source": {
         "title": "The 10 best folk albums of 2026",
@@ -33,7 +33,7 @@
       "row": 1,
       "col": 3,
       "answer": "SORATA",
-      "clue": "Flood-hit Bolivian town 92 miles north of La Paz",
+      "clue": "Bolivian town located 92 miles north of La Paz (geography)",
       "topic": "current_affairs",
       "source": {
         "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
@@ -47,7 +47,7 @@
       "row": 1,
       "col": 7,
       "answer": "THORNS",
-      "clue": "Portland NWSL team Sophia Wilson is departing after seven years in the league",
+      "clue": "NWSL team departing Sophia Wilson after seven seasons (soccer)",
       "topic": "sports",
       "source": {
         "title": "USWNT star Sophia Wilson to leave Portland Thorns after seven NWSL seasons",
@@ -61,7 +61,7 @@
       "row": 3,
       "col": 1,
       "answer": "AMAD",
-      "clue": "Premier League runner-up in an alternative awards category, ___ Diallo",
+      "clue": "Runner-up for a 2026 Premier League supersub award",
       "topic": "sports",
       "source": {
         "title": "Errant shooting, most fouls and supersubs: the alternative Premier League awards for 2026",
@@ -75,7 +75,7 @@
       "row": 3,
       "col": 4,
       "answer": "DOLOSSE",
-      "clue": "Y-shaped concrete blocks used to defend against waves (coastline protection)",
+      "clue": "Y-shaped concrete blocks used as coastal defenses (coastal protection)",
       "topic": "other",
       "source": {
         "title": "How curious Y-shaped dolosse protect coastlines around the world",
@@ -89,7 +89,7 @@
       "row": 3,
       "col": 9,
       "answer": "FARAGE",
-      "clue": "Politician receiving taxpayer-funded armed protection (Reform UK leader)",
+      "clue": "Political leader receiving state-funded armed protection (surname)",
       "topic": "current_affairs",
       "source": {
         "title": "Nigel Farage to be given taxpayer-funded armed security",
@@ -103,7 +103,7 @@
       "row": 5,
       "col": 3,
       "answer": "GLASNER",
-      "clue": "Crystal Palace manager suggested as a sensible recruitment target",
+      "clue": "Crystal Palace manager suggested as a potential Manchester United recruit",
       "topic": "sports",
       "source": {
         "title": "Manchester United can look to rivals Forest for a sane recruitment strategy",
@@ -117,7 +117,7 @@
       "row": 9,
       "col": 1,
       "answer": "IMPERIAL",
-      "clue": "Tobacco company considering its fifth buyout bid from competitors",
+      "clue": "Tobacco firm considering the fifth bid received from competitors (headline)",
       "topic": "current_affairs",
       "source": {
         "title": "Tobacco group Imperial Brands ‘minded to recommend’ fifth takeover offer from rivals",
@@ -132,39 +132,39 @@
       "attempts": [
         {
           "word": "4A",
-          "guess": "AMAD"
-        },
-        {
-          "word": "1D",
           "guess": ""
-        },
-        {
-          "word": "5D",
-          "guess": "DOLOSSE"
-        },
-        {
-          "word": "7A",
-          "guess": "GLASNER"
-        },
-        {
-          "word": "3D",
-          "guess": "THORNS"
         },
         {
           "word": "2A",
           "guess": ""
         },
         {
+          "word": "3D",
+          "guess": "THORNS"
+        },
+        {
+          "word": "7A",
+          "guess": "GLASNER"
+        },
+        {
           "word": "6D",
           "guess": "FARAGE"
         },
         {
+          "word": "5D",
+          "guess": "DOLOSSE"
+        },
+        {
           "word": "8A",
           "guess": "IMPERIAL"
+        },
+        {
+          "word": "1D",
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 5
     },
     {
       "persona": "entertainment_fan",
@@ -191,7 +191,7 @@
         },
         {
           "word": "1D",
-          "guess": "CLADACH"
+          "guess": "MULLACH"
         },
         {
           "word": "5D",
@@ -203,7 +203,7 @@
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 4
     },
     {
       "persona": "current_affairs_fan",

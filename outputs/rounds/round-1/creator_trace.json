@@ -130,34 +130,37 @@
       "word_id": "1D",
       "supported": true,
       "unique_fit": true,
-      "leaks_answer": false,
+      "leaks_answer": true,
       "breakfast_ok": true,
       "news_specific": true,
-      "all_claims_supported": true,
-      "fairness": 5,
-      "passed": true
+      "all_claims_supported": false,
+      "solvable_from_title": true,
+      "fairness": 3,
+      "passed": false
     },
     "2A": {
       "word_id": "2A",
       "supported": true,
       "unique_fit": true,
-      "leaks_answer": false,
-      "breakfast_ok": true,
+      "leaks_answer": true,
+      "breakfast_ok": false,
       "news_specific": true,
       "all_claims_supported": true,
-      "fairness": 5,
-      "passed": true
+      "solvable_from_title": true,
+      "fairness": 2,
+      "passed": false
     },
     "3D": {
       "word_id": "3D",
       "supported": true,
       "unique_fit": true,
-      "leaks_answer": false,
+      "leaks_answer": true,
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
-      "fairness": 5,
-      "passed": true
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
     },
     "4A": {
       "word_id": "4A",
@@ -167,7 +170,8 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
-      "fairness": 5,
+      "solvable_from_title": true,
+      "fairness": 4,
       "passed": true
     },
     "5D": {
@@ -178,7 +182,8 @@
       "breakfast_ok": true,
       "news_specific": false,
       "all_claims_supported": true,
-      "fairness": 4,
+      "solvable_from_title": true,
+      "fairness": 3,
       "passed": false
     },
     "6D": {
@@ -189,7 +194,8 @@
       "breakfast_ok": true,
       "news_specific": false,
       "all_claims_supported": true,
-      "fairness": 4,
+      "solvable_from_title": true,
+      "fairness": 3,
       "passed": false
     },
     "7A": {
@@ -200,7 +206,8 @@
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
-      "fairness": 5,
+      "solvable_from_title": true,
+      "fairness": 4,
       "passed": true
     },
     "8A": {
@@ -209,15 +216,16 @@
       "unique_fit": true,
       "leaks_answer": false,
       "breakfast_ok": true,
-      "news_specific": true,
+      "news_specific": false,
       "all_claims_supported": true,
-      "fairness": 5,
-      "passed": true
+      "solvable_from_title": true,
+      "fairness": 3,
+      "passed": false
     }
   },
   "excluded_after_judge": [],
   "llm_calls": {
-    "creator_bulk": 6,
+    "creator_bulk": 10,
     "creator_polish": 1,
     "judge": 1
   }

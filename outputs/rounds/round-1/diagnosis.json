@@ -5,12 +5,11 @@
       "answer": "CLADACH",
       "group": "body_entertainment",
       "topic": "entertainment",
-      "clue": "One of this year's top ten folk albums, titled Peaks",
-      "solved_by": [
-        "entertainment_fan"
-      ],
+      "clue": "Tenth-ranked 2026 folk record by Peaks (Scottish Gaelic term for a shoreline)",
+      "solved_by": [],
       "missed_by": [
         "sports_fan",
+        "entertainment_fan",
         "current_affairs_fan"
       ],
       "never_reached_by": [],
@@ -21,7 +20,7 @@
       "answer": "SORATA",
       "group": "body_current_affairs",
       "topic": "current_affairs",
-      "clue": "Flood-hit Bolivian town 92 miles north of La Paz",
+      "clue": "Bolivian town located 92 miles north of La Paz (geography)",
       "solved_by": [
         "current_affairs_fan"
       ],
@@ -37,7 +36,7 @@
       "answer": "THORNS",
       "group": "headline",
       "topic": "sports",
-      "clue": "Portland NWSL team Sophia Wilson is departing after seven years in the league",
+      "clue": "NWSL team departing Sophia Wilson after seven seasons (soccer)",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -52,11 +51,10 @@
       "answer": "AMAD",
       "group": "body_sports",
       "topic": "sports",
-      "clue": "Premier League runner-up in an alternative awards category, ___ Diallo",
-      "solved_by": [
-        "sports_fan"
-      ],
+      "clue": "Runner-up for a 2026 Premier League supersub award",
+      "solved_by": [],
       "missed_by": [
+        "sports_fan",
         "entertainment_fan",
         "current_affairs_fan"
       ],
@@ -68,7 +66,7 @@
       "answer": "DOLOSSE",
       "group": "headline",
       "topic": "other",
-      "clue": "Y-shaped concrete blocks used to defend against waves (coastline protection)",
+      "clue": "Y-shaped concrete blocks used as coastal defenses (coastal protection)",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -83,7 +81,7 @@
       "answer": "FARAGE",
       "group": "headline",
       "topic": "current_affairs",
-      "clue": "Politician receiving taxpayer-funded armed protection (Reform UK leader)",
+      "clue": "Political leader receiving state-funded armed protection (surname)",
       "solved_by": [
         "sports_fan",
         "entertainment_fan"
@@ -99,7 +97,7 @@
       "answer": "GLASNER",
       "group": "body_sports",
       "topic": "sports",
-      "clue": "Crystal Palace manager suggested as a sensible recruitment target",
+      "clue": "Crystal Palace manager suggested as a potential Manchester United recruit",
       "solved_by": [
         "sports_fan"
       ],
@@ -115,7 +113,7 @@
       "answer": "IMPERIAL",
       "group": "headline",
       "topic": "current_affairs",
-      "clue": "Tobacco company considering its fifth buyout bid from competitors",
+      "clue": "Tobacco firm considering the fifth bid received from competitors (headline)",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -134,7 +132,8 @@
       "give_up_streak_groups": [],
       "missed_groups": [
         "body_current_affairs",
-        "body_entertainment"
+        "body_entertainment",
+        "body_sports"
       ]
     },
     "entertainment_fan": {
@@ -144,6 +143,7 @@
       "give_up_streak_groups": [],
       "missed_groups": [
         "body_current_affairs",
+        "body_entertainment",
         "body_sports"
       ]
     },

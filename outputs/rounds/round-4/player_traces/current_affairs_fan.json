@@ -7,157 +7,151 @@
   "context_token_estimate": 26745,
   "visible_body_words": 250,
   "triage_scores": {
-    "1A": 0,
+    "1D": 0,
+    "2A": 0,
     "2D": 0,
-    "3A": 0,
-    "4D": 0,
+    "3D": 0,
+    "4A": 0,
     "5D": 0,
-    "6D": 0,
-    "7D": 0,
-    "8A": 0
+    "6A": 0,
+    "7A": 0
   },
   "order": [
-    "1A",
-    "6D",
-    "7D",
+    "6A",
+    "3D",
+    "2A",
+    "5D",
     "2D",
-    "3A",
-    "4D",
-    "8A",
-    "5D"
+    "4A",
+    "7A",
+    "1D"
   ],
   "attempts": [
     {
-      "word": "1A",
-      "clue": "Andy Burnham’s pet canine slated to move into Downing Street (pet dog)",
+      "word": "6A",
+      "clue": "Operator aiming to run a full timetable despite Sunday travel warnings (rail)",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "PAWS",
-          "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
-          "normalized": "PAWS"
+          "answer": "LNER",
+          "evidence_quote": "London North Eastern Railway (LNER) is planning to run a full timetable, but expects its services to be “exceptionally busy” with “significantly more customers on board than originally anticipated”.",
+          "normalized": "LNER"
         }
       ],
       "rejections": [],
-      "guess": "PAWS",
-      "correct": false,
-      "streak_after": 1,
-      "llm_error": false
-    },
-    {
-      "word": "6D",
-      "clue": "Retired resident of Edinburgh who shared a meal with a Green party member (dining guest)",
-      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [],
-      "rejections": [],
-      "guess": "",
-      "correct": false,
-      "streak_after": 2,
-      "llm_error": false
-    },
-    {
-      "word": "7D",
-      "clue": "Rapper whose scheduled performance preceded a tragic stadium crush in Cameroon (musician)",
-      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "Tiakola",
-          "evidence_quote": "At least 21 people have been killed and 31 others injured in a crush at a stadium in Cameroon as fans queued for a concert by the French-Congolese rapper Tiakola.",
-          "normalized": "TIAKOLA"
-        }
-      ],
-      "rejections": [
-        {
-          "answer": "Tiakola",
-          "reason": "wrong_length"
-        }
-      ],
-      "guess": "",
-      "correct": false,
-      "streak_after": 3,
-      "llm_error": false
-    },
-    {
-      "word": "2D",
-      "clue": "The longtime Downing Street mouser potentially facing a new canine housemate (cat)",
-      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "LARRY",
-          "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
-          "normalized": "LARRY"
-        }
-      ],
-      "rejections": [],
-      "guess": "LARRY",
+      "guess": "LNER",
       "correct": true,
       "streak_after": 0,
       "llm_error": false
     },
     {
-      "word": "3A",
-      "clue": "He suggested potential military action against Cuba on Christmas Eve (US politics)",
-      "pattern": "Length 5. Pattern: _ R _ _ _ . Known: letter 2 = R",
+      "word": "3D",
+      "clue": "Holiday shopping day that saw a near 10% decline in UK footfall",
+      "pattern": "Length 6. Pattern: _ _ _ _ N _ . Known: letter 5 = N",
       "candidates_tried": [
         {
-          "answer": "TRUMP",
-          "evidence_quote": "After Donald Trump hinted on Christmas Eve that US military action against Cuba could be imminent, the specter of another foreign conflict has drawn backlash from legislators in both major parties.",
-          "normalized": "TRUMP"
+          "answer": "BOXING",
+          "evidence_quote": "Boxing Day shopper numbers down almost 10% in UK compared with 2025",
+          "normalized": "BOXING"
         }
       ],
       "rejections": [],
-      "guess": "TRUMP",
+      "guess": "BOXING",
       "correct": true,
       "streak_after": 0,
       "llm_error": false
     },
     {
-      "word": "4D",
-      "clue": "Village in Kent where volunteers monitor rare turtle doves (location)",
-      "pattern": "Length 6. Pattern: M _ _ _ _ _ . Known: letter 1 = M",
+      "word": "2A",
+      "clue": "Nigerian leader nicknamed 'T-Pain' who is pursuing another term (politics)",
+      "pattern": "Length 6. Pattern: _ _ _ _ B _ . Known: letter 5 = B",
       "candidates_tried": [
         {
-          "answer": "Marden",
-          "evidence_quote": "Volunteers for Marden Wildlife group in the village of Marden in the Low Weald of Kent have tracked turtle doves with satellite tags, leg rings and passive acoustic monitoring.",
-          "normalized": "MARDEN"
+          "answer": "TINUBU",
+          "evidence_quote": "Economic hardship bites as Nigeria’s president ‘T-Pain’ seeks re-election",
+          "normalized": "TINUBU"
         }
       ],
       "rejections": [],
-      "guess": "MARDEN",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "8A",
-      "clue": "Band whose frontman, Iva Davies, reunited with a fan from Poland (group)",
-      "pattern": "Length 8. Pattern: _ _ _ _ _ _ _ E . Known: letter 8 = E",
-      "candidates_tried": [
-        {
-          "answer": "ICEHOUSE",
-          "evidence_quote": "Iva Davies from Icehouse: ‘It was extraordinary after 30-odd years to meet Robert from Poland!’",
-          "normalized": "ICEHOUSE"
-        }
-      ],
-      "rejections": [],
-      "guess": "ICEHOUSE",
+      "guess": "TINUBU",
       "correct": true,
       "streak_after": 0,
       "llm_error": false
     },
     {
       "word": "5D",
-      "clue": "Police operation calling for new roadside drug testing powers (law enforcement)",
-      "pattern": "Length 5. Pattern: _ _ _ I _ . Known: letter 4 = I",
+      "clue": "Official whose proposal regarding dogs at 10 Downing Street caused a stir",
+      "pattern": "Length 7. Pattern: _ _ R _ _ _ _ . Known: letter 3 = R",
       "candidates_tried": [
         {
-          "answer": "LIMIT",
-          "evidence_quote": "The introduction of routine drug testing is part of Operation Limit, the national drink- and drug-driving campaign, and aims to highlight the scale of drug-driving across all forces.",
-          "normalized": "LIMIT"
+          "answer": "BURNHAM",
+          "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
+          "normalized": "BURNHAM"
         }
       ],
       "rejections": [],
-      "guess": "LIMIT",
+      "guess": "BURNHAM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Band whose obscure track was played by Iva Davies of Icehouse (music)",
+      "pattern": "Length 8. Pattern: T _ _ _ _ _ _ _ . Known: letter 1 = T",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "Television comedy series credited to Philippa Dunne alongside Motherland",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "AMANDALAND",
+          "evidence_quote": "Philippa Dunne looks back: ‘Anne in Motherland is me at 13, trying to fit in’",
+          "normalized": "AMANDALAND"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "AMANDALAND",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Drink consumed in three cruisers by a teenager before a party began",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Character played by David Suchet in a critical holiday episode review",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "LUDWIG",
+          "evidence_quote": "Ludwig Christmas special review – not even David Suchet can save this weak, will-this-do festive aside",
+          "normalized": "LUDWIG"
+        }
+      ],
+      "rejections": [],
+      "guess": "LUDWIG",
       "correct": true,
       "streak_after": 0,
       "llm_error": false

@@ -1,0 +1,95 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-2",
+  "closed_book": true,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "context_token_estimate": 0,
+  "visible_body_words": 0,
+  "triage_scores": {
+    "1D": 0,
+    "2A": 0,
+    "3D": 0,
+    "4D": 0,
+    "5D": 0,
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "4D",
+    "8A",
+    "3D",
+    "6D",
+    "7A",
+    "2A"
+  ],
+  "attempts": [
+    {
+      "word": "4D",
+      "clue": "Father's humorous dish contributed to the 21st birthday cookbook (Recipe)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Ioan Marc Jones lists this as a specific book club theme (wine or walking)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Akram, the individual fatally shot by law enforcement after the Bondi incident (Name)",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Northern rugby team described by Alex Sanderson as currently in high spirits (Rugby club)",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 4,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "AI model tested alongside Gemini and GPT in medical advice scenarios (Software)",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 5,
+      "llm_error": false
+    },
+    {
+      "word": "2A",
+      "clue": "Location of the studios where the festive dance special is recorded (Film site)",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 6,
+      "llm_error": false
+    }
+  ]
+}

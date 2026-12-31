@@ -1,8 +1,10 @@
-"""Controller: decides each round's next Strategy from the reflection
-step's proposal (or a deterministic fallback), validating and clamping
-every change in code, applying the revert rule, and saving the new
-strategy version. No LLM call lives here -- reflect.py made the one call,
-this module only turns its output (or its absence) into a Strategy.
+"""Controller: decides each round's next Strategy. Composition comes
+entirely from engine.loop.allocate's pooled statistical model (no LLM,
+always succeeds); every other knob comes from the reflection step's one
+proposed change (or none, if that call is unavailable), validated and
+clamped in code; the revert rule and strategy-version saving are
+unchanged. No LLM call lives here -- reflect.py made the one call, this
+module only turns its output (or its absence) into a Strategy.
 """
 from __future__ import annotations
 
@@ -12,12 +14,12 @@ from typing import Callable
 
 from pydantic import ValidationError
 
-from engine.creator.strategy import GROUP_KEYS, Strategy
-from engine.loop.metrics import BAND_HIGH, BAND_LOW, RoundMetrics
+from engine.creator.strategy import Strategy
+from engine.loop.allocate import AllocationDecision, GroupStats, decide_allocation
+from engine.loop.metrics import RoundMetrics
 from engine.loop.reflect import HistoryEntry, ReflectionResult
-from engine.player.personas import PERSONA_ORDER, topics_for
 
-MAX_CHANGES = 2
+MAX_CHANGES = 1
 MAX_LESSONS = 6
 REVERT_THRESHOLD = 2  # this round's E >= best-so-far's E + this -> revert the base
 
@@ -60,23 +62,9 @@ def _to_bool(value: object) -> bool:
 
 def _try_apply(working: dict, knob: str, to: object) -> tuple[dict | None, str]:
     """Returns (trial working-dict, note). trial is None if the change is
-    rejected outright (unknown knob, malformed value, no-op, or a
-    composition move with nothing left to take from)."""
-    if knob == "composition.move":
-        if not isinstance(to, dict):
-            return None, "malformed_to"
-        frm, dst = to.get("from"), to.get("to")
-        if frm not in GROUP_KEYS or dst not in GROUP_KEYS or frm == dst:
-            return None, "invalid_groups"
-        comp = dict(working["composition"])
-        if comp.get(frm, 0) <= 0:
-            return None, "source_group_empty"
-        comp[frm] -= 1
-        comp[dst] = comp.get(dst, 0) + 1
-        trial = dict(working)
-        trial["composition"] = comp
-        return trial, "ok"
-
+    rejected outright (unknown knob or malformed/no-op value). Composition
+    is not a knob this function handles at all -- engine.loop.allocate
+    owns it entirely; see apply_changes' forced_composition."""
     if knob in BOOL_KNOBS:
         section, field = knob.split(".")
         current = working[section][field]
@@ -121,11 +109,19 @@ def apply_changes(
     lessons_add: list[str],
     lessons_remove: list[str],
     next_version: str,
+    forced_composition: dict[str, int] | None = None,
 ) -> tuple[Strategy, list[dict]]:
     """Validate and clamp each proposed change against a trial Strategy,
     applying only those that survive; merge lesson adds/removes, capped at
-    MAX_LESSONS. Returns (next strategy, per-change application log)."""
+    MAX_LESSONS. forced_composition (from engine.loop.allocate, already
+    validated: sums to 8, every count non-negative) replaces the
+    strategy's composition outright, before any knob change is tried --
+    raw_changes must never itself contain a "composition.move" entry; the
+    caller is responsible for filtering those out. Returns (next
+    strategy, per-change application log)."""
     working = strategy.model_dump()
+    if forced_composition is not None:
+        working["composition"] = dict(forced_composition)
     applied_log: list[dict] = []
 
     for change in raw_changes[:MAX_CHANGES]:
@@ -150,9 +146,8 @@ def apply_changes(
             applied_log.append({**entry, "applied": False, "reason": f"invalid_resulting_strategy: {exc.error_count()} error(s)"})
             continue
         working = trial
-        section, field = (knob.split(".") if knob != "composition.move" else (None, None))
-        applied_to = working["composition"] if knob == "composition.move" else working[section][field]
-        applied_log.append({**entry, "applied": True, "applied_to": applied_to})
+        section, field = knob.split(".")
+        applied_log.append({**entry, "applied": True, "applied_to": working[section][field]})
 
     lessons = list(working.get("lessons", []))
     for lesson in lessons_remove:
@@ -167,53 +162,6 @@ def apply_changes(
 
     next_strategy = Strategy.model_validate(working)
     return next_strategy, applied_log
-
-
-def fallback_changes(metrics: RoundMetrics) -> list[dict]:
-    """Deterministic rule used when the reflection call fails or its quota
-    is exhausted: all personas over band -> headline-1/stretch+1 (harder);
-    all under band -> the reverse (easier); exactly one persona out of band
-    -> adjust that persona's own body group by one; a mixed case picks the
-    single worst-off (highest band_error) persona and does the same."""
-    personas = metrics.personas
-    if not personas:
-        return []
-    solved = {p: m.words_solved for p, m in personas.items()}
-
-    if all(s > BAND_HIGH for s in solved.values()):
-        return [{
-            "knob": "composition.move", "to": {"from": "headline", "to": "stretch"},
-            "rationale": "fallback rule: every persona solved more than 6",
-            "expected_effect": "fewer easy headline words, one more hard stretch word",
-        }]
-    if all(s < BAND_LOW for s in solved.values()):
-        return [{
-            "knob": "composition.move", "to": {"from": "stretch", "to": "headline"},
-            "rationale": "fallback rule: every persona solved fewer than 5",
-            "expected_effect": "one more easy headline word, fewer hard stretch words",
-        }]
-
-    out_of_band = {p: m for p, m in personas.items() if not m.in_band}
-    if not out_of_band:
-        return []
-    if len(out_of_band) == 1:
-        persona, m = next(iter(out_of_band.items()))
-    else:
-        persona, m = max(out_of_band.items(), key=lambda kv: (kv[1].band_error, kv[0]))
-
-    topic = topics_for(persona)[0]
-    group = f"body_{topic}"
-    if m.words_solved > BAND_HIGH:
-        return [{
-            "knob": "composition.move", "to": {"from": group, "to": "stretch"},
-            "rationale": f"fallback rule: {persona} solved more than 6, alone out of band",
-            "expected_effect": f"fewer easy {group} words for {persona}",
-        }]
-    return [{
-        "knob": "composition.move", "to": {"from": "stretch", "to": group},
-        "rationale": f"fallback rule: {persona} solved fewer than 5, alone out of band",
-        "expected_effect": f"one more {group} word {persona} can solve",
-    }]
 
 
 def maybe_revert_base(
@@ -248,36 +196,75 @@ def decide_next_strategy(
     prior_history: list[HistoryEntry],
     strategy_by_version: dict[str, Strategy],
     next_version: str,
-    reflect_fn: Callable[[], tuple[ReflectionResult, object]],
+    reflect_fn: Callable[[AllocationDecision], tuple[ReflectionResult, object]],
+    allocator_stats: GroupStats,
 ) -> tuple[Strategy, dict]:
-    """Runs reflect_fn() (a zero-arg closure around reflect.reflect(...)'s
-    real call); on any exception, falls back to the deterministic rule.
-    Applies the revert rule, then validates/clamps whichever changes came
-    out of whichever path, and returns (next strategy, full log dict)."""
-    try:
-        reflection, _raw = reflect_fn()
-        path = "llm"
-        fallback_reason = ""
-    except Exception as exc:  # noqa: BLE001 -- any failure means "use the fallback"
-        reflection = None
-        path = "fallback"
-        fallback_reason = f"{type(exc).__name__}: {exc}"
-
+    """Composition: engine.loop.allocate's pooled statistical model always
+    decides it (no LLM, can't fail) -- searched around the (possibly
+    reverted) base strategy's own composition. Every other knob: runs
+    reflect_fn(allocation) (a one-arg closure around reflect.reflect(...)'s
+    real call, given the allocator's decision as context); on any
+    exception, no clue-style change is applied this round. A
+    "composition.move" in the reflection's own changes is always
+    discarded and logged -- composition is not reflection's to set.
+    Applies the revert rule, then validates/clamps whichever clue-style
+    change came back, and returns (next strategy, full log dict)."""
     base_strategy, revert_info = maybe_revert_base(
         current_strategy, current_metrics, prior_history, strategy_by_version
     )
 
+    allocation = decide_allocation(base_strategy.composition.as_dict(), allocator_stats)
+
+    try:
+        reflection, _raw = reflect_fn(allocation)
+        path = "llm"
+        fallback_reason = ""
+    except Exception as exc:  # noqa: BLE001 -- any failure means "no clue-style change this round"
+        reflection = None
+        path = "fallback"
+        fallback_reason = f"{type(exc).__name__}: {exc}"
+
+    rejected_composition_changes: list[dict] = []
     if reflection is not None:
-        raw_changes = reflection.changes
+        raw_changes = []
+        for change in reflection.changes:
+            if isinstance(change, dict) and change.get("knob") == "composition.move":
+                rejected_composition_changes.append(change)
+            else:
+                raw_changes.append(change)
         lessons_add, lessons_remove = reflection.lessons_add, reflection.lessons_remove
         reflection_diagnosis = reflection.diagnosis
     else:
-        raw_changes = fallback_changes(current_metrics)
+        raw_changes = []
         lessons_add, lessons_remove, reflection_diagnosis = [], [], ""
 
     next_strategy, changes_log = apply_changes(
-        base_strategy, raw_changes, lessons_add, lessons_remove, next_version
+        base_strategy, raw_changes, lessons_add, lessons_remove, next_version,
+        forced_composition=allocation.composition,
     )
+    for entry in changes_log:
+        entry["path"] = path
+
+    allocator_entry = {
+        "knob": "composition.move",
+        "path": "allocator",
+        "requested_to": allocation.move,
+        "applied": True,
+        "applied_to": allocation.composition,
+        "rationale": "model-based allocation from pooled per-group solve-rate history",
+        "expected_effect": f"expected_solves={allocation.expected_solves}",
+    }
+    for rejected in rejected_composition_changes:
+        changes_log.append({
+            "knob": "composition.move",
+            "path": "llm",
+            "requested_to": rejected.get("to"),
+            "applied": False,
+            "reason": "composition_owned_by_allocator",
+            "rationale": rejected.get("rationale", ""),
+            "expected_effect": rejected.get("expected_effect", ""),
+        })
+    changes_log = [allocator_entry] + changes_log
 
     log = {
         "path": path,
@@ -289,6 +276,7 @@ def decide_next_strategy(
         "lessons_remove_requested": lessons_remove,
         "base_strategy_version": base_strategy.version,
         "next_strategy_version": next_strategy.version,
+        "allocation": allocation.to_dict(),
     }
     return next_strategy, log
 

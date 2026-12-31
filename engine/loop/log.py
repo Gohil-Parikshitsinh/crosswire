@@ -74,6 +74,7 @@ def build_round_entry(
         "path": controller_log.get("path"),
         "fallback_reason": controller_log.get("fallback_reason"),
         "revert": controller_log.get("revert"),
+        "allocation": controller_log.get("allocation"),
         "reflection_diagnosis": controller_log.get("reflection_diagnosis"),
         "changes": controller_log.get("changes"),
         "lessons_add_requested": controller_log.get("lessons_add_requested"),
@@ -116,7 +117,7 @@ def _applied_changes_summary(entry: dict) -> str:
     applied = [c for c in changes if c.get("applied")]
     if not applied:
         return "(no change applied)"
-    return "; ".join(f"{c['knob']}->{c.get('applied_to')}" for c in applied)
+    return "; ".join(f"{c['knob']}({c.get('path', '?')})->{c.get('applied_to')}" for c in applied)
 
 
 def render_markdown(entries: list[dict]) -> str:
@@ -158,13 +159,34 @@ def render_markdown(entries: list[dict]) -> str:
                 f"- reverted base to {revert['to_version']} "
                 f"(this round's E={revert['current_E']} >= best prior E={revert['best_prior_E']} + 2)"
             )
+        allocation = e.get("allocation")
+        if allocation:
+            lines.append(
+                f"- allocator: composition {allocation['composition']}, "
+                f"expected_solves {allocation['expected_solves']}"
+                + (
+                    f" (projected into bounds from {allocation['projected_from']})"
+                    if allocation.get("projected_from")
+                    else ""
+                )
+                + (
+                    f" (moved {allocation['move']['from']} -> {allocation['move']['to']}, "
+                    f"expected E {allocation['expected_band_error_sum']:.2f}, "
+                    f"was {allocation['current_expected_band_error_sum']:.2f})"
+                    if allocation.get("move")
+                    else " (no further move)"
+                )
+            )
         if e.get("reflection_diagnosis"):
             lines.append(f"- reflection diagnosis: {e['reflection_diagnosis']}")
         if e.get("fallback_reason"):
             lines.append(f"- fallback reason: {e['fallback_reason']}")
         for c in e.get("changes") or []:
             status = "applied" if c.get("applied") else f"rejected ({c.get('reason')})"
-            lines.append(f"  - knob `{c.get('knob')}` -> `{c.get('requested_to')}`: {status} -- {c.get('rationale', '')}")
+            lines.append(
+                f"  - knob `{c.get('knob')}` ({c.get('path', '?')}) -> `{c.get('requested_to')}`: "
+                f"{status} -- {c.get('rationale', '')}"
+            )
         if e.get("lessons_add_requested"):
             lines.append(f"- lessons added: {e['lessons_add_requested']}")
         if e.get("lessons_remove_requested"):

@@ -1,16 +1,16 @@
 {
   "version": "v3",
   "composition": {
-    "headline": 4,
+    "headline": 5,
     "body_sports": 1,
     "body_entertainment": 1,
     "body_current_affairs": 1,
-    "stretch": 1
+    "stretch": 0
   },
   "clues": {
     "directness": 4,
-    "fill_in_blank_max": 3,
-    "wordplay_max": 1,
+    "fill_in_blank_max": 2,
+    "wordplay_max": 0,
     "context_hint": true
   },
   "answers": {
@@ -21,7 +21,7 @@
   },
   "candidates": {
     "count": 22,
-    "min_per_topic": 5
+    "min_per_topic": 4
   },
   "grid": {
     "restarts": 500,
@@ -29,7 +29,7 @@
     "beam": 4
   },
   "lessons": [
-    "Round 3 (4D): entertainment_fan quit before ever reaching its own-topic body clue due to an early 4-miss streak on clustered non-affinity headlines.",
-    "Round 3 (1D, 7A): Max directness and zero wordplay alone do not guarantee headline solves without stronger clue formats like fill-in-the-blank."
+    "Round 3: Headline words 2D and 7A missed by all personas, showing that wordplay allowance can cause universal misses even on high-visibility headline items.",
+    "Round 3: 5D (body_sports) was missed by sports_fan, confirming body words need purely literal definitions or fill-in-the-blank formats to avoid domain misses."
   ]
 }

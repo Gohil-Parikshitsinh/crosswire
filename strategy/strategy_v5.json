@@ -9,7 +9,7 @@
   },
   "clues": {
     "directness": 5,
-    "fill_in_blank_max": 3,
+    "fill_in_blank_max": 2,
     "wordplay_max": 0,
     "context_hint": true
   },
@@ -29,9 +29,8 @@
     "beam": 4
   },
   "lessons": [
-    "Round 4 (1A, 6D): Stretch words yield almost no solves across personas and compound into 2 slots when unavailable body_sports falls back to stretch.",
-    "Round 4 (7D, 5D): Hard current-affairs headlines at directness 4 caused sports_fan to hit its 3-miss quit limit before reaching later solvable words.",
-    "Round 5 (3D): Even topic-matched personas can miss their own body words when wordplay clues obscure the answer.",
-    "Round 5 (5A): Headlines from other topics require high clue clarity (fill-in-the-blank/direct) to maintain universal solve rates."
+    "Round 4: Fallback stretch words (4A, 7A) placed early in the clue order trigger immediate 3- and 4-miss give-up streaks, blocking sports_fan and entertainment_fan from reaching headline words.",
+    "Round 4: Headline clue 1D missed by entertainment_fan confirms that clues.directness 4 still allows ambiguity on high-visibility items and must be at 5.",
+    "Round 5: Missing 2D (headline/sports) and 5D (body_sports) left sports_fan at 4/8 despite attempting all 8 clues, showing clue phrasing or wordplay can still break own-topic and headline items at directness=5."
   ]
 }

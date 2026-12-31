@@ -1,0 +1,1 @@
+{"created_at": 1798732432.4604309, "data": {"candidates": [{"answer": "BRACQ", "evidence_quote": "Paul Bracq obituary"}]}, "key": "0ffa482e105aa9a0098753e12fc237929bd2300dff69d2b7cf8635598773de13", "model": "gemini-3.5-flash-lite", "response_text": "{\"candidates\": [{\"answer\": \"BRACQ\", \"evidence_quote\": \"Paul Bracq obituary\"}]}", "tokens": {"input": 13164, "output": 24}}

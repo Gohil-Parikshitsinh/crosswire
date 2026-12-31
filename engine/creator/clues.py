@@ -72,11 +72,19 @@ def validate_clue(answer: str, clue: str, title: str) -> list[str]:
 def _build_words_block(words: list[dict]) -> str:
     lines = []
     for w in words:
-        lines.append(
-            f'- id={w["id"]} answer="{w["answer"]}" length={len(w["answer"])} '
-            f'topic={w["topic"]} visibility={w["group"]} '
-            f'article_title="{w["source_title"]}" evidence="{w["evidence_quote"]}"'
-        )
+        if w["group"] == "headline":
+            # Title only: no body evidence is offered, so none can leak in.
+            lines.append(
+                f'- id={w["id"]} answer="{w["answer"]}" length={len(w["answer"])} '
+                f'topic={w["topic"]} visibility=headline clue_from="title only" '
+                f'article_title="{w["source_title"]}"'
+            )
+        else:
+            lines.append(
+                f'- id={w["id"]} answer="{w["answer"]}" length={len(w["answer"])} '
+                f'topic={w["topic"]} visibility={w["group"]} '
+                f'article_title="{w["source_title"]}" evidence="{w["evidence_quote"]}"'
+            )
     return "\n".join(lines)
 
 

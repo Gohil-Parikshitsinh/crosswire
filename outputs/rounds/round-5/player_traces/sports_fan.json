@@ -7,64 +7,52 @@
   "context_token_estimate": 16059,
   "visible_body_words": 250,
   "triage_scores": {
-    "1A": 0,
     "1D": 0,
+    "2A": 0,
     "2D": 0,
-    "3D": 0,
     "3A": 0,
     "4D": 0,
-    "5A": 0,
-    "6A": 0
+    "5D": 0,
+    "6A": 0,
+    "7A": 0
   },
   "order": [
-    "1A",
-    "1D",
-    "5A",
-    "3D",
-    "4D",
-    "3A",
     "2D",
-    "6A"
+    "2A",
+    "3A",
+    "4D",
+    "1D",
+    "5D",
+    "6A",
+    "7A"
   ],
   "attempts": [
     {
-      "word": "1A",
-      "clue": "Greaves, the history-making PDC World Championship competitor (darts)",
+      "word": "2D",
+      "clue": "Darts player who reached the PDC World Championship last 16 in a milestone run.",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "BEAU",
-          "evidence_quote": "Greaves, the greatest women’s player of all time, is now officially the first woman to win three games at the PDC World Darts Championship after coming through another titanic tussle, this time with Jack Drayton.",
-          "normalized": "BEAU"
+          "answer": "GREAVES",
+          "evidence_quote": "Beau Greaves makes history as first woman to reach PDC World Championship last 16",
+          "normalized": "GREAVES"
         }
       ],
-      "rejections": [],
-      "guess": "BEAU",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "1D",
-      "clue": "Company resuming a program for UK patients to receive free early access to medications",
-      "pattern": "Length 5. Pattern: B _ _ _ _ . Known: letter 1 = B",
-      "candidates_tried": [
+      "rejections": [
         {
-          "answer": "BAYER",
-          "evidence_quote": "Bayer to resume scheme giving UK patients early access to cancer drugs",
-          "normalized": "BAYER"
+          "answer": "GREAVES",
+          "reason": "wrong_length"
         }
       ],
-      "rejections": [],
-      "guess": "BAYER",
-      "correct": true,
-      "streak_after": 0,
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
       "llm_error": false
     },
     {
-      "word": "5A",
-      "clue": "Designer of iconic Mercedes and BMW vehicles who passed away at 92",
-      "pattern": "Length 5. Pattern: _ R _ _ _ . Known: letter 2 = R",
+      "word": "2A",
+      "clue": "Automotive designer of the iconic Mercedes-Benz 600",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
           "answer": "BRACQ",
@@ -79,47 +67,8 @@
       "llm_error": false
     },
     {
-      "word": "3D",
-      "clue": "Character told to leave by a Frenchman in a poorly reviewed Dickens production (theater)",
-      "pattern": "Length 5. Pattern: _ _ C _ _ . Known: letter 3 = C",
-      "candidates_tried": [],
-      "rejections": [],
-      "guess": "",
-      "correct": false,
-      "streak_after": 1,
-      "llm_error": false
-    },
-    {
-      "word": "4D",
-      "clue": "What landed on double four at 9.57pm to help Beau Greaves reach the PDC last 16? (sports)",
-      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "DART",
-          "evidence_quote": "As Beau Greaves’s dart landed double four at 9.57pm on Sunday evening, it was hard not to wonder how significant a slice of history we were witnessing.",
-          "normalized": "DART"
-        }
-      ],
-      "rejections": [],
-      "guess": "DART",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
       "word": "3A",
-      "clue": "Island included in the weekend tropical cyclone warning zone for far north Queensland",
-      "pattern": "Length 6. Pattern: _ _ _ _ _ D . Known: letter 6 = D",
-      "candidates_tried": [],
-      "rejections": [],
-      "guess": "",
-      "correct": false,
-      "streak_after": 1,
-      "llm_error": false
-    },
-    {
-      "word": "2D",
-      "clue": "Henry who landed a 76th-minute penalty in his 200th league game for Exeter (rugby)",
+      "clue": "Exeter rugby player who secured a festive victory over Saracens.",
       "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
@@ -135,12 +84,68 @@
       "llm_error": false
     },
     {
+      "word": "4D",
+      "clue": "Actor who played Captain Ross Poldark in the Cornish period drama.",
+      "pattern": "Length 5. Pattern: E _ _ _ _ . Known: letter 1 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Manchester United forward who helped defeat Nottingham Forest.",
+      "pattern": "Length 8. Pattern: _ _ S _ _ _ _ _ . Known: letter 3 = S",
+      "candidates_tried": [
+        {
+          "answer": "RASHFORD",
+          "evidence_quote": "Marcus Rashford’s first goal for Manchester United in more than two years arrived on 51 minutes, sealed a third league victory of the season, and lifted Mauricio Pochettino’s team off the bottom of the Premier League.",
+          "normalized": "RASHFORD"
+        }
+      ],
+      "rejections": [],
+      "guess": "RASHFORD",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Premier League club where manager Drury previously held a position.",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "LEEDS",
+          "evidence_quote": "Corberán worked under Marcelo Bielsa at Leeds before becoming the No 1 at Huddersfield, Olympiakos, West Brom and Valencia, the latter his boyhood club.",
+          "normalized": "LEEDS"
+        }
+      ],
+      "rejections": [],
+      "guess": "LEEDS",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
       "word": "6A",
-      "clue": "Airline newcomer aiming to compete with Qantas and Virgin on Australian domestic routes",
+      "clue": "Queensland island located within the tropical cyclone warning zone.",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Airline aiming to compete with Qantas and Virgin in the Australian market.",
       "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "VietJet",
+          "answer": "VIETJET",
           "evidence_quote": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
           "normalized": "VIETJET"
         }

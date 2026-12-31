@@ -24,6 +24,32 @@ GROUP_KEYS: tuple[str, ...] = (
 
 TARGET_WORDS = 8
 
+# Hard per-group bounds on every composition: the one the allocator picks
+# AND the one the creator actually places (its fill-in step may relax the
+# target only to another composition inside these bounds, never outside).
+# Every persona keeps at least one word from its own topic's body (without
+# it, a purely expected-band-error search drifts toward all-headline
+# puzzles and starves each fan of the content it is best at -- run 2
+# showed exactly that), headline stays in 3..5 and stretch (solved by
+# almost nobody) in 0..1. Sum is always TARGET_WORDS.
+COMPOSITION_BOUNDS: dict[str, tuple[int, int]] = {
+    "headline": (3, 5),
+    "body_sports": (1, TARGET_WORDS),
+    "body_entertainment": (1, TARGET_WORDS),
+    "body_current_affairs": (1, TARGET_WORDS),
+    "stretch": (0, 1),
+}
+
+
+def composition_within_bounds(
+    composition: dict[str, int], bounds: dict[str, tuple[int, int]] = COMPOSITION_BOUNDS
+) -> bool:
+    """True iff the composition sums to TARGET_WORDS and every group lies
+    inside its [lo, hi] bound."""
+    if sum(composition.get(g, 0) for g in GROUP_KEYS) != TARGET_WORDS:
+        return False
+    return all(lo <= composition.get(g, 0) <= hi for g, (lo, hi) in bounds.items())
+
 DEFAULT_STRATEGY_PATH = (
     Path(__file__).resolve().parent.parent.parent / "strategy" / "strategy_v0.json"
 )

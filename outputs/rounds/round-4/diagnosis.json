@@ -1,74 +1,107 @@
 {
   "words": [
     {
-      "word_id": "1A",
-      "answer": "AXEL",
+      "word_id": "1D",
+      "answer": "LUDWIG",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "Character played by David Suchet in a critical holiday episode review",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan"
+      ],
+      "never_reached_by": [
+        "sports_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2A",
+      "answer": "TINUBU",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Nigerian leader nicknamed 'T-Pain' who is pursuing another term (politics)",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "TYRANNOS",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "Band whose obscure track was played by Iva Davies of Icehouse (music)",
+      "solved_by": [],
+      "missed_by": [
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3D",
+      "answer": "BOXING",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Holiday shopping day that saw a near 10% decline in UK footfall",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4A",
+      "answer": "DERRY",
       "group": "stretch",
       "topic": "other",
-      "clue": "Andy Burnham’s pet canine slated to move into Downing Street (pet dog)",
+      "clue": "Television comedy series credited to Philippa Dunne alongside Motherland",
       "solved_by": [],
       "missed_by": [
         "sports_fan",
         "entertainment_fan",
         "current_affairs_fan"
-      ],
-      "never_reached_by": [],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "2D",
-      "answer": "LARRY",
-      "group": "body_entertainment",
-      "topic": "other",
-      "clue": "The longtime Downing Street mouser potentially facing a new canine housemate (cat)",
-      "solved_by": [
-        "entertainment_fan",
-        "current_affairs_fan"
-      ],
-      "missed_by": [],
-      "never_reached_by": [
-        "sports_fan"
-      ],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "3A",
-      "answer": "TRUMP",
-      "group": "headline",
-      "topic": "current_affairs",
-      "clue": "He suggested potential military action against Cuba on Christmas Eve (US politics)",
-      "solved_by": [
-        "entertainment_fan",
-        "current_affairs_fan"
-      ],
-      "missed_by": [],
-      "never_reached_by": [
-        "sports_fan"
-      ],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "4D",
-      "answer": "MARDEN",
-      "group": "body_current_affairs",
-      "topic": "current_affairs",
-      "clue": "Village in Kent where volunteers monitor rare turtle doves (location)",
-      "solved_by": [
-        "current_affairs_fan"
-      ],
-      "missed_by": [
-        "sports_fan",
-        "entertainment_fan"
       ],
       "never_reached_by": [],
       "closed_book_solved_by": []
     },
     {
       "word_id": "5D",
-      "answer": "LIMIT",
+      "answer": "BURNHAM",
       "group": "headline",
+      "topic": "other",
+      "clue": "Official whose proposal regarding dogs at 10 Downing Street caused a stir",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6A",
+      "answer": "LNER",
+      "group": "body_sports",
       "topic": "current_affairs",
-      "clue": "Police operation calling for new roadside drug testing powers (law enforcement)",
+      "clue": "Operator aiming to run a full timetable despite Sunday travel warnings (rail)",
       "solved_by": [
         "current_affairs_fan"
       ],
@@ -80,48 +113,17 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "6D",
-      "answer": "NEIL",
+      "word_id": "7A",
+      "answer": "VODKA",
       "group": "stretch",
       "topic": "other",
-      "clue": "Retired resident of Edinburgh who shared a meal with a Green party member (dining guest)",
-      "solved_by": [
-        "sports_fan"
-      ],
-      "missed_by": [
-        "entertainment_fan",
-        "current_affairs_fan"
-      ],
-      "never_reached_by": [],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "7D",
-      "answer": "KOLA",
-      "group": "headline",
-      "topic": "current_affairs",
-      "clue": "Rapper whose scheduled performance preceded a tragic stadium crush in Cameroon (musician)",
+      "clue": "Drink consumed in three cruisers by a teenager before a party began",
       "solved_by": [],
       "missed_by": [
         "sports_fan",
         "entertainment_fan",
         "current_affairs_fan"
       ],
-      "never_reached_by": [],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "8A",
-      "answer": "ICEHOUSE",
-      "group": "headline",
-      "topic": "entertainment",
-      "clue": "Band whose frontman, Iva Davies, reunited with a fan from Poland (group)",
-      "solved_by": [
-        "sports_fan",
-        "entertainment_fan",
-        "current_affairs_fan"
-      ],
-      "missed_by": [],
       "never_reached_by": [],
       "closed_book_solved_by": []
     }
@@ -131,27 +133,35 @@
       "persona": "sports_fan",
       "gave_up": true,
       "give_up_streak_words": [
-        "7D",
-        "5D",
-        "4D"
+        "6A",
+        "4A",
+        "7A"
       ],
       "give_up_streak_groups": [
-        "body_current_affairs",
-        "headline"
+        "body_sports",
+        "stretch"
       ],
       "missed_groups": [
-        "body_current_affairs",
-        "headline",
+        "body_sports",
         "stretch"
       ]
     },
     "entertainment_fan": {
       "persona": "entertainment_fan",
-      "gave_up": false,
-      "give_up_streak_words": [],
-      "give_up_streak_groups": [],
+      "gave_up": true,
+      "give_up_streak_words": [
+        "6A",
+        "4A",
+        "7A",
+        "1D"
+      ],
+      "give_up_streak_groups": [
+        "body_sports",
+        "headline",
+        "stretch"
+      ],
       "missed_groups": [
-        "body_current_affairs",
+        "body_sports",
         "headline",
         "stretch"
       ]
@@ -162,7 +172,7 @@
       "give_up_streak_words": [],
       "give_up_streak_groups": [],
       "missed_groups": [
-        "headline",
+        "body_entertainment",
         "stretch"
       ]
     }

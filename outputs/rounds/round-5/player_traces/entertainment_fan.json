@@ -7,89 +7,67 @@
   "context_token_estimate": 11148,
   "visible_body_words": 250,
   "triage_scores": {
-    "1A": 0,
     "1D": 0,
+    "2A": 0,
     "2D": 0,
-    "3D": 0,
     "3A": 0,
     "4D": 0,
-    "5A": 0,
-    "6A": 0
+    "5D": 0,
+    "6A": 0,
+    "7A": 0
   },
   "order": [
-    "1A",
-    "1D",
-    "5A",
-    "4D",
     "2D",
+    "2A",
     "3A",
-    "3D",
-    "6A"
+    "4D",
+    "6A",
+    "1D",
+    "5D",
+    "7A"
   ],
   "attempts": [
     {
-      "word": "1A",
-      "clue": "Greaves, the history-making PDC World Championship competitor (darts)",
+      "word": "2D",
+      "clue": "Darts player who reached the PDC World Championship last 16 in a milestone run.",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "BEAU",
+          "answer": "LITT",
           "evidence_quote": "Beau Greaves makes history as first woman to reach PDC World Championship last 16",
-          "normalized": "BEAU"
+          "normalized": "LITT"
         }
       ],
       "rejections": [],
-      "guess": "BEAU",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "1D",
-      "clue": "Company resuming a program for UK patients to receive free early access to medications",
-      "pattern": "Length 5. Pattern: B _ _ _ _ . Known: letter 1 = B",
-      "candidates_tried": [
-        {
-          "answer": "BAYER",
-          "evidence_quote": "Bayer to resume scheme giving UK patients early access to cancer drugs",
-          "normalized": "BAYER"
-        }
-      ],
-      "rejections": [],
-      "guess": "BAYER",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "5A",
-      "clue": "Designer of iconic Mercedes and BMW vehicles who passed away at 92",
-      "pattern": "Length 5. Pattern: _ R _ _ _ . Known: letter 2 = R",
-      "candidates_tried": [],
-      "rejections": [],
-      "guess": "",
+      "guess": "LITT",
       "correct": false,
       "streak_after": 1,
       "llm_error": false
     },
     {
-      "word": "4D",
-      "clue": "What landed on double four at 9.57pm to help Beau Greaves reach the PDC last 16? (sports)",
-      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [],
-      "rejections": [],
-      "guess": "",
-      "correct": false,
-      "streak_after": 2,
-      "llm_error": false
-    },
-    {
-      "word": "2D",
-      "clue": "Henry who landed a 76th-minute penalty in his 200th league game for Exeter (rugby)",
+      "word": "2A",
+      "clue": "Automotive designer of the iconic Mercedes-Benz 600",
       "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "SLADE",
+          "answer": "BRACQ",
+          "evidence_quote": "Paul Bracq obituary",
+          "normalized": "BRACQ"
+        }
+      ],
+      "rejections": [],
+      "guess": "BRACQ",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3A",
+      "clue": "Exeter rugby player who secured a festive victory over Saracens.",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Slade",
           "evidence_quote": "Slade delivers another Christmas hit for Exeter with tense win against Saracens",
           "normalized": "SLADE"
         }
@@ -101,9 +79,26 @@
       "llm_error": false
     },
     {
-      "word": "3A",
-      "clue": "Island included in the weekend tropical cyclone warning zone for far north Queensland",
-      "pattern": "Length 6. Pattern: _ _ _ A _ _ . Known: letter 4 = A",
+      "word": "4D",
+      "clue": "Actor who played Captain Ross Poldark in the Cornish period drama.",
+      "pattern": "Length 5. Pattern: E _ _ _ _ . Known: letter 1 = E",
+      "candidates_tried": [
+        {
+          "answer": "ELLIS",
+          "evidence_quote": "The 18th-century period drama, set in Cornwall, begins with Captain Ross Poldark (played by Robin Ellis) returning from fighting the Americans in the War of Independence",
+          "normalized": "ELLIS"
+        }
+      ],
+      "rejections": [],
+      "guess": "ELLIS",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Queensland island located within the tropical cyclone warning zone.",
+      "pattern": "Length 6. Pattern: _ I _ _ _ _ . Known: letter 2 = I",
       "candidates_tried": [],
       "rejections": [],
       "guess": "",
@@ -112,34 +107,40 @@
       "llm_error": false
     },
     {
-      "word": "3D",
-      "clue": "Character told to leave by a Frenchman in a poorly reviewed Dickens production (theater)",
-      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "word": "1D",
+      "clue": "Manchester United forward who helped defeat Nottingham Forest.",
+      "pattern": "Length 8. Pattern: _ _ S _ _ _ _ _ . Known: letter 3 = S",
       "candidates_tried": [
         {
-          "answer": "LUCIE",
-          "evidence_quote": "Paris, 1764, and the air is heavy with exposition. ‘Lucie? We ’ave to leave,’ Frenches a Frenchman, peering handsomely into the yawning face of a child.",
-          "normalized": "LUCIE"
+          "answer": "RASHFORD",
+          "evidence_quote": "Manchester United off bottom after Tielemans and Rashford floor Nottingham Forest",
+          "normalized": "RASHFORD"
         }
       ],
-      "rejections": [
-        {
-          "answer": "LUCIE",
-          "reason": "ungrounded"
-        }
-      ],
-      "guess": "",
-      "correct": false,
-      "streak_after": 2,
+      "rejections": [],
+      "guess": "RASHFORD",
+      "correct": true,
+      "streak_after": 0,
       "llm_error": false
     },
     {
-      "word": "6A",
-      "clue": "Airline newcomer aiming to compete with Qantas and Virgin on Australian domestic routes",
+      "word": "5D",
+      "clue": "Premier League club where manager Drury previously held a position.",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Airline aiming to compete with Qantas and Virgin in the Australian market.",
       "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "VIETJET",
+          "answer": "VietJet",
           "evidence_quote": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
           "normalized": "VIETJET"
         }

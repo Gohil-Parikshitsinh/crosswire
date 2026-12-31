@@ -18,36 +18,19 @@
   },
   "order": [
     "4A",
-    "1D",
-    "5D",
-    "7A",
-    "3D",
     "2A",
+    "3D",
+    "7A",
     "6D",
-    "8A"
+    "5D",
+    "8A",
+    "1D"
   ],
   "attempts": [
     {
       "word": "4A",
-      "clue": "Premier League runner-up in an alternative awards category, ___ Diallo",
+      "clue": "Runner-up for a 2026 Premier League supersub award",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "Amad",
-          "evidence_quote": "Among 100 players to have taken at least 30 shots this year, Tonali has the lowest accuracy (14%). But then he isn’t an attacker, unlike second-placed Amad Diallo, and has two assists while the Manchester United man has just one.",
-          "normalized": "AMAD"
-        }
-      ],
-      "rejections": [],
-      "guess": "AMAD",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "1D",
-      "clue": "One of this year's top ten folk albums, titled Peaks",
-      "pattern": "Length 7. Pattern: _ _ A _ _ _ _ . Known: letter 3 = A",
       "candidates_tried": [],
       "rejections": [],
       "guess": "",
@@ -56,43 +39,20 @@
       "llm_error": false
     },
     {
-      "word": "5D",
-      "clue": "Y-shaped concrete blocks used to defend against waves (coastline protection)",
-      "pattern": "Length 7. Pattern: D _ _ _ _ _ _ . Known: letter 1 = D",
-      "candidates_tried": [
-        {
-          "answer": "DOLOSSE",
-          "evidence_quote": "How curious Y-shaped dolosse protect coastlines around the world",
-          "normalized": "DOLOSSE"
-        }
-      ],
+      "word": "2A",
+      "clue": "Bolivian town located 92 miles north of La Paz (geography)",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
       "rejections": [],
-      "guess": "DOLOSSE",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "7A",
-      "clue": "Crystal Palace manager suggested as a sensible recruitment target",
-      "pattern": "Length 7. Pattern: _ L _ _ _ _ _ . Known: letter 2 = L",
-      "candidates_tried": [
-        {
-          "answer": "GLASNER",
-          "evidence_quote": "with the meticulous chief football officer, George Syrianos, identifying the opportunity to hire an upgrade in Oliver Glasner from Crystal Palace.",
-          "normalized": "GLASNER"
-        }
-      ],
-      "rejections": [],
-      "guess": "GLASNER",
-      "correct": true,
-      "streak_after": 0,
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
       "llm_error": false
     },
     {
       "word": "3D",
-      "clue": "Portland NWSL team Sophia Wilson is departing after seven years in the league",
-      "pattern": "Length 6. Pattern: _ _ _ _ N _ . Known: letter 5 = N",
+      "clue": "NWSL team departing Sophia Wilson after seven seasons (soccer)",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
           "answer": "THORNS",
@@ -107,19 +67,25 @@
       "llm_error": false
     },
     {
-      "word": "2A",
-      "clue": "Flood-hit Bolivian town 92 miles north of La Paz",
-      "pattern": "Length 6. Pattern: _ _ _ _ T _ . Known: letter 5 = T",
-      "candidates_tried": [],
+      "word": "7A",
+      "clue": "Crystal Palace manager suggested as a potential Manchester United recruit",
+      "pattern": "Length 7. Pattern: _ _ _ _ N _ _ . Known: letter 5 = N",
+      "candidates_tried": [
+        {
+          "answer": "GLASNER",
+          "evidence_quote": "It shows Forest are agile and able to think outside the box, always looking for ways to improve. United, on the other hand, stuck with Michael Carrick after a lengthy search to find a long-term solution in the dugout. It was the safe option to back the former midfielder, who had done well as caretaker manager, even if there were always doubts about his ability to move United forward. A lack of ruthlessness was also",
+          "normalized": "GLASNER"
+        }
+      ],
       "rejections": [],
-      "guess": "",
-      "correct": false,
-      "streak_after": 1,
+      "guess": "GLASNER",
+      "correct": true,
+      "streak_after": 0,
       "llm_error": false
     },
     {
       "word": "6D",
-      "clue": "Politician receiving taxpayer-funded armed protection (Reform UK leader)",
+      "clue": "Political leader receiving state-funded armed protection (surname)",
       "pattern": "Length 6. Pattern: _ _ R _ _ _ . Known: letter 3 = R",
       "candidates_tried": [
         {
@@ -135,8 +101,25 @@
       "llm_error": false
     },
     {
+      "word": "5D",
+      "clue": "Y-shaped concrete blocks used as coastal defenses (coastal protection)",
+      "pattern": "Length 7. Pattern: _ _ L _ _ _ _ . Known: letter 3 = L",
+      "candidates_tried": [
+        {
+          "answer": "DOLOSSE",
+          "evidence_quote": "How curious Y-shaped dolosse protect coastlines around the world",
+          "normalized": "DOLOSSE"
+        }
+      ],
+      "rejections": [],
+      "guess": "DOLOSSE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
       "word": "8A",
-      "clue": "Tobacco company considering its fifth buyout bid from competitors",
+      "clue": "Tobacco firm considering the fifth bid received from competitors (headline)",
       "pattern": "Length 8. Pattern: _ _ _ E _ _ _ _ . Known: letter 4 = E",
       "candidates_tried": [
         {
@@ -149,6 +132,17 @@
       "guess": "IMPERIAL",
       "correct": true,
       "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Tenth-ranked 2026 folk record by Peaks (Scottish Gaelic term for a shoreline)",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
       "llm_error": false
     }
   ]

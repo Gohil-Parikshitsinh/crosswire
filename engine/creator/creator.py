@@ -22,9 +22,9 @@ from .grounding import GroundedCandidate, ground_candidates
 from .judge import judge_puzzle, recheck_clue_locally
 from .prompts import get_prompt_version
 from .select import select_words
-from .strategy import Strategy, load_strategy
+from .strategy import COMPOSITION_BOUNDS, Strategy, composition_within_bounds, load_strategy
 
-MAX_CLUE_REBUILD_ATTEMPTS = 3
+MAX_CLUE_REBUILD_ATTEMPTS = 5
 
 DEFAULT_TRACES_DIR = Path("outputs") / "creator_traces"
 
@@ -44,6 +44,9 @@ class CreatorTrace:
     judge_results: dict[str, dict]
     excluded_after_judge: list[str] = field(default_factory=list)
     llm_calls: dict[str, int] = field(default_factory=dict)
+    composition_bounds: dict[str, list[int]] = field(
+        default_factory=lambda: {g: list(b) for g, b in COMPOSITION_BOUNDS.items()}
+    )
 
     def to_dict(self) -> dict:
         return {
@@ -56,6 +59,7 @@ class CreatorTrace:
             "selection_rung": self.selection_rung,
             "target_composition": self.target_composition,
             "realized_composition": self.realized_composition,
+            "composition_bounds": self.composition_bounds,
             "placed_words": self.placed_words,
             "judge_results": self.judge_results,
             "excluded_after_judge": self.excluded_after_judge,
@@ -91,7 +95,9 @@ def _build_words_meta(solve_result: SolveResult, pool: list[GroundedCandidate], 
                 "source_url": cand.source_url,
                 "source_date": cand.source_date,
                 "evidence_quote": cand.evidence_quote,
-                "visible_body": _visible_body(article, VISIBLE_BODY_WORDS),
+                # A headline word must be clued (and judged) from its title
+                # alone -- that is all a non-topic persona ever sees of it.
+                "visible_body": "" if cand.group == "headline" else _visible_body(article, VISIBLE_BODY_WORDS),
             }
         )
     return words_meta
@@ -226,6 +232,14 @@ def create_puzzle(
         clue_map, solve_result, words_meta, final_pool, rung, realized_composition = _draft_structurally_valid_clues(
             solve_result, words_meta, final_pool, rung, realized_composition, strategy, llm, seed, prompt_version,
             corpus, _more_candidates, call_counts,
+        )
+
+    # select_words never places a grid outside the bounds; this guards the
+    # invariant at the one point every path (initial selection, clue
+    # rebuilds, post-judge reselection) converges on.
+    if not composition_within_bounds(realized_composition):
+        raise CreatorError(
+            f"realized composition {realized_composition} is outside the bounds {COMPOSITION_BOUNDS}"
         )
 
     word_objs = [
