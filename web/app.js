@@ -568,18 +568,32 @@
     });
   }
 
+  function isSafeHttpUrl(url) {
+    if (typeof url !== "string") return false;
+    try {
+      var parsed = new URL(url, window.location.href);
+      return parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch (e) {
+      return false;
+    }
+  }
+
   function showSource(word) {
     var li = document.querySelector('.clue-list li[data-id="' + word.id + '"]');
     if (!li || !word.source) return;
     var sourceLine = li.querySelector(".source-line");
     sourceLine.innerHTML = "";
-    var a = document.createElement("a");
-    a.href = word.source.url;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.textContent = word.source.title;
     sourceLine.appendChild(document.createTextNode("Source: "));
-    sourceLine.appendChild(a);
+    if (isSafeHttpUrl(word.source.url)) {
+      var a = document.createElement("a");
+      a.href = word.source.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = word.source.title;
+      sourceLine.appendChild(a);
+    } else {
+      sourceLine.appendChild(document.createTextNode(word.source.title));
+    }
     sourceLine.hidden = false;
   }
 

@@ -5,3 +5,8 @@ __pycache__/
 .venv/
 venv/
 .env
+
+# Generated LLM response cache (engine/llm/cache.py, engine/llm/rate_limiter.py):
+# ephemeral and machine-specific, never committed, mirrors cache/news/.gitignore.
+cache/llm/*
+!cache/llm/.gitkeep

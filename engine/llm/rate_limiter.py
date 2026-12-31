@@ -59,7 +59,14 @@ class RateLimiter:
         if self._day_cache is not None and self._day_cache[0] == day:
             return self._day_cache[1]
         path = self._usage_path(day)
-        data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        data: dict = {}
+        if path.exists():
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
+                    data = {}
+            except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+                data = {}
         self._day_cache = (day, data)
         return data
 

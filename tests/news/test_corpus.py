@@ -150,6 +150,40 @@ def test_topic_and_subtopic_assigned_via_tagger():
     assert articles[0].tag_source == "section"
 
 
+def test_empty_day_yields_empty_corpus():
+    articles = corpus.parse_results_for_day([make_page([])], date(2026, 12, 24))
+    assert articles == []
+    day_corpus = DayCorpus(
+        date=date(2026, 12, 24), articles=articles, corpus_sha256=corpus._corpus_hash(articles),
+        fetched_at=__import__("datetime").datetime.now(__import__("datetime").timezone.utc),
+    )
+    assert day_corpus.articles == []
+
+
+def test_zero_pages_of_results_yields_empty_corpus():
+    articles = corpus.parse_results_for_day([], date(2026, 12, 24))
+    assert articles == []
+
+
+def test_very_long_body_is_kept_in_full_and_does_not_crash_parsing():
+    huge_body = " ".join(f"word{i}" for i in range(50_000))
+    item = make_item(id_="a", body_text=huge_body, wordcount=str(50_000))
+    page = make_page([item])
+    articles = corpus.parse_results_for_day([page], date(2026, 12, 24))
+    assert len(articles) == 1
+    assert articles[0].word_count == 50_000
+    assert articles[0].body.split()[0] == "word0"
+    assert articles[0].body.split()[-1] == "word49999"
+
+
+def test_very_long_body_with_missing_wordcount_falls_back_to_counting_words():
+    huge_body = " ".join(f"word{i}" for i in range(10_000))
+    item = make_item(id_="a", body_text=huge_body, wordcount="")
+    page = make_page([item])
+    articles = corpus.parse_results_for_day([page], date(2026, 12, 24))
+    assert articles[0].word_count == 10_000
+
+
 def test_save_full_corpus_and_index(tmp_path):
     item = make_item(id_="world/a")
     page = make_page([item])
