@@ -86,22 +86,30 @@ def build_round_entry(
     }
 
 
-def read_entries(path: Path = JSONL_PATH) -> list[dict]:
+# Paths default to the module-level JSONL_PATH / MD_PATH looked up at CALL
+# time (not bound at import), so `replay` and tests can redirect the log by
+# setting log.JSONL_PATH / log.MD_PATH.
+
+
+def read_entries(path: Path | None = None) -> list[dict]:
+    path = path or JSONL_PATH
     if not path.exists():
         return []
     lines = path.read_text(encoding="utf-8").splitlines()
     return [json.loads(line) for line in lines if line.strip()]
 
 
-def append_entry(entry: dict, path: Path = JSONL_PATH) -> None:
+def append_entry(entry: dict, path: Path | None = None) -> None:
+    path = path or JSONL_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, sort_keys=True, ensure_ascii=False) + "\n")
 
 
-def set_next_round_outcome(round_num: int, outcome: dict, path: Path = JSONL_PATH) -> None:
+def set_next_round_outcome(round_num: int, outcome: dict, path: Path | None = None) -> None:
     """Rewrites the log, filling round_num's next_round_outcome -- known
     only once the following round has itself been played."""
+    path = path or JSONL_PATH
     entries = read_entries(path)
     for e in entries:
         if e.get("round") == round_num:
@@ -131,6 +139,12 @@ def render_markdown(entries: list[dict]) -> str:
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for e in entries:
+        if e.get("status") == "creator_failed":
+            lines.append(
+                f"| {e.get('round')} | {e.get('news_date')} | - | - | - | None | - | - | "
+                f"creator_failed | (skipped: no valid puzzle with any creator seed; strategy unchanged) |"
+            )
+            continue
         personas = e.get("personas", {})
         sports = personas.get("sports_fan", {}).get("words_solved", "-")
         ent = personas.get("entertainment_fan", {}).get("words_solved", "-")
@@ -153,6 +167,16 @@ def render_markdown(entries: list[dict]) -> str:
         lines.append("")
         lines.append(f"### Round {e.get('round')} ({e.get('news_date')})")
         lines.append(f"- strategy: {e.get('strategy_before')} -> {e.get('strategy_after')}")
+        if e.get("status") == "creator_failed":
+            lines.append("- creator_failed: E = None, reflection skipped, strategy unchanged")
+            for attempt in e.get("creator_attempts") or []:
+                lines.append(f"  - creator seed {attempt['seed']}: {attempt['error']}")
+            continue
+        if e.get("creator_failed_attempts"):
+            lines.append(
+                f"- creator succeeded with seed {e.get('creator_seed')} after: "
+                + "; ".join(f"seed {a['seed']}: {a['error']}" for a in e["creator_failed_attempts"])
+            )
         revert = e.get("revert")
         if revert:
             lines.append(
@@ -198,7 +222,9 @@ def render_markdown(entries: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def write_markdown(path: Path = MD_PATH, jsonl_path: Path = JSONL_PATH) -> Path:
+def write_markdown(path: Path | None = None, jsonl_path: Path | None = None) -> Path:
+    path = path or MD_PATH
+    jsonl_path = jsonl_path or JSONL_PATH
     entries = read_entries(jsonl_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(render_markdown(entries), encoding="utf-8")

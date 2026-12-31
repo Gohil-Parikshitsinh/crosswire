@@ -113,3 +113,21 @@ def test_judge_sees_no_body_for_headline_words():
     assert "visible_body" not in headline_line
     assert 'visibility="headline"' in headline_line
     assert "visible_body" in body_line
+
+
+def test_obituary_sourced_word_always_fails_breakfast_ok_in_code():
+    # The judge model says all-pass, but the word comes from an obituary:
+    # code forces breakfast_ok False, so the word never passes.
+    obituary_meta = [
+        dict(
+            WORDS_META[0],
+            source_url="https://www.theguardian.com/film/2026/dec/23/clint-eastwood-obituary",
+            source_title="Clint Eastwood obituary",
+        ),
+        dict(WORDS_META[1], source_url="https://www.theguardian.com/uk-news/2026/dec/23/school-funding"),
+    ]
+    llm = ScriptedCreatorLLM(judge_by_answer={})
+    verdicts, _ = judge_puzzle(obituary_meta, CLUE_MAP, llm, seed=0, prompt_version="v1")
+    assert verdicts["1A"].breakfast_ok is False
+    assert verdicts["1A"].passed is False
+    assert verdicts["2D"].passed is True

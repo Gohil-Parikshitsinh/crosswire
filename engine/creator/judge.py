@@ -8,6 +8,8 @@ import dataclasses
 from dataclasses import dataclass
 from typing import Callable
 
+from engine.news.corpus import is_obituary
+
 from .clues import validate_clue
 from .prompts import get_sections
 
@@ -153,6 +155,10 @@ def judge_puzzle(
             # solvable_from_title only applies to headline words; a
             # missing or stray false on any other word must not fail it.
             verdicts[w["id"]] = dataclasses.replace(verdicts[w["id"]], solvable_from_title=True)
+        if is_obituary(w.get("source_url", ""), w.get("source_title", "")):
+            # Code-side breakfast test: a word sourced from an obituary
+            # never passes, whatever the judge model said.
+            verdicts[w["id"]] = dataclasses.replace(verdicts[w["id"]], breakfast_ok=False)
     return verdicts, result
 
 

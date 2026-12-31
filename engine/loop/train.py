@@ -21,6 +21,7 @@ from engine.creator.strategy import Strategy, load_strategy
 from engine.llm.client import QuotaExhausted
 from engine.llm.errors import RateLimited, ServiceUnavailable
 from engine.loop import allocate
+from engine.loop.creator_retry import CREATOR_SEEDS, CreatorRetriesExhausted, create_with_seed_retries
 from engine.loop import log as log_mod
 from engine.loop.controller import decide_next_strategy, save_strategy
 from engine.loop.diagnose import diagnose_round
@@ -48,6 +49,21 @@ class TrainingError(Exception):
     pass
 
 
+class RoundCreatorFailed(Exception):
+    """Every creator seed failed for this round's day: the round is recorded
+    as creator_failed and training moves on to the next day."""
+
+    def __init__(self, round_num: int, news_date: date, corpus_sha256: str, attempts: list[dict]):
+        self.round_num = round_num
+        self.news_date = news_date
+        self.corpus_sha256 = corpus_sha256
+        self.attempts = attempts
+        super().__init__(f"round {round_num} ({news_date.isoformat()}): creator failed with every seed")
+
+
+CREATOR_FAILED_FILE = "creator_failed.json"
+
+
 def load_all_strategies(strategy_dir: Path = STRATEGY_DIR) -> dict[str, Strategy]:
     out: dict[str, Strategy] = {}
     for path in sorted(strategy_dir.glob("strategy_v*.json")):
@@ -70,6 +86,33 @@ def _load_prior_rounds_words(round_num: int) -> list[list[dict]]:
         diag = json.loads(diagnosis_path.read_text(encoding="utf-8"))
         rounds_words.append(diag.get("words", []))
     return rounds_words
+
+
+def is_creator_failed(entry: dict) -> bool:
+    return entry.get("status") == "creator_failed"
+
+
+def build_creator_failed_entry(
+    round_num: int, news_date: str, corpus_sha256: str, strategy: Strategy, attempts: list[dict]
+) -> dict:
+    """The improvement-log entry for a round whose creator failed with every
+    seed: no puzzle, no metrics (E = None), no reflection, strategy
+    unchanged (strategy_after == strategy_before)."""
+    return {
+        "round": round_num,
+        "news_date": news_date,
+        "status": "creator_failed",
+        "corpus_sha256": corpus_sha256,
+        "E": None,
+        "reason": "; ".join(f"seed {a['seed']}: {a['error']}" for a in attempts),
+        "creator_attempts": attempts,
+        "strategy_before": strategy.version,
+        "strategy_after": strategy.version,
+        "metrics": None,
+        "path": "skipped_creator_failed",
+        "changes": [],
+        "next_round_outcome": None,
+    }
 
 
 def _history_entry_from_log(entry: dict) -> HistoryEntry:
@@ -142,12 +185,27 @@ def run_round(
     with client:
         corpus = corpus_mod.build_day(news_date, client, refresh=False)
 
-    try:
-        puzzle, trace = create_puzzle(
-            corpus, current_strategy, llm=None, puzzle_id=puzzle_id, seed=seed, traces_dir=round_dir,
+    # A thin news day can defeat one creator seed and not another: retry
+    # with the next creator seed (same strategy, same day) before giving
+    # up. The player keeps `seed` throughout -- the player never changes.
+    def _create(creator_seed: int):
+        return create_puzzle(
+            corpus, current_strategy, llm=None, puzzle_id=puzzle_id, seed=creator_seed, traces_dir=round_dir,
         )
-    except CreatorError as exc:
-        raise TrainingError(f"round {round_num} creator could not assemble a valid puzzle: {exc}") from exc
+
+    def _on_retry(creator_seed: int, exc: CreatorError) -> None:
+        print(f"round {round_num}: creator seed {creator_seed} failed ({exc}) -- retrying with the next seed")
+
+    try:
+        outcome = create_with_seed_retries(_create, CREATOR_SEEDS, on_retry=_on_retry)
+    except CreatorRetriesExhausted as exc:
+        (round_dir / CREATOR_FAILED_FILE).write_text(
+            json.dumps({"news_date": news_date.isoformat(), "attempts": exc.attempts}, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        raise RoundCreatorFailed(round_num, news_date, corpus.corpus_sha256, exc.attempts) from exc
+    puzzle, trace = outcome.puzzle, outcome.trace
+    (round_dir / CREATOR_FAILED_FILE).unlink(missing_ok=True)  # stale marker from an interrupted earlier run
     (round_dir / f"{puzzle_id}.json").rename(round_dir / "creator_trace.json")
 
     results = play_all(
@@ -223,6 +281,9 @@ def run_round(
         puzzle, metrics, diagnosis, controller_log, judge_summary, validator_errors, llm_calls,
         closed_book_metrics={"leakage": metrics.closed_book_leakage},
     )
+    log_entry["status"] = "ok"
+    log_entry["creator_seed"] = outcome.creator_seed
+    log_entry["creator_failed_attempts"] = outcome.failed_attempts
     log_mod.append_entry(log_entry)
     log_mod.write_markdown()
 
@@ -251,13 +312,19 @@ def train(dates: list[date], commit: bool = True, closed_book: bool = False) -> 
         strategy_by_version["v0"] = load_strategy()
 
     existing_entries = sorted(log_mod.read_entries(), key=lambda e: e["round"])
-    prior_history: list[HistoryEntry] = [_history_entry_from_log(e) for e in existing_entries]
+    # A creator_failed round has no metrics and changed nothing: it is
+    # complete (never retried on resume) but not part of the history the
+    # reflection, controller and revert rule look at.
+    prior_history: list[HistoryEntry] = [
+        _history_entry_from_log(e) for e in existing_entries if not is_creator_failed(e)
+    ]
     completed_rounds = {e["round"] for e in existing_entries}
 
     current_strategy = strategy_by_version["v0"]
     for e in existing_entries:
         current_strategy = strategy_by_version[e["strategy_after"]]
 
+    failed_rounds: list[int] = [e["round"] for e in existing_entries if is_creator_failed(e)]
     for i, news_date in enumerate(dates, start=1):
         if i in completed_rounds:
             print(f"round {i} already complete -- skipping (resumable)")
@@ -269,6 +336,24 @@ def train(dates: list[date], commit: bool = True, closed_book: bool = False) -> 
                 i, news_date, current_strategy, prior_history, strategy_by_version,
                 closed_book=closed_book,
             )
+        except RoundCreatorFailed as exc:
+            entry = build_creator_failed_entry(
+                i, news_date.isoformat(), exc.corpus_sha256, current_strategy, exc.attempts
+            )
+            log_mod.append_entry(entry)
+            log_mod.write_markdown()
+            failed_rounds.append(i)
+            print(
+                f"round {i} creator_failed: no valid puzzle with creator seeds "
+                f"{[a['seed'] for a in exc.attempts]} -- reflection skipped, strategy stays "
+                f"{current_strategy.version}; continuing with the next day.\n  reason: {entry['reason']}"
+            )
+            if commit:
+                commit_and_push(
+                    f"Training round {i}/{TOTAL_ROUNDS}: {news_date.isoformat()} (creator_failed, strategy unchanged)",
+                    COMMIT_PATHS,
+                )
+            continue
         except QuotaExhausted as exc:
             if commit:
                 commit_and_push(
@@ -329,5 +414,12 @@ def train(dates: list[date], commit: bool = True, closed_book: bool = False) -> 
                 COMMIT_PATHS,
             )
 
-    print(f"\nTraining complete: {TOTAL_ROUNDS} rounds. See outputs/improvement_log.md")
+    if failed_rounds:
+        print(
+            f"\nTraining complete: {TOTAL_ROUNDS - len(failed_rounds)} of {TOTAL_ROUNDS} rounds trained; "
+            f"creator_failed rounds (skipped, strategy unchanged): {sorted(failed_rounds)}. "
+            f"See outputs/improvement_log.md"
+        )
+    else:
+        print(f"\nTraining complete: {TOTAL_ROUNDS} rounds. See outputs/improvement_log.md")
     return 0

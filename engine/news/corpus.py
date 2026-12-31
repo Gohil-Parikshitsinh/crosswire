@@ -18,9 +18,29 @@ CORPUS_CACHE_DIR = Path("cache/news/corpus")
 CORPUS_INDEX_DIR = Path("outputs/corpus_index")
 
 MIN_WORD_COUNT = 200
+# Sections never used for puzzles: opinion, puzzles/promotions, and
+# australia-news (Guardian Australia's local news: places and people the
+# personas -- and the puzzle's readers -- mostly can't be expected to know).
 EXCLUDED_SECTIONS = {
     "commentisfree", "crosswords", "thefilter", "thefilter-us", "puzzles", "membership",
+    "australia-news",
 }
+
+# Obituaries fail the breakfast test however harmless the answer: the
+# Guardian files them under the dead person's field (film, books, music,
+# artanddesign, ...), not a section of their own, so they are recognised by
+# their URL slug ("...-obituary"), their headline, or the tone/obituaries tag.
+OBITUARY_TAG = "tone/obituaries"
+
+
+def is_obituary(article_id_or_url: str, title: str = "", tag_ids: tuple[str, ...] | list[str] = ()) -> bool:
+    slug = (article_id_or_url or "").rstrip("/").rsplit("/", 1)[-1].lower()
+    if "obituary" in slug or "obituaries" in slug:
+        return True
+    if "obituary" in (title or "").lower():
+        return True
+    return OBITUARY_TAG in tag_ids
+
 
 _WHITESPACE_RE = re.compile(r"\s+")
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
@@ -54,13 +74,16 @@ def _parse_item(item: dict) -> Article | None:
     section_id = item.get("sectionId", "")
     if section_id in EXCLUDED_SECTIONS:
         return None
+    fields = item.get("fields") or {}
+    tag_ids = [t.get("id", "") for t in item.get("tags") or [] if isinstance(t, dict)]
+    if is_obituary(item.get("id", ""), fields.get("headline") or item.get("webTitle", ""), tag_ids):
+        return None
 
     pub_date_str = item.get("webPublicationDate")
     if not pub_date_str:
         return None
     utc_dt, ist_date = _to_ist(pub_date_str)
 
-    fields = item.get("fields") or {}
     body = clean_text(fields.get("bodyText") or "")
     word_count_raw = fields.get("wordcount")
     word_count = int(word_count_raw) if word_count_raw not in (None, "") else len(body.split())
