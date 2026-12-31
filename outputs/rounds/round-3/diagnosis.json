@@ -1,0 +1,171 @@
+{
+  "words": [
+    {
+      "word_id": "1A",
+      "answer": "MOGZEE",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Social media handle for the 62-year-old style star Morag Atkinson (influencers)",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "ELBA",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "The Trust star whose early career was supported by a grant",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3D",
+      "answer": "POPLAR",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "District home to the nuns and midwives in the long-running TV series",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [
+        "sports_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4D",
+      "answer": "LULAMBA",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Racehorse that won the King George VI Chase by 13 lengths",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5D",
+      "answer": "KITZ",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Resort town home to the Gold Cup favorite (sports)",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6A",
+      "answer": "JUMANJI",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "Film series approaching its fifth and reportedly final installment",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "ALJAZEE",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Network forced to shut its Islamabad bureau by Pakistani officials (media)",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "8A",
+      "answer": "TAIZ",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Yemeni city where a Houthi drone strike at a school injured 60 people (geography)",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    }
+  ],
+  "personas": {
+    "sports_fan": {
+      "persona": "sports_fan",
+      "gave_up": true,
+      "give_up_streak_words": [
+        "6A",
+        "7A",
+        "1A"
+      ],
+      "give_up_streak_groups": [
+        "body_current_affairs",
+        "headline"
+      ],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "entertainment_fan": {
+      "persona": "entertainment_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "current_affairs_fan": {
+      "persona": "current_affairs_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment",
+        "body_sports",
+        "headline"
+      ]
+    }
+  }
+}
