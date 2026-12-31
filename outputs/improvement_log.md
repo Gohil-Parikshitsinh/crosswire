@@ -7,6 +7,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | 1 | 2026-12-24 | 6 | 5 | 4 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 2, 'headline': 4, 'stretch': 0} | llm | composition.move->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} |
 | 2 | 2026-12-25 | 5 | 4 | 5 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | clues.directness->5; clues.wordplay_max->0 |
 | 3 | 2026-12-26 | 3 | 1 | 4 | 7 | 0/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | clues.fill_in_blank_max->3; candidates.min_per_topic->5 |
+| 4 | 2026-12-27 | 2 | 3 | 5 | 5 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 0, 'headline': 4, 'stretch': 2} | llm | composition.move->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness->5 |
 
 ## Per-round notes
 
@@ -33,3 +34,12 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
   - knob `candidates.min_per_topic` -> `5`: applied -- Four of five headlines were current affairs; raising topic minimum ensures a more balanced candidate pool across all three domains.
 - lessons added: ['Round 3 (4D): entertainment_fan quit before ever reaching its own-topic body clue due to an early 4-miss streak on clustered non-affinity headlines.', 'Round 3 (1D, 7A): Max directness and zero wordplay alone do not guarantee headline solves without stronger clue formats like fill-in-the-blank.']
 - lessons removed: ['Round 2 (7A): Universal miss on a headline clue indicates indirect or wordplay phrasing undermines the headline safety floor.']
+- next round outcome: {'band_error_sum': 5, 'improved': True, 'personas_in_band': 1, 'round': 4, 'signed_bias': -2.1666666666666665}
+
+### Round 4 (2026-12-27)
+- strategy: v3 -> v4
+- reverted base to v0 (this round's E=5 >= best prior E=1 + 2)
+- reflection diagnosis: Round 4 suffered from unavailable body_sports causing fallback to two low-solve stretch words (1A, 6D) and from non-sports personas missing current-affairs headlines (7D, 5D), which triggered sports_fan's 3-miss quit streak while current_affairs_fan hit the 5-solve target.
+  - knob `composition.move` -> `{'from': 'stretch', 'to': 'headline'}`: applied -- Eliminates the target stretch slot (1A, 6D had 1 solve total across 3 personas) in favor of an available headline slot without requesting unavailable body_sports.
+  - knob `clues.directness` -> `5`: applied -- At directness 4, headline 7D was missed by all three personas and 5D was missed by both sports_fan and entertainment_fan, triggering sports_fan's quit streak.
+- lessons added: ['Round 4 (1A, 6D): Stretch words yield almost no solves across personas and compound into 2 slots when unavailable body_sports falls back to stretch.', 'Round 4 (7D, 5D): Hard current-affairs headlines at directness 4 caused sports_fan to hit its 3-miss quit limit before reaching later solvable words.']

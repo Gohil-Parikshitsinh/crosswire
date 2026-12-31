@@ -1,0 +1,35 @@
+{
+  "version": "v4",
+  "composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "clues": {
+    "directness": 5,
+    "fill_in_blank_max": 2,
+    "wordplay_max": 1,
+    "context_hint": true
+  },
+  "answers": {
+    "min_len": 4,
+    "max_len": 8,
+    "max_len8plus": 1,
+    "prefer_short_name_form": true
+  },
+  "candidates": {
+    "count": 22,
+    "min_per_topic": 4
+  },
+  "grid": {
+    "restarts": 500,
+    "time_budget_s": 10.0,
+    "beam": 4
+  },
+  "lessons": [
+    "Round 4 (1A, 6D): Stretch words yield almost no solves across personas and compound into 2 slots when unavailable body_sports falls back to stretch.",
+    "Round 4 (7D, 5D): Hard current-affairs headlines at directness 4 caused sports_fan to hit its 3-miss quit limit before reaching later solvable words."
+  ]
+}
