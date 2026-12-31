@@ -13,6 +13,7 @@ SECTION_TOPIC: dict[str, str] = {
     "culture": "entertainment",
     "stage": "entertainment",
     "games": "entertainment",
+    "artanddesign": "entertainment",
     "politics": "current_affairs",
     "world": "current_affairs",
     "uk-news": "current_affairs",
@@ -24,6 +25,7 @@ SECTION_TOPIC: dict[str, str] = {
     "global-development": "current_affairs",
     "law": "current_affairs",
     "environment": "current_affairs",
+    "media": "current_affairs",
     "science": "other",
     "lifeandstyle": "other",
     "food": "other",
@@ -52,6 +54,7 @@ _ENTERTAINMENT_SECTION_SUBTOPIC: dict[str, str] = {
     "culture": "other_ent",
     "stage": "other_ent",
     "games": "other_ent",
+    "artanddesign": "other_ent",
 }
 
 _CURRENT_AFFAIRS_SECTION_SUBTOPIC: dict[str, str] = {
@@ -66,6 +69,7 @@ _CURRENT_AFFAIRS_SECTION_SUBTOPIC: dict[str, str] = {
     "global-development": "world",
     "law": "other_ca",
     "environment": "other_ca",
+    "media": "other_ca",
 }
 
 _seen_unknown_sections: set[str] = set()

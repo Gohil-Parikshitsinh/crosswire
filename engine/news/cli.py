@@ -5,6 +5,7 @@ from datetime import date, timedelta
 import typer
 
 from . import corpus, tagger
+from .config import ist_day_has_ended, is_heldout
 from .fetch_guardian import (
     GuardianAPIError,
     GuardianAuthError,
@@ -21,8 +22,6 @@ def _callback() -> None:
     """engine.news.cli: Guardian news corpus builder."""
 
 
-# This phase must never fetch held-out / future dates.
-MAX_ALLOWED_DATE = date(2026, 12, 28)
 WARN_MIN_ARTICLES = 4
 WARN_TOPICS = ("sports", "entertainment", "current_affairs")
 
@@ -87,6 +86,9 @@ def fetch(
         ..., "--dates", help="Date range 'YYYY-MM-DD..YYYY-MM-DD' or a comma-separated list"
     ),
     refresh: bool = typer.Option(False, "--refresh", help="Bypass cache and re-fetch from the API"),
+    allow_heldout: bool = typer.Option(
+        False, "--allow-heldout", help="Allow fetching held-out evaluation dates"
+    ),
 ) -> None:
     """Fetch, tag and save a clean news corpus for each requested date (IST)."""
     try:
@@ -99,12 +101,20 @@ def fetch(
         typer.echo("No dates given.", err=True)
         raise typer.Exit(code=1)
 
-    too_late = [d for d in requested_dates if d > MAX_ALLOWED_DATE]
-    if too_late:
+    heldout_requested = [d for d in requested_dates if is_heldout(d)]
+    if heldout_requested and not allow_heldout:
         typer.echo(
-            "Refusing to fetch held-out/future dates: "
-            f"{', '.join(d.isoformat() for d in too_late)} "
-            f"(max allowed date is {MAX_ALLOWED_DATE.isoformat()})",
+            "Refusing to fetch held-out dates without --allow-heldout: "
+            f"{', '.join(d.isoformat() for d in heldout_requested)}",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+
+    not_yet_ended = [d for d in requested_dates if not ist_day_has_ended(d)]
+    if not_yet_ended:
+        typer.echo(
+            "Refusing to fetch dates whose IST day has not ended yet: "
+            f"{', '.join(d.isoformat() for d in not_yet_ended)}",
             err=True,
         )
         raise typer.Exit(code=1)

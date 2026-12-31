@@ -46,6 +46,7 @@ def test_entertainment_sections():
     assert tagger.classify("culture", [])[:2] == ("entertainment", "other_ent")
     assert tagger.classify("stage", [])[:2] == ("entertainment", "other_ent")
     assert tagger.classify("games", [])[:2] == ("entertainment", "other_ent")
+    assert tagger.classify("artanddesign", [])[:2] == ("entertainment", "other_ent")
 
 
 def test_entertainment_celebrity_tag_overrides_section():
@@ -63,6 +64,7 @@ def test_current_affairs_sections():
         assert tagger.classify(sec, [])[:2] == ("current_affairs", "world")
     assert tagger.classify("law", [])[:2] == ("current_affairs", "other_ca")
     assert tagger.classify("environment", [])[:2] == ("current_affairs", "other_ca")
+    assert tagger.classify("media", [])[:2] == ("current_affairs", "other_ca")
 
 
 def test_other_sections():
