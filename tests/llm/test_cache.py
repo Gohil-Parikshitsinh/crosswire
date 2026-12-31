@@ -43,3 +43,17 @@ def test_cache_file_never_stores_system_or_user_text():
     raw = (cache.CACHE_DIR / f"{key}.json").read_text()
     assert "top secret system" not in raw
     assert "top secret user" not in raw
+
+
+def test_corrupt_cache_file_is_ignored_not_crashed_on():
+    key = "deadbeef"
+    cache.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    (cache.CACHE_DIR / f"{key}.json").write_text("{not valid json at all", encoding="utf-8")
+    assert cache.load(key) is None
+
+
+def test_empty_cache_file_is_ignored_not_crashed_on():
+    key = "emptyfile"
+    cache.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    (cache.CACHE_DIR / f"{key}.json").write_text("", encoding="utf-8")
+    assert cache.load(key) is None

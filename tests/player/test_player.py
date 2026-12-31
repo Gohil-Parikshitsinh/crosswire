@@ -1,3 +1,5 @@
+import pytest
+
 from engine.models import Puzzle
 from engine.player import player
 from fake_llm import ScriptedLLM
@@ -178,6 +180,14 @@ def test_partial_give_up_output_still_passes_official_checker(puzzle_dict, puzzl
     puzzle_dict["plays"] = [sports_play.model_dump(), ent_play.model_dump(), ca_play.model_dump()]
     errors = check(puzzle_dict)
     assert errors == []
+
+
+def test_empty_puzzle_words_list_is_rejected(puzzle_dict, corpus):
+    puzzle_dict["words"] = []
+    puzzle_dict["plays"] = []
+    empty_puzzle = Puzzle.model_validate(puzzle_dict)
+    with pytest.raises(ValueError, match="puzzle.words is empty"):
+        player.play(empty_puzzle, corpus, "sports_fan", llm=_all_miss_llm())
 
 
 def test_llm_error_counts_as_a_miss_and_is_recorded(puzzle, corpus):

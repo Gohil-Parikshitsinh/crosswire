@@ -113,6 +113,21 @@ def test_429_then_success_retries(tmp_path, monkeypatch):
     assert len(pages) == 1
 
 
+def test_503_then_success_retries(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch_guardian.time, "sleep", lambda s: None)
+    responses = [
+        httpx.Response(503, text="service unavailable"),
+        _ok_page(pages=1, results=[{"id": "a"}]),
+    ]
+    transport, calls = _sequence_transport(responses)
+    client = fetch_guardian.GuardianClient(
+        api_key="k", cache_dir=tmp_path, client=httpx.Client(transport=transport, timeout=10)
+    )
+    pages = client.fetch_day_pages(date(2026, 12, 24))
+    assert calls["n"] == 2
+    assert pages[0]["response"]["results"] == [{"id": "a"}]
+
+
 def test_500_exhausts_retries_and_redacts_key(tmp_path, monkeypatch):
     monkeypatch.setattr(fetch_guardian.time, "sleep", lambda s: None)
     responses = [httpx.Response(500, text="boom api-key=SECRETVALUE")] * 3
@@ -152,6 +167,37 @@ def test_throttle_sleeps_for_remaining_interval(monkeypatch):
     client._last_call_ts = 100.0
     client._throttle()
     assert sleeps == [pytest.approx(fetch_guardian.MIN_INTERVAL_SECONDS - 0.2, abs=1e-9)]
+
+
+def test_corrupt_cache_page_is_ignored_and_refetched(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch_guardian.time, "sleep", lambda s: None)
+    day_cache_dir = tmp_path / "2026-12-24"
+    day_cache_dir.mkdir(parents=True)
+    (day_cache_dir / "page-1.json").write_text("{not valid json at all", encoding="utf-8")
+
+    responses = [_ok_page(pages=1, results=[{"id": "fresh"}])]
+    transport, calls = _sequence_transport(responses)
+    client = fetch_guardian.GuardianClient(
+        api_key="k", cache_dir=tmp_path, client=httpx.Client(transport=transport, timeout=10)
+    )
+    pages = client.fetch_day_pages(date(2026, 12, 24))
+    assert calls["n"] == 1
+    assert pages[0]["response"]["results"] == [{"id": "fresh"}]
+
+
+def test_empty_cache_page_file_is_ignored_and_refetched(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch_guardian.time, "sleep", lambda s: None)
+    day_cache_dir = tmp_path / "2026-12-24"
+    day_cache_dir.mkdir(parents=True)
+    (day_cache_dir / "page-1.json").write_text("", encoding="utf-8")
+
+    responses = [_ok_page(pages=1, results=[])]
+    transport, calls = _sequence_transport(responses)
+    client = fetch_guardian.GuardianClient(
+        api_key="k", cache_dir=tmp_path, client=httpx.Client(transport=transport, timeout=10)
+    )
+    client.fetch_day_pages(date(2026, 12, 24))
+    assert calls["n"] == 1
 
 
 def test_throttle_no_sleep_when_interval_already_elapsed(monkeypatch):

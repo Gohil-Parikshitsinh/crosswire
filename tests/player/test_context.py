@@ -95,6 +95,19 @@ def test_articles_sorted_by_id_in_context():
     assert ctx.text.index("id=e1") < ctx.text.index("id=s1")
 
 
+def test_persona_with_zero_own_topic_articles_sees_headlines_only():
+    # No current_affairs articles at all today: current_affairs_fan still
+    # gets every headline, but the "FULL ARTICLES" section is empty.
+    corpus = _corpus_with_bodies(10, 10)
+    ctx = build_context(corpus, "current_affairs_fan")
+    assert "Sports headline one" in ctx.text
+    assert "Entertainment headline one" in ctx.text
+    assert "sportword0" not in ctx.text
+    assert "entword0" not in ctx.text
+    full_articles_section = ctx.text.split("FULL ARTICLES (your topic):")[1]
+    assert full_articles_section.strip() == ""
+
+
 def test_estimate_tokens_is_chars_over_four():
     assert context_mod.estimate_tokens("abcd") == 1
     assert context_mod.estimate_tokens("abcde") == 2

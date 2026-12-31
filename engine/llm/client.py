@@ -164,7 +164,7 @@ def call_llm(
     candidate_keys = [role_cfg.primary] + ([role_cfg.fallback] if role_cfg.fallback else [])
     mode = _llm_mode()
 
-    last_quota_model: str | None = None
+    last_error: DailyQuotaExceeded | ServiceUnavailable | None = None
     for model_key in candidate_keys:
         spec = MODELS[model_key]
         params = {"temperature": spec.temperature} if spec.temperature is not None else {}
@@ -188,8 +188,18 @@ def call_llm(
 
         try:
             return _call_live(spec, key, system, user, schema, seed, prompt_version, role)
-        except DailyQuotaExceeded:
-            last_quota_model = spec.model_id
+        except DailyQuotaExceeded as exc:
+            last_error = exc
+            continue
+        except ServiceUnavailable as exc:
+            # A 503 storm (the provider itself is down) after exhausting
+            # in-model retries moves on to this role's fallback model,
+            # exactly like a daily-quota exhaustion would.
+            last_error = exc
             continue
 
-    raise QuotaExhausted(model=last_quota_model or candidate_keys[-1], resets_at=next_midnight_pt())
+    if isinstance(last_error, DailyQuotaExceeded):
+        raise QuotaExhausted(model=last_error.model, resets_at=next_midnight_pt())
+    if isinstance(last_error, ServiceUnavailable):
+        raise last_error
+    raise QuotaExhausted(model=candidate_keys[-1], resets_at=next_midnight_pt())

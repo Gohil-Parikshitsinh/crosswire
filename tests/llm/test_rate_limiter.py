@@ -80,3 +80,27 @@ def test_daily_usage_persists_across_limiter_instances(tmp_path):
     requests, tokens = limiter2.daily_usage("m")
     assert requests == 1
     assert tokens == 42
+
+
+def test_corrupt_usage_file_is_ignored_not_crashed_on(tmp_path):
+    from engine.llm.rate_limiter import today_str
+
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    (tmp_path / f"{today_str()}.json").write_text("{not valid json", encoding="utf-8")
+
+    limiter = RateLimiter(usage_dir=tmp_path)
+    requests, tokens = limiter.daily_usage("m")
+    assert (requests, tokens) == (0, 0)
+    # Still fully usable afterwards -- a corrupt file isn't fatal.
+    limiter.record_usage("m", tokens_used=5)
+    assert limiter.daily_usage("m") == (1, 5)
+
+
+def test_usage_file_holding_a_json_list_is_treated_as_empty(tmp_path):
+    from engine.llm.rate_limiter import today_str
+
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    (tmp_path / f"{today_str()}.json").write_text("[1, 2, 3]", encoding="utf-8")
+
+    limiter = RateLimiter(usage_dir=tmp_path)
+    assert limiter.daily_usage("m") == (0, 0)

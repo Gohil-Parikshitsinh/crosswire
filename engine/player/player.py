@@ -69,6 +69,8 @@ def play(
     to answers or the creator's source fields. Each word is attempted at
     most once; attempts stop the instant the persona's miss streak hits
     its limit."""
+    if not puzzle.words:
+        raise ValueError("puzzle.words is empty; nothing to play")
     miss_limit = miss_limit_for(persona)
     prompt_version = get_prompt_version()
 
