@@ -1,15 +1,15 @@
 {
   "date": "2026-12-24",
   "corpus_sha256": "c1045f12500924f12bd629ecb4f6f0b78f94f97c233f080c10495f3a2e5351a1",
-  "fetched_at": "2026-12-31T08:41:41.013230+00:00",
+  "fetched_at": "2026-12-31T09:51:35.842882+00:00",
   "articles": [
     {
       "id": "artanddesign/2026/dec/24/david-firmstone-obituary",
       "title": "David Firmstone obituary",
       "url": "https://www.theguardian.com/artanddesign/2026/dec/24/david-firmstone-obituary",
       "date": "2026-12-24",
-      "topic": "other",
-      "subtopic": "artanddesign",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
       "word_count": 412
     },
     {
@@ -17,8 +17,8 @@
       "title": "The best art, photography and architecture of 2026 – from the Bayeux tapestry to Tracey Emin laid bare",
       "url": "https://www.theguardian.com/artanddesign/2026/dec/24/the-best-art-photography-and-architecture-of-2026",
       "date": "2026-12-24",
-      "topic": "other",
-      "subtopic": "artanddesign",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
       "word_count": 2772
     },
     {

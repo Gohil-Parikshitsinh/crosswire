@@ -67,6 +67,6 @@ ROLES: dict[str, RoleConfig] = {
     "creator_bulk": RoleConfig(primary="gemini-3.1-flash-lite"),
     "creator_polish": RoleConfig(primary="gemini-3.8-flash", fallback="gemini-4-hydrogen"),
     "reflection": RoleConfig(primary="gemini-3.8-flash", fallback="gemini-4-hydrogen"),
-    "player": RoleConfig(primary="gemma-4-31b-it", fallback="gemini-3.5-flash-lite"),
+    "player": RoleConfig(primary="gemini-3.5-flash-lite", fallback="gemma-4-31b-it"),
     "judge": RoleConfig(primary="openai/gpt-oss-120b"),
 }
