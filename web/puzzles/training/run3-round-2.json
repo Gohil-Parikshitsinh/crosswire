@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-2",
+  "news_date": "2026-12-25",
+  "grid": [
+    "BUMBA####",
+    "##O###D##",
+    "##N#H#R##",
+    "CLARE#O#S",
+    "####G#N#T",
+    "####S#E#A",
+    "#ZELENSKY",
+    "####T###U",
+    "###WHAM#P"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "BUMBA",
+      "clue": "Part of the name of a Bowie-themed Brazilian carnival bloc",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Queen, Bowie and the Beatles: British invasion sweeps Brazil’s carnival groups",
+        "url": "https://www.theguardian.com/world/2026/dec/25/brazil-carnival-groups-british-invasion-queen-bowie-beatles-blocos",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "MONA",
+      "clue": "Sister accused of talking to plants in a personal story about a music box",
+      "topic": "other",
+      "source": {
+        "title": "The gift that changed me: I opened the music box – and was suddenly in another world",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/25/the-gift-that-changed-me-i-opened-the-music-box-and-was-suddenly-in-another-world",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "DRONES",
+      "clue": "Floating devices using ultraviolet light to remove lake algae",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Floating drones use UV light to clear US lakes of dangerous algae",
+        "url": "https://www.theguardian.com/environment/2026/dec/25/great-lakes-algae-drones",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "HEGSETH",
+      "clue": "Official who reportedly authorized military aid for immigration enforcement air travel",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Hegseth reportedly approves Pentagon support for ICE deportation flights",
+        "url": "https://www.theguardian.com/us-news/2026/dec/24/hegseth-pentagon-support-for-ice-deportation-flights",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "CLARE",
+      "clue": "Presenter named the new face of Desert Island Discs",
+      "topic": "entertainment",
+      "source": {
+        "title": "Clare Balding will give a new lease of life to Desert Island Discs",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/clare-balding-will-give-a-new-lease-of-life-to-desert-island-discs",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "STAYUP",
+      "clue": "What Manchester United aim to do to avoid relegation from the top division",
+      "topic": "sports",
+      "source": {
+        "title": "Manchester United are in a tough spot in battle against drop – but history shows it is not over yet",
+        "url": "https://www.theguardian.com/football/2026/dec/25/manchester-united-bottom-at-christmas-relegation-data-statistics",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "ZELENSKY",
+      "clue": "Leader who advocated extending the halt to fighting between Russia and Ukraine",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+        "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "WHAM",
+      "clue": "Band whose hit topped the holiday charts for the third time",
+      "topic": "entertainment",
+      "source": {
+        "title": "Wham!’s Last Christmas becomes UK Christmas No 1 for third time",
+        "url": "https://www.theguardian.com/music/2026/dec/25/wham-last-christmas-uk-christmas-no-1",
+        "published_date": "2026-12-25"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "WHAM"
+        },
+        {
+          "word": "4D",
+          "guess": "HEGSETH"
+        },
+        {
+          "word": "5A",
+          "guess": "CLARE"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "QUEEN"
+        },
+        {
+          "word": "3D",
+          "guess": "DRONES"
+        },
+        {
+          "word": "6D",
+          "guess": "STAYUP"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "WHAM"
+        },
+        {
+          "word": "4D",
+          "guess": "HEGSETH"
+        },
+        {
+          "word": "5A",
+          "guess": "CLARE"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "BOWIE"
+        },
+        {
+          "word": "3D",
+          "guess": "DRONES"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "WHAM"
+        },
+        {
+          "word": "4D",
+          "guess": "HEGSETH"
+        },
+        {
+          "word": "5A",
+          "guess": "CLARE"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "BOWIE"
+        },
+        {
+          "word": "3D",
+          "guess": "DRONES"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}
