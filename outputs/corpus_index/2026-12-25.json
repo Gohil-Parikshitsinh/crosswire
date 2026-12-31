@@ -1,7 +1,7 @@
 {
   "date": "2026-12-25",
-  "corpus_sha256": "37703183dfd1b998f5191a8560886d0e8fdc7226b7cc5788f4ef418a6e1f5a41",
-  "fetched_at": "2026-12-31T08:41:18.388789+00:00",
+  "corpus_sha256": "eb6c57f3e81bbd9065abf00a630d8ec8587f78cea832b4f5d9700986fe67d12e",
+  "fetched_at": "2026-12-31T10:53:33.399017+00:00",
   "articles": [
     {
       "id": "australia-news/2026/dec/25/brothers-dead-bodies-of-three-children-located-search-missing-boat-bicheno-tasmania-ntwnfb",
@@ -470,24 +470,6 @@
       "topic": "sports",
       "subtopic": "cricket",
       "word_count": 324
-    },
-    {
-      "id": "thefilter-us/2026/dec/24/shop-with-me-gail-simmons",
-      "title": "‘I have never loved or used anything more in my kitchen’: Gail Simmons takes us shopping",
-      "url": "https://www.theguardian.com/thefilter-us/2026/dec/24/shop-with-me-gail-simmons",
-      "date": "2026-12-25",
-      "topic": "other",
-      "subtopic": "thefilter-us",
-      "word_count": 1226
-    },
-    {
-      "id": "thefilter-us/2026/dec/25/best-subscription-gifts",
-      "title": "We found 18 subscriptions that double as very good, very last minute gifts",
-      "url": "https://www.theguardian.com/thefilter-us/2026/dec/25/best-subscription-gifts",
-      "date": "2026-12-25",
-      "topic": "other",
-      "subtopic": "thefilter-us",
-      "word_count": 1797
     },
     {
       "id": "travel/2026/dec/21/10-great-uk-winter-walks-with-cosy-pub",

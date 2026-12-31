@@ -5,6 +5,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | round | date | sports | ent | ca | E | in band | composition (target -> realized) | path | what changed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-24 | 6 | 5 | 4 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 2, 'headline': 4, 'stretch': 0} | llm | composition.move->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} |
+| 2 | 2026-12-25 | 5 | 4 | 5 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | clues.directness->5; clues.wordplay_max->0 |
 
 ## Per-round notes
 
@@ -13,3 +14,11 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 - reflection diagnosis: Round 1 had E=1 because current_affairs_fan solved 4 words (missing headline word 6D), while the requested stretch=1 slot could not be filled and fell back to a second body_sports word (4A/7A) that only helped sports_fan.
   - knob `composition.move` -> `{'from': 'stretch', 'to': 'headline'}`: applied -- Round 1 could not fill stretch=1 and fell back to extra body_sports, whereas moving that slot to headline gives all three personas another broadly solvable word.
 - lessons added: ['Round 1 (4A, 7A): Requesting stretch=1 relaxed into an extra body_sports word, disproportionately benefiting sports_fan.', 'Round 1 (6D): Personas can still miss an own-topic headline word, so 5 headlines provide needed buffer to stay in the 5-6 band.']
+- next round outcome: {'band_error_sum': 1, 'improved': True, 'personas_in_band': 2, 'round': 2, 'signed_bias': -0.833333333333333}
+
+### Round 2 (2026-12-25)
+- strategy: v1 -> v2
+- reflection diagnosis: The 5-1-1-1-0 composition successfully placed sports_fan and current_affairs_fan in band at 5 solves each, but entertainment_fan fell to 4 due to missing both a universally missed headline (7A) and an 'other'-categorized body_entertainment clue (2D). Ensuring headline clues are fully direct and free of wordplay will secure the 5-headline floor.
+  - knob `clues.directness` -> `5`: applied -- Increase clue directness from 4 to 5 to make clues as clear and unambiguous as possible.
+  - knob `clues.wordplay_max` -> `0`: applied -- Remove wordplay clues so personas are not misled by figurative or punny phrasing.
+- lessons added: ['Round 2 (7A): Universal miss on a headline clue indicates indirect or wordplay phrasing undermines the headline safety floor.', "Round 2 (2D): A body_entertainment clue classified under 'other' was missed by entertainment_fan, showing persona affinity requires exact topic alignment."]
