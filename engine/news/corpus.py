@@ -18,8 +18,12 @@ CORPUS_CACHE_DIR = Path("cache/news/corpus")
 CORPUS_INDEX_DIR = Path("outputs/corpus_index")
 
 MIN_WORD_COUNT = 200
+# Sections never used for puzzles: opinion, puzzles/promotions, and
+# australia-news (Guardian Australia's local news: places and people the
+# personas -- and the puzzle's readers -- mostly can't be expected to know).
 EXCLUDED_SECTIONS = {
     "commentisfree", "crosswords", "thefilter", "thefilter-us", "puzzles", "membership",
+    "australia-news",
 }
 
 _WHITESPACE_RE = re.compile(r"\s+")

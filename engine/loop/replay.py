@@ -63,7 +63,13 @@ def run_replay(dates: list[date]) -> int:
 
     mismatches: list[str] = []
     for n in range(1, len(dates) + 1):
-        for name in ("puzzle.json", "creator_trace.json", "metrics.json", "diagnosis.json"):
+        # A creator_failed round produced only its failure marker.
+        names = (
+            ("creator_failed.json",)
+            if (original_rounds_dir / f"round-{n}" / "creator_failed.json").exists()
+            else ("puzzle.json", "creator_trace.json", "metrics.json", "diagnosis.json")
+        )
+        for name in names:
             committed = original_rounds_dir / f"round-{n}" / name
             replayed = REPLAY_DIR / "rounds" / f"round-{n}" / name
             mismatch = _compare_file(committed, replayed)

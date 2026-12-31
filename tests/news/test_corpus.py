@@ -92,7 +92,10 @@ def test_short_articles_are_dropped():
     assert articles == []
 
 
-@pytest.mark.parametrize("section", ["commentisfree", "crosswords"])
+@pytest.mark.parametrize(
+    "section",
+    ["commentisfree", "crosswords", "thefilter", "thefilter-us", "puzzles", "membership", "australia-news"],
+)
 def test_excluded_sections_are_dropped(section):
     item = make_item(id_="a", section_id=section)
     page = make_page([item])
