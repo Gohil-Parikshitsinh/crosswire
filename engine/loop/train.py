@@ -16,6 +16,7 @@ from pathlib import Path
 import httpx
 
 from engine.creator.creator import create_puzzle
+from engine.creator.errors import CreatorError
 from engine.creator.strategy import Strategy, load_strategy
 from engine.llm.client import QuotaExhausted
 from engine.llm.errors import RateLimited, ServiceUnavailable
@@ -140,9 +141,12 @@ def run_round(
     with client:
         corpus = corpus_mod.build_day(news_date, client, refresh=False)
 
-    puzzle, trace = create_puzzle(
-        corpus, current_strategy, llm=None, puzzle_id=puzzle_id, seed=seed, traces_dir=round_dir,
-    )
+    try:
+        puzzle, trace = create_puzzle(
+            corpus, current_strategy, llm=None, puzzle_id=puzzle_id, seed=seed, traces_dir=round_dir,
+        )
+    except CreatorError as exc:
+        raise TrainingError(f"round {round_num} creator could not assemble a valid puzzle: {exc}") from exc
     (round_dir / f"{puzzle_id}.json").rename(round_dir / "creator_trace.json")
 
     results = play_all(

@@ -24,7 +24,7 @@ from .prompts import get_prompt_version
 from .select import select_words
 from .strategy import Strategy, load_strategy
 
-MAX_CLUE_REBUILD_ATTEMPTS = 3
+MAX_CLUE_REBUILD_ATTEMPTS = 5
 
 DEFAULT_TRACES_DIR = Path("outputs") / "creator_traces"
 
