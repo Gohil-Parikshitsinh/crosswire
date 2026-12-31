@@ -16,12 +16,15 @@ from engine.player.context import VISIBLE_BODY_WORDS
 from engine.player.llm_utils import resolve_llm
 
 from .clues import build_valid_clues, polish_clues, redraft_clues
+from .errors import CreatorError
 from .extract import extract_candidates, extract_targeted_candidates
 from .grounding import GroundedCandidate, ground_candidates
 from .judge import judge_puzzle, recheck_clue_locally
 from .prompts import get_prompt_version
 from .select import select_words
 from .strategy import Strategy, load_strategy
+
+MAX_CLUE_REBUILD_ATTEMPTS = 3
 
 DEFAULT_TRACES_DIR = Path("outputs") / "creator_traces"
 
@@ -101,6 +104,47 @@ def _save_trace(trace: CreatorTrace, traces_dir: Path) -> Path:
     return path
 
 
+def _draft_structurally_valid_clues(
+    solve_result: SolveResult,
+    words_meta: list[dict],
+    final_pool: list[GroundedCandidate],
+    rung: str,
+    realized_composition: dict[str, int],
+    strategy: Strategy,
+    llm: Callable,
+    seed: int,
+    prompt_version: str,
+    corpus: DayCorpus,
+    more_candidates_fn: Callable,
+    call_counts: dict,
+) -> tuple[dict[str, str], SolveResult, list[dict], list[GroundedCandidate], str, dict[str, int]]:
+    """build_valid_clues' own retry budget can still return a clue that
+    violates a structural rule (e.g. leaks its own answer) if the model
+    fails to fix it in one redraft -- that clue_map is used regardless,
+    since build_valid_clues' caller used to ignore its violations report
+    entirely. Such a clue must never reach the judge or the final puzzle,
+    so any word still failing validation here is excluded and the grid
+    (solve_result included, so the puzzle's grid and word list never fall
+    out of sync) is rebuilt, up to MAX_CLUE_REBUILD_ATTEMPTS times before
+    giving up."""
+    for attempt in range(MAX_CLUE_REBUILD_ATTEMPTS):
+        clue_map, draft_calls, violations = build_valid_clues(words_meta, strategy, llm, seed, prompt_version)
+        call_counts["creator_bulk"] += len(draft_calls)
+        failing_ids = [wid for wid, v in violations.items() if v]
+        if not failing_ids:
+            return clue_map, solve_result, words_meta, final_pool, rung, realized_composition
+        if attempt == MAX_CLUE_REBUILD_ATTEMPTS - 1:
+            raise CreatorError(f"could not draft a structurally valid clue for: {failing_ids}")
+
+        failing_answers = {w["answer"] for w in words_meta if w["id"] in failing_ids}
+        reduced_pool = [c for c in final_pool if c.answer not in failing_answers]
+        solve_result, final_pool, rung, realized_composition = select_words(
+            reduced_pool, strategy, seed, more_candidates_fn=more_candidates_fn
+        )
+        words_meta = _build_words_meta(solve_result, final_pool, corpus)
+    raise AssertionError("unreachable")
+
+
 def create_puzzle(
     corpus: DayCorpus,
     strategy: Strategy | None = None,
@@ -145,8 +189,10 @@ def create_puzzle(
     )
     words_meta = _build_words_meta(solve_result, final_pool, corpus)
 
-    clue_map, draft_calls, _violations = build_valid_clues(words_meta, strategy, llm, seed, prompt_version)
-    call_counts["creator_bulk"] += len(draft_calls)
+    clue_map, solve_result, words_meta, final_pool, rung, realized_composition = _draft_structurally_valid_clues(
+        solve_result, words_meta, final_pool, rung, realized_composition, strategy, llm, seed, prompt_version,
+        corpus, _more_candidates, call_counts,
+    )
 
     clue_map, _polish_result = polish_clues(words_meta, clue_map, strategy, llm, seed, prompt_version)
     call_counts["creator_polish"] += 1
@@ -174,10 +220,13 @@ def create_puzzle(
         )
         words_meta = _build_words_meta(solve_result, final_pool, corpus)
         # The judge may be called at most once per puzzle: the replacement
-        # words get a fresh clue draft (its own retry budget) but no second
+        # words get a fresh clue draft (its own retry budget, including
+        # this helper's own rebuild-on-violation budget) but no second
         # judge pass and no second polish pass.
-        clue_map, draft_calls, _violations = build_valid_clues(words_meta, strategy, llm, seed, prompt_version)
-        call_counts["creator_bulk"] += len(draft_calls)
+        clue_map, solve_result, words_meta, final_pool, rung, realized_composition = _draft_structurally_valid_clues(
+            solve_result, words_meta, final_pool, rung, realized_composition, strategy, llm, seed, prompt_version,
+            corpus, _more_candidates, call_counts,
+        )
 
     word_objs = [
         Word(

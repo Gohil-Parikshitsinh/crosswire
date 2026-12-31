@@ -81,12 +81,14 @@ def _corpus_with_extra_article(base_corpus: DayCorpus, article: Article) -> DayC
     )
 
 
-def test_judge_failure_excludes_word_and_recovers_via_targeted_extraction(synthetic_corpus, fast_strategy, tmp_path):
-    # MERGER's clue is deliberately bad (contains its own answer), so the
-    # judge rejects it, the single post-judge regeneration can't fix it
-    # either (the fake always returns the same scripted clue for a given
-    # answer), and it must be excluded and replaced by a fresh STARTUP
-    # candidate fetched through the one targeted creator_bulk call.
+def test_structural_clue_violation_excludes_word_before_the_judge_ever_sees_it(synthetic_corpus, fast_strategy, tmp_path):
+    # MERGER's clue is deliberately bad (contains its own answer), and the
+    # fake always returns that same scripted clue for MERGER no matter how
+    # many times it's asked -- so build_valid_clues' own redraft can't fix
+    # it either. A clue that still leaks its own answer must never reach
+    # the judge or the final puzzle, so it is excluded and replaced by a
+    # fresh STARTUP candidate (fetched through the one targeted
+    # creator_bulk call) before the judge is ever called.
     startup_article = Article(
         id="other-2",
         title="Local firm announces new workspace expansion plans",
@@ -120,10 +122,71 @@ def test_judge_failure_excludes_word_and_recovers_via_targeted_extraction(synthe
     llm = ScriptedCreatorLLM(
         extract_responses=[raw_candidates_payload(), startup_payload],
         clue_by_answer=clue_by_answer,
-        judge_by_answer={"MERGER": {"leaks_answer": True, "fairness": 1}},
     )
 
     puzzle, trace = create_puzzle(corpus, fast_strategy, llm, puzzle_id="judge-fail", seed=3, traces_dir=tmp_path)
+
+    answers = {w.answer for w in puzzle.words}
+    assert "MERGER" not in answers
+    assert "STARTUP" in answers
+    assert len(puzzle.words) == 8
+    assert trace.selection_rung == "targeted_extraction"
+    # The judge never even saw MERGER -- there was nothing left for it to
+    # reject, since the structural check caught the leak first.
+    assert trace.excluded_after_judge == []
+    assert llm.judge_calls == 1
+    assert llm.polish_calls == 1
+
+    assert _check_with_scripted_plays(puzzle) == []
+
+
+def test_judge_rejection_of_an_otherwise_clean_clue_excludes_word_and_recovers(synthetic_corpus, fast_strategy, tmp_path):
+    # MERGER's clue is structurally clean (no leak), so it reaches the
+    # judge; the judge alone flags it (a purely semantic rejection the
+    # structural check can't catch), the single post-judge regeneration
+    # can't fix it either (the fake always returns the same scripted clue
+    # for a given answer), and it must be excluded and replaced by a fresh
+    # STARTUP candidate fetched through the one targeted creator_bulk call.
+    startup_article = Article(
+        id="other-2",
+        title="Local firm announces new workspace expansion plans",
+        url="https://example.com/other-2",
+        published_at_utc=datetime(2026, 12, 30, 6, tzinfo=timezone.utc),
+        published_date_ist=date(2026, 12, 30),
+        section_id="other", topic="other", subtopic="misc", tag_source="section",
+        trail_text="Local firm announces new workspace expansion plans",
+        body="The startup raised fresh funding this quarter to expand its team.",
+        word_count=12,
+    )
+    corpus = _corpus_with_extra_article(synthetic_corpus, startup_article)
+
+    clue_by_answer = dict(GOOD_CLUES)
+    clue_by_answer["STARTUP"] = "Fresh funding helped the new venture grow its team"
+
+    startup_payload = {
+        "candidates": [
+            {
+                "answer": "STARTUP",
+                "display_form": "Startup",
+                "article_id": "other-2",
+                "evidence_quote": startup_article.body,
+                "why_newsworthy": "Local funding news matters to readers.",
+                "answer_type": "key_term",
+            }
+        ]
+    }
+
+    llm = ScriptedCreatorLLM(
+        extract_responses=[raw_candidates_payload(), startup_payload],
+        clue_by_answer=clue_by_answer,
+        # The post-judge regeneration returns a clue that still leaks the
+        # answer, distinct from MERGER's clean initial draft above, so
+        # the local recheck (structural only) correctly rejects it.
+        redraft_clue_by_answer={"MERGER": "A merger deal joins two rival firms"},
+        judge_by_answer={"MERGER": {"leaks_answer": True, "fairness": 1}},
+    )
+
+    puzzle, trace = create_puzzle(corpus, fast_strategy, llm, puzzle_id="judge-fail-2", seed=3, traces_dir=tmp_path)
 
     answers = {w.answer for w in puzzle.words}
     assert "MERGER" not in answers

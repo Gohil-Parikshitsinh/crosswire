@@ -1,15 +1,15 @@
 {
   "date": "2026-12-27",
-  "corpus_sha256": "f0f791a56cd7fff7b57cf3b28a8935a62a6e183a1a6b1da10aeaa0ed18819809",
-  "fetched_at": "2026-12-31T08:41:22.897056+00:00",
+  "corpus_sha256": "92200b7657328bcd09c4405534b31949ad237f7ddd3476c13dc4dbda00d8bb68",
+  "fetched_at": "2026-12-31T11:11:56.740080+00:00",
   "articles": [
     {
       "id": "artanddesign/2026/dec/27/charles-dickens-bleak-house-exhibition-175th-anniversary",
       "title": "Charles Dickens’ Bleak House decoded in new exhibition to mark 175th anniversary",
       "url": "https://www.theguardian.com/artanddesign/2026/dec/27/charles-dickens-bleak-house-exhibition-175th-anniversary",
       "date": "2026-12-27",
-      "topic": "other",
-      "subtopic": "artanddesign",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
       "word_count": 668
     },
     {
@@ -17,8 +17,8 @@
       "title": "‘I’d rather go to prison than let anyone buy my art’: the stubborn genius of Theodore Major, England’s forgotten master",
       "url": "https://www.theguardian.com/artanddesign/2026/dec/27/theodore-major-revival-wigan-forgotten-english-master",
       "date": "2026-12-27",
-      "topic": "other",
-      "subtopic": "artanddesign",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
       "word_count": 1918
     },
     {
@@ -190,7 +190,7 @@
       "date": "2026-12-27",
       "topic": "entertainment",
       "subtopic": "film",
-      "word_count": 1437
+      "word_count": 1436
     },
     {
       "id": "film/2026/dec/27/lgbtq-queer-cinema-film",
@@ -458,8 +458,8 @@
       "title": "Follow the example of the Netherlands and abolish the licence fee",
       "url": "https://www.theguardian.com/media/2026/dec/27/follow-the-example-of-the-netherlands-and-abolish-the-licence-fee",
       "date": "2026-12-27",
-      "topic": "other",
-      "subtopic": "media",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
       "word_count": 292
     },
     {
@@ -467,8 +467,8 @@
       "title": "Ian Richardson obituary",
       "url": "https://www.theguardian.com/media/2026/dec/27/ian-richardson-obituary",
       "date": "2026-12-27",
-      "topic": "other",
-      "subtopic": "media",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
       "word_count": 504
     },
     {
@@ -476,8 +476,8 @@
       "title": "Truth and accountability: 15 Guardian Australia stories that made a difference in 2026",
       "url": "https://www.theguardian.com/media/2026/dec/28/truth-and-accountability-15-guardian-australia-stories-that-made-a-difference-in-2026",
       "date": "2026-12-27",
-      "topic": "other",
-      "subtopic": "media",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
       "word_count": 1948
     },
     {
@@ -596,24 +596,6 @@
       "topic": "current_affairs",
       "subtopic": "tech",
       "word_count": 1472
-    },
-    {
-      "id": "thefilter-us/2026/dec/27/fsa-flexible-spending-account",
-      "title": "10 unexpected items you can use your FSA funds on before they disappear in January",
-      "url": "https://www.theguardian.com/thefilter-us/2026/dec/27/fsa-flexible-spending-account",
-      "date": "2026-12-27",
-      "topic": "other",
-      "subtopic": "thefilter-us",
-      "word_count": 1609
-    },
-    {
-      "id": "thefilter/2026/dec/27/delonghi-stilosa-ec230-coffee-espresso-machine-review",
-      "title": "Outrageously good, ludicrously cheap: De’Longhi Stilosa EC230 coffee machine review",
-      "url": "https://www.theguardian.com/thefilter/2026/dec/27/delonghi-stilosa-ec230-coffee-espresso-machine-review",
-      "date": "2026-12-27",
-      "topic": "other",
-      "subtopic": "thefilter",
-      "word_count": 2104
     },
     {
       "id": "tv-and-radio/2026/dec/26/ludwig-christmas-special-review-not-even-david-suchet-can-save-it",
