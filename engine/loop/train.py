@@ -16,6 +16,7 @@ from pathlib import Path
 from engine.creator.creator import create_puzzle
 from engine.creator.strategy import Strategy, load_strategy
 from engine.llm.client import QuotaExhausted
+from engine.llm.errors import ServiceUnavailable
 from engine.loop import log as log_mod
 from engine.loop.controller import decide_next_strategy, save_strategy
 from engine.loop.diagnose import diagnose_round
@@ -237,6 +238,22 @@ def train(dates: list[date], commit: bool = True) -> int:
                 )
             print(
                 f"\nQuota exhausted for {exc.model}; resets at {exc.resets_at.isoformat()}.\n"
+                f"Resume later with the same command -- round {i} onward will run "
+                f"(rounds 1..{i - 1} are already complete and will be skipped)."
+            )
+            return 1
+        except ServiceUnavailable as exc:
+            # A 503 storm that outlasted every role's primary+fallback
+            # retries -- the provider itself is down, not our quota.
+            # Stop as cleanly as a quota exhaustion: commit what's done
+            # and let the next run resume from here.
+            if commit:
+                commit_and_push(
+                    f"Training: partial progress, stopped before round {i} (provider unavailable)",
+                    COMMIT_PATHS,
+                )
+            print(
+                f"\nProvider unavailable (503): {exc}\n"
                 f"Resume later with the same command -- round {i} onward will run "
                 f"(rounds 1..{i - 1} are already complete and will be skipped)."
             )
