@@ -286,3 +286,4 @@
 {"cached": false, "input_tokens": 184, "latency_s": 2.6469144079992475, "model": "gemini-3.5-flash-lite", "output_tokens": 5, "role": "player", "ts": 1798716768.3765752}
 {"cached": false, "input_tokens": 182, "latency_s": 0.6737222029996701, "model": "gemini-3.5-flash-lite", "output_tokens": 5, "role": "player", "ts": 1798716769.0529284}
 {"cached": false, "input_tokens": 2161, "latency_s": 67.48750057400048, "model": "gemini-3.8-flash", "output_tokens": 1446, "role": "reflection", "ts": 1798716960.051597}
+{"cached": false, "input_tokens": 2584, "latency_s": 76.87257419699995, "model": "gemini-4-hydrogen", "output_tokens": 2364, "role": "reflection", "ts": 1798720565.0917249}
