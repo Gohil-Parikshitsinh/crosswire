@@ -221,3 +221,27 @@ def test_save_full_corpus_and_index(tmp_path):
         "subtopic",
         "word_count",
     }
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        make_item(id_="film/2026/dec/23/clint-eastwood-obituary", section_id="film"),
+        make_item(id_="books/2026/dec/24/a-life-in-letters", section_id="books", headline="Olivia Byard obituary"),
+        make_item(id_="music/2026/dec/24/tribute", section_id="music", tags=[{"id": "tone/obituaries"}]),
+    ],
+)
+def test_obituaries_are_dropped_whatever_their_section(item):
+    assert corpus.parse_results_for_day([make_page([item])], date(2026, 12, 24)) == []
+
+
+def test_ordinary_film_article_is_kept():
+    item = make_item(id_="film/2026/dec/24/new-release-tops-box-office", section_id="film")
+    assert len(corpus.parse_results_for_day([make_page([item])], date(2026, 12, 24))) == 1
+
+
+def test_is_obituary_detection():
+    assert corpus.is_obituary("https://www.theguardian.com/film/2026/dec/23/clint-eastwood-obituary")
+    assert corpus.is_obituary("x/y", "Marta Mészáros obituary")
+    assert corpus.is_obituary("x/y", "", ["tone/obituaries"])
+    assert not corpus.is_obituary("sport/2026/dec/28/rashford-double-sinks-forest", "Rashford double sinks Forest")
