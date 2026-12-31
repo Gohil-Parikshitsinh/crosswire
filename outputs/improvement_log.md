@@ -5,6 +5,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | round | date | sports | ent | ca | E | in band | composition (target -> realized) | path | what changed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-24 | 5 | 4 | 4 | 2 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 2, 'headline': 4, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
+| 2 | 2026-12-25 | 5 | 4 | 4 | 2 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | fallback | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} |
 
 ## Per-round notes
 
@@ -15,3 +16,10 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
   - knob `composition.move` (allocator) -> `{'from': 'stretch', 'to': 'headline'}`: applied -- model-based allocation from pooled per-group solve-rate history
   - knob `clues.directness` (llm) -> `5`: applied -- 1D and 4A were missed by their respective subject-matter fans, indicating clues need maximum explicitness to avoid false negatives on niche body terms.
 - lessons added: ['Round 1: 1D (body_entertainment) and 4A (body_sports) missed by their own domain fans, showing directness=4 allows clues to be too oblique for obscure body terms.', 'Round 1: 6D (headline) was missed by current_affairs_fan despite topic alignment, indicating headline clues also require unambiguous framing.']
+- next round outcome: {'band_error_sum': 2, 'improved': True, 'personas_in_band': 1, 'round': 2, 'signed_bias': -1.166666666666667}
+
+### Round 2 (2026-12-25)
+- strategy: v1 -> v2
+- allocator: composition {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}, expected_solves {'current_affairs_fan': 4.586363636363637, 'entertainment_fan': 4.790909090909091, 'sports_fan': 5.1909090909090905} (no further move)
+- fallback reason: RateLimited: rate limited, retry_after=None
+  - knob `composition.move` (allocator) -> `None`: applied -- model-based allocation from pooled per-group solve-rate history
