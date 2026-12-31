@@ -39,7 +39,7 @@ STRATEGY_DIR = Path("strategy")
 COMMIT_PATHS = ["outputs", "strategy", "cache/llm"]
 
 COMMIT_FOOTER = (
-    "\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>\n"
+    "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
     "Claude-Session: https://claude.ai/code/session_014Y4WV76ZLBjK85UYo8FGYq\n"
 )
 
