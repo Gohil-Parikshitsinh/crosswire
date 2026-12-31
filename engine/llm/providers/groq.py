@@ -45,7 +45,7 @@ def generate(
     user: str,
     schema: dict | None,
     seed: int,
-    timeout: float = 30.0,
+    timeout: float = 120.0,
 ) -> tuple[str, int, int]:
     body: dict = {
         "model": spec.model_id,

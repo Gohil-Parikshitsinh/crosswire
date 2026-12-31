@@ -11,6 +11,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+import httpx
 from pydantic import BaseModel
 
 from engine.llm import cache, providers
@@ -110,7 +111,12 @@ def _call_live(
         start = time.monotonic()
         try:
             result = providers.generate(spec, system, user, schema, seed)
-        except (RateLimited, ServiceUnavailable) as exc:
+        except (RateLimited, ServiceUnavailable, httpx.TimeoutException) as exc:
+            # A raw network/read timeout (observed in practice: some
+            # "thinking" models like gemini-3.8-flash routinely take
+            # 50-90+ seconds) has no Retry-After header, same as a 503;
+            # treat it exactly like one instead of failing on the first
+            # slow response.
             if http_attempt >= MAX_HTTP_RETRIES:
                 raise
             retry_after = getattr(exc, "retry_after", None)
@@ -164,7 +170,7 @@ def call_llm(
     candidate_keys = [role_cfg.primary] + ([role_cfg.fallback] if role_cfg.fallback else [])
     mode = _llm_mode()
 
-    last_error: DailyQuotaExceeded | ServiceUnavailable | None = None
+    last_error: DailyQuotaExceeded | ServiceUnavailable | httpx.TimeoutException | None = None
     for model_key in candidate_keys:
         spec = MODELS[model_key]
         params = {"temperature": spec.temperature} if spec.temperature is not None else {}
@@ -191,8 +197,9 @@ def call_llm(
         except DailyQuotaExceeded as exc:
             last_error = exc
             continue
-        except ServiceUnavailable as exc:
-            # A 503 storm (the provider itself is down) after exhausting
+        except (ServiceUnavailable, httpx.TimeoutException) as exc:
+            # A 503 storm or a persistent network/read timeout (the
+            # provider itself is down or unreachable) after exhausting
             # in-model retries moves on to this role's fallback model,
             # exactly like a daily-quota exhaustion would.
             last_error = exc
@@ -200,6 +207,6 @@ def call_llm(
 
     if isinstance(last_error, DailyQuotaExceeded):
         raise QuotaExhausted(model=last_error.model, resets_at=next_midnight_pt())
-    if isinstance(last_error, ServiceUnavailable):
+    if isinstance(last_error, (ServiceUnavailable, httpx.TimeoutException)):
         raise last_error
     raise QuotaExhausted(model=candidate_keys[-1], resets_at=next_midnight_pt())

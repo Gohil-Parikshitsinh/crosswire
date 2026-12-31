@@ -13,6 +13,8 @@ import time
 from datetime import date
 from pathlib import Path
 
+import httpx
+
 from engine.creator.creator import create_puzzle
 from engine.creator.strategy import Strategy, load_strategy
 from engine.llm.client import QuotaExhausted
@@ -245,9 +247,10 @@ def train(dates: list[date], commit: bool = True) -> int:
                 f"(rounds 1..{i - 1} are already complete and will be skipped)."
             )
             return 1
-        except ServiceUnavailable as exc:
-            # A 503 storm that outlasted every role's primary+fallback
-            # retries -- the provider itself is down, not our quota.
+        except (ServiceUnavailable, httpx.TimeoutException) as exc:
+            # A 503 storm, or a persistent network/read timeout, that
+            # outlasted every role's primary+fallback retries -- the
+            # provider itself is down or unreachable, not our quota.
             # Stop as cleanly as a quota exhaustion: commit what's done
             # and let the next run resume from here.
             if commit:
@@ -256,7 +259,7 @@ def train(dates: list[date], commit: bool = True) -> int:
                     COMMIT_PATHS,
                 )
             print(
-                f"\nProvider unavailable (503): {exc}\n"
+                f"\nProvider unavailable: {exc}\n"
                 f"Resume later with the same command -- round {i} onward will run "
                 f"(rounds 1..{i - 1} are already complete and will be skipped)."
             )

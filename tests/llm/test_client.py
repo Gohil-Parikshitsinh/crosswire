@@ -142,6 +142,48 @@ def test_503_storm_with_no_fallback_configured_raises_service_unavailable(monkey
         call_llm("creator_bulk", "sys", "hi")
 
 
+def test_read_timeout_is_retried_then_succeeds(monkeypatch):
+    responses = iter([httpx.ReadTimeout("timed out"), gemini_ok_response("ok after timeout")])
+    sleeps = []
+    monkeypatch.setattr("time.sleep", lambda s: sleeps.append(s))
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        response = next(responses)
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    result = call_llm("creator_bulk", "sys", "hi")
+    assert result.text == "ok after timeout"
+    assert sleeps == [1.0]
+
+
+def test_persistent_read_timeout_falls_back_to_role_fallback_model(monkeypatch):
+    primary = MODELS["gemini-3.8-flash"]
+    fallback = MODELS["gemini-4-hydrogen"]
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        if primary.model_id in url:
+            raise httpx.ReadTimeout("timed out")
+        assert fallback.model_id in url
+        return gemini_ok_response("fallback after timeout")
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    result = call_llm("creator_polish", "sys", "hi")
+    assert result.text == "fallback after timeout"
+    assert result.model == fallback.model_id
+
+
+def test_persistent_read_timeout_with_no_fallback_raises_timeout_exception(monkeypatch):
+    def fake_post(url, json=None, headers=None, timeout=None):
+        raise httpx.ReadTimeout("timed out")
+
+    monkeypatch.setattr(httpx, "post", fake_post)
+    with pytest.raises(httpx.TimeoutException):
+        call_llm("creator_bulk", "sys", "hi")
+
+
 def test_invalid_json_is_retried_same_seed_then_succeeds(monkeypatch):
     schema = {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"]}
     responses = [

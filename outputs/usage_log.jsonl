@@ -66,3 +66,7 @@
 {"cached": false, "input_tokens": 31405, "latency_s": 1.437218641999607, "model": "gemini-3.5-flash-lite", "output_tokens": 100, "role": "player", "ts": 1798712118.4851205}
 {"cached": false, "input_tokens": 31417, "latency_s": 2.8185987179999756, "model": "gemini-3.5-flash-lite", "output_tokens": 50, "role": "player", "ts": 1798712121.3218138}
 {"cached": false, "input_tokens": 31412, "latency_s": 1.6091780169999765, "model": "gemini-3.5-flash-lite", "output_tokens": 64, "role": "player", "ts": 1798712122.9495783}
+{"cached": false, "input_tokens": 47748, "latency_s": 3.671419495000009, "model": "gemini-3.1-flash-lite", "output_tokens": 1496, "role": "creator_bulk", "ts": 1798713239.5541523}
+{"cached": false, "input_tokens": 50053, "latency_s": 3.1627231030001894, "model": "gemini-3.1-flash-lite", "output_tokens": 1269, "role": "creator_bulk", "ts": 1798713249.0153022}
+{"cached": false, "input_tokens": 862, "latency_s": 1.259887488000004, "model": "gemini-3.1-flash-lite", "output_tokens": 346, "role": "creator_bulk", "ts": 1798713263.2903485}
+{"cached": false, "input_tokens": 810, "latency_s": 0.9856987630000731, "model": "gemini-3.1-flash-lite", "output_tokens": 169, "role": "creator_bulk", "ts": 1798713264.278909}

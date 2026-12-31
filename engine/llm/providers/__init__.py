@@ -20,7 +20,7 @@ def generate(
     user: str,
     schema: dict | None,
     seed: int,
-    timeout: float = 30.0,
+    timeout: float = 120.0,
 ) -> ProviderResult:
     if spec.provider == "gemini":
         text, inp, out = gemini.generate(spec, system, user, schema, seed, timeout)
