@@ -1,0 +1,35 @@
+{
+  "version": "v3",
+  "composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "clues": {
+    "directness": 4,
+    "fill_in_blank_max": 2,
+    "wordplay_max": 0,
+    "context_hint": true
+  },
+  "answers": {
+    "min_len": 4,
+    "max_len": 8,
+    "max_len8plus": 1,
+    "prefer_short_name_form": true
+  },
+  "candidates": {
+    "count": 22,
+    "min_per_topic": 4
+  },
+  "grid": {
+    "restarts": 500,
+    "time_budget_s": 10.0,
+    "beam": 4
+  },
+  "lessons": [
+    "Round 3 (1A, 5D, 7A): even at directness 5 with context_hint=True, in-topic body words and headline words can be missed by all personas.",
+    "Round 3 (6A, 7A, 1A): sports_fan can still trigger its 3-miss give-up streak on consecutive out-of-topic headlines and body words even with stretch=0."
+  ]
+}

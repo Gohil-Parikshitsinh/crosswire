@@ -1,0 +1,160 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "round-3",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "ae1f26c858337789b8c255a6316d89da89c4017d2b19439c47a355c9ae11e0fd",
+  "context_token_estimate": 8706,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4D": 0,
+    "5D": 0,
+    "6A": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "2D",
+    "1A",
+    "6A",
+    "5D",
+    "4D",
+    "8A",
+    "7A",
+    "3D"
+  ],
+  "attempts": [
+    {
+      "word": "2D",
+      "clue": "The Trust star whose early career was supported by a grant",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ELBA",
+          "evidence_quote": "It’s presented by Idris Elba – whose career was essentially enabled by a Trust grant he received as a teen to attend the National Youth Music Theatre – and stars the one!",
+          "normalized": "ELBA"
+        }
+      ],
+      "rejections": [],
+      "guess": "ELBA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Social media handle for the 62-year-old style star Morag Atkinson (influencers)",
+      "pattern": "Length 6. Pattern: _ _ _ _ E _ . Known: letter 5 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Film series approaching its fifth and reportedly final installment",
+      "pattern": "Length 7. Pattern: _ _ _ A _ _ _ . Known: letter 4 = A",
+      "candidates_tried": [
+        {
+          "answer": "JUMANJI",
+          "evidence_quote": "In the fifth and allegedly final instalment of the Jumanji series, body-swapping comedy is to the fore as various characters find their way into the game in the guise of other characters.",
+          "normalized": "JUMANJI"
+        }
+      ],
+      "rejections": [],
+      "guess": "JUMANJI",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Resort town home to the Gold Cup favorite (sports)",
+      "pattern": "Length 4. Pattern: _ I _ _ . Known: letter 2 = I",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Racehorse that won the King George VI Chase by 13 lengths",
+      "pattern": "Length 7. Pattern: _ U _ _ _ _ _ . Known: letter 2 = U",
+      "candidates_tried": [
+        {
+          "answer": "LULAMBA",
+          "evidence_quote": "Lulamba makes serious Gold Cup statement with outstanding King George win",
+          "normalized": "LULAMBA"
+        }
+      ],
+      "rejections": [],
+      "guess": "LULAMBA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Yemeni city where a Houthi drone strike at a school injured 60 people (geography)",
+      "pattern": "Length 4. Pattern: _ A _ _ . Known: letter 2 = A",
+      "candidates_tried": [
+        {
+          "answer": "TAIZ",
+          "evidence_quote": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+          "normalized": "TAIZ"
+        }
+      ],
+      "rejections": [],
+      "guess": "TAIZ",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Network forced to shut its Islamabad bureau by Pakistani officials (media)",
+      "pattern": "Length 7. Pattern: _ _ _ A _ _ _ . Known: letter 4 = A",
+      "candidates_tried": [
+        {
+          "answer": "ALJAZEERA",
+          "evidence_quote": "Pakistan bans Al Jazeera from operating in country in move that ‘undermines press freedom’",
+          "normalized": "ALJAZEERA"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "ALJAZEERA",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "District home to the nuns and midwives in the long-running TV series",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "POPLAR",
+          "evidence_quote": "still following the midwives and nuns of Poplar, but now on the brink of the second world war.",
+          "normalized": "POPLAR"
+        }
+      ],
+      "rejections": [],
+      "guess": "POPLAR",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "round-3",
+  "closed_book": true,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "context_token_estimate": 0,
+  "visible_body_words": 0,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4D": 0,
+    "5D": 0,
+    "6A": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "2D",
+    "5D",
+    "8A",
+    "1A"
+  ],
+  "attempts": [
+    {
+      "word": "2D",
+      "clue": "The Trust star whose early career was supported by a grant",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Resort town home to the Gold Cup favorite (sports)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Yemeni city where a Houthi drone strike at a school injured 60 people (geography)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Social media handle for the 62-year-old style star Morag Atkinson (influencers)",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 4,
+      "llm_error": false
+    }
+  ]
+}

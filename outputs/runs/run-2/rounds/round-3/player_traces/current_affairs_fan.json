@@ -1,0 +1,153 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-3",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "065d182c22c3fdb9625c7f6628009c8799fed8250941f7fd19e81f80fafecb15",
+  "context_token_estimate": 21903,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4D": 0,
+    "5D": 0,
+    "6A": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "2D",
+    "5D",
+    "8A",
+    "4D",
+    "6A",
+    "7A",
+    "1A",
+    "3D"
+  ],
+  "attempts": [
+    {
+      "word": "2D",
+      "clue": "The Trust star whose early career was supported by a grant",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Resort town home to the Gold Cup favorite (sports)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Yemeni city where a Houthi drone strike at a school injured 60 people (geography)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Taiz",
+          "evidence_quote": "A Houthi drone strike killed seven civilians and wounded 60 others at a school hosting displaced people in the Yemeni city of Taiz, Yemeni government authorities said.",
+          "normalized": "TAIZ"
+        }
+      ],
+      "rejections": [],
+      "guess": "TAIZ",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Racehorse that won the King George VI Chase by 13 lengths",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ A . Known: letter 7 = A",
+      "candidates_tried": [
+        {
+          "answer": "LULAMBA",
+          "evidence_quote": "Lulamba makes serious Gold Cup statement with outstanding King George win",
+          "normalized": "LULAMBA"
+        }
+      ],
+      "rejections": [],
+      "guess": "LULAMBA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Film series approaching its fifth and reportedly final installment",
+      "pattern": "Length 7. Pattern: _ U _ _ _ _ _ . Known: letter 2 = U",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Network forced to shut its Islamabad bureau by Pakistani officials (media)",
+      "pattern": "Length 7. Pattern: _ _ _ A _ _ _ . Known: letter 4 = A",
+      "candidates_tried": [
+        {
+          "answer": "ALJAZEERA",
+          "evidence_quote": "Al Jazeera has said the Pakistani government has closed down its bureau in Islamabad, after authorities took issue with the Qatari-owned network’s coverage of a recent separatist attack.",
+          "normalized": "ALJAZEERA"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "ALJAZEERA",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Social media handle for the 62-year-old style star Morag Atkinson (influencers)",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Mogzee_M",
+          "evidence_quote": "Other established names include Morag Atkinson, 62, known as Mogzee_M, who has 1.1 million followers",
+          "normalized": "MOGZEEM"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "Mogzee_M",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "District home to the nuns and midwives in the long-running TV series",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 4,
+      "llm_error": false
+    }
+  ]
+}
