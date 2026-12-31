@@ -1,0 +1,286 @@
+{
+  "puzzle_id": "round-5",
+  "strategy_version": "v4",
+  "news_date": "2026-12-28",
+  "candidates_extracted": 20,
+  "candidates_accepted": 13,
+  "rejections": [
+    {
+      "answer": "BORROLOOLA",
+      "article_id": "australia-news/2026/dec/29/first-nations-people-suffering-power-outages-remote-nt-ntwnfb",
+      "evidence_quote": "At Borroloola in the Northern Territory, Garrwa and Yanyuwa man Scott McDinny sits at his cousin’s house",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "CARRIE",
+      "article_id": "tv-and-radio/2026/dec/28/the-best-tv-you-never-watched-in-2026",
+      "evidence_quote": "There’s always a righteous scepticism that comes with rebooting a classic piece of cinema. But Mike Flanagan absolutely pulled it off with this modern spin. In fact, adding social media and modern anxieties to the story of an outsider telekinetic teen worked brilliantly.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "ERUPCJA",
+      "article_id": "culture/2026/dec/28/best-films-2026-you-might-not-have-seen",
+      "evidence_quote": "Erupcja Erupcja, Peter Ohs’s swoon-worthy French New Wave throwback, somehow slipped under the radar",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "VET",
+      "article_id": "society/2026/dec/28/obesity-crisis-fuelled-addictive-products-childrens-doctor",
+      "evidence_quote": "The food industry is fuelling the obesity epidemic by making “addictive” products that harm health",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "RYAN",
+      "article_id": "tv-and-radio/2026/dec/28/tv-tonight-charlotte-church-claudia-winkleman-the-piano",
+      "evidence_quote": "The last critics’ cook-off saw Jay Rayner triumph. Can he hang on to his crown?",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "SARA",
+      "article_id": "tv-and-radio/2026/dec/28/in-bed-with-michelle-de-swarte-and-jordan-stephens-best-podcasts-of-the-week",
+      "evidence_quote": "Yet a mistrial was declared, and Sara Colucci’s incredibly strange death has never",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "OASIS",
+      "article_id": "world/2026/dec/28/us-limited-attack-baffles-cubans",
+      "evidence_quote": "There were six explosions,” she said. “It was terrifying.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "FERNANDEZ",
+      "article_id": "sport/2026/dec/28/pedro-montero-marlins-pitcher-dies-mlb",
+      "evidence_quote": "In 2016, the Marlins were left devastated by the death of another of their pitchers, José Fernández.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "BAMBINO",
+      "article_id": "sport/2026/dec/28/kyle-shanahan-san-francisco-49ers-kansas-city-chiefs",
+      "evidence_quote": "the 49ers’ dreaded white whale",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "PULL",
+      "article_id": "football/2026/dec/28/ipswich-carlos-corberan-advanced-talks-head-coach",
+      "evidence_quote": "The 43-year-old is available after his dismissal by Valencia in September, although negotiations still have some way to go.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "SAMIR",
+      "article_id": "tv-and-radio/2026/dec/28/dolphins-my-close-encounters-netflix-review",
+      "evidence_quote": "A pair of dolphins who have known and trusted her since they were calves. Samih starts circling her at the surface",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "REIS",
+      "article_id": "tv-and-radio/2026/dec/28/jill-townsend-obituary",
+      "evidence_quote": "Ross marries his servant, Demelza Carne (Angharad Rees), while trying to revive his family’s copper-mining business.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "BATES",
+      "article_id": "tv-and-radio/2026/dec/28/jill-townsend-obituary",
+      "evidence_quote": "Elizabeth marries Francis and, after his death, weds George Warleggan (Ralph Bates), Ross’s scowling arch enemy.",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "LORRY",
+      "article_id": "tv-and-radio/2026/dec/27/a-tale-of-two-cities-review-bbc-kit-harrington-dickens-adaptation",
+      "evidence_quote": "“Monsieur Lorry will look after you, Lucie!” bellows one.",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "CORY",
+      "article_id": "football/2026/dec/27/freedom-and-desire-pochettino-instills-new-belief-in-manchester-united-attack",
+      "evidence_quote": "one each for Michael Carrick and Mauricio Pochettino against the promoted sides Ipswich and Coventry.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "SAI",
+      "article_id": "world/2026/dec/28/serbia-student-movement-president-radomir-saicic-election",
+      "evidence_quote": "Radomir Saičić, a chemistry professor and political newcomer, has declared victory",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "PISA",
+      "article_id": "world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
+      "evidence_quote": "The regional bloc, which brings together 23 developing states and territories in the region, but not the US or Cuba, said it “stands ready to engage” with both governments",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "CORK",
+      "article_id": "sport/2026/dec/27/exeter-saracens-prem-rugby-union-match-report",
+      "evidence_quote": "Slade delivers another Christmas hit for Exeter with tense win against Saracens",
+      "reason": "answer_not_in_quote"
+    }
+  ],
+  "selection_rung": "exact",
+  "target_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "realized_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "placed_words": [
+    {
+      "id": "1D",
+      "answer": "RASHFORD",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "2A",
+      "answer": "BRACQ",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "2D",
+      "answer": "BEAU",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "3A",
+      "answer": "SLADE",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "4D",
+      "answer": "ELLIS",
+      "group": "body_entertainment",
+      "topic": "entertainment"
+    },
+    {
+      "id": "5D",
+      "answer": "BRENT",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
+      "id": "6A",
+      "answer": "LIZARD",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "7A",
+      "answer": "VIETJET",
+      "group": "headline",
+      "topic": "current_affairs"
+    }
+  ],
+  "judge_results": {
+    "1D": {
+      "word_id": "1D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "2A": {
+      "word_id": "2A",
+      "supported": false,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": false,
+      "all_claims_supported": false,
+      "solvable_from_title": false,
+      "fairness": 2,
+      "passed": false
+    },
+    "2D": {
+      "word_id": "2D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "3A": {
+      "word_id": "3A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "4D": {
+      "word_id": "4D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "5D": {
+      "word_id": "5D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "6A": {
+      "word_id": "6A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "7A": {
+      "word_id": "7A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    }
+  },
+  "excluded_after_judge": [],
+  "llm_calls": {
+    "creator_bulk": 6,
+    "creator_polish": 1,
+    "judge": 1
+  }
+}

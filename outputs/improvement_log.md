@@ -8,6 +8,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | 2 | 2026-12-25 | 5 | 4 | 4 | 2 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | fallback | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} |
 | 3 | 2026-12-26 | 3 | 4 | 4 | 4 | 0/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.wordplay_max(llm)->0 |
 | 4 | 2026-12-27 | 0 | 0 | 5 | 10 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 3, 'stretch': 2} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
+| 5 | 2026-12-28 | 4 | 5 | 6 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.wordplay_max(llm)->0 |
 
 ## Per-round notes
 
@@ -45,3 +46,12 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
   - knob `composition.move` (allocator) -> `{'from': 'stretch', 'to': 'headline'}`: applied -- model-based allocation from pooled per-group solve-rate history
   - knob `clues.directness` (llm) -> `5`: applied -- Headline word 1D was missed by entertainment_fan and body_sports word 6A was missed by sports_fan; directness 4 leaves too much room for ambiguity on accessible items.
 - lessons added: ['Round 4: Fallback stretch words (4A, 7A) placed early in the clue order trigger immediate 3- and 4-miss give-up streaks, blocking sports_fan and entertainment_fan from reaching headline words.', 'Round 4: Headline clue 1D missed by entertainment_fan confirms that clues.directness 4 still allows ambiguity on high-visibility items and must be at 5.']
+- next round outcome: {'band_error_sum': 1, 'improved': True, 'personas_in_band': 2, 'round': 5, 'signed_bias': -0.5}
+
+### Round 5 (2026-12-28)
+- strategy: v4 -> v5
+- allocator: composition {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}, expected_solves {'current_affairs_fan': 5.06547619047619, 'entertainment_fan': 4.428030303030304, 'sports_fan': 4.517857142857142} (no further move)
+- reflection diagnosis: No persona gave up this round (all attempted all 8 clues), and 4 of 5 headline clues (1D, 2A, 3A, 7A) were solved by everyone while 4D and 6A were solved by their respective topic fans. The sole band error came from sports_fan solving 4/8 after missing two sports-tagged items: headline/sports 2D (also missed by entertainment_fan) and body_sports 5D (missed by all three personas), indicating clue phrasing or wordplay difficulty on those items rather than give-up streaks.
+  - knob `composition.move` (allocator) -> `None`: applied -- model-based allocation from pooled per-group solve-rate history
+  - knob `clues.wordplay_max` (llm) -> `0`: applied -- Sports_fan missed both 2D (headline/sports) and 5D (body_sports) and entertainment_fan missed 2D despite directness=5 and expected solves around 4.4-4.5 next round; removing the remaining wordplay slot prevents wordplay phrasing from causing misses on accessible headline and own-topic clues.
+- lessons added: ['Round 5: Missing 2D (headline/sports) and 5D (body_sports) left sports_fan at 4/8 despite attempting all 8 clues, showing clue phrasing or wordplay can still break own-topic and headline items at directness=5.']
