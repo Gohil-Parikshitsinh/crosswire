@@ -7,6 +7,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | 1 | 2026-12-24 | 5 | 4 | 4 | 2 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 2, 'headline': 4, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
 | 2 | 2026-12-25 | 5 | 4 | 4 | 2 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | fallback | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} |
 | 3 | 2026-12-26 | 3 | 4 | 4 | 4 | 0/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.wordplay_max(llm)->0 |
+| 4 | 2026-12-27 | 0 | 0 | 5 | 10 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 3, 'stretch': 2} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
 
 ## Per-round notes
 
@@ -34,3 +35,13 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
   - knob `composition.move` (allocator) -> `{'from': 'stretch', 'to': 'headline'}`: applied -- model-based allocation from pooled per-group solve-rate history
   - knob `clues.wordplay_max` (llm) -> `0`: applied -- Headline clues 2D and 7A failed across all three personas; reducing wordplay to 0 eliminates punny or oblique cluing that undermines headline accessibility.
 - lessons added: ['Round 3: Headline words 2D and 7A missed by all personas, showing that wordplay allowance can cause universal misses even on high-visibility headline items.', 'Round 3: 5D (body_sports) was missed by sports_fan, confirming body words need purely literal definitions or fill-in-the-blank formats to avoid domain misses.']
+- next round outcome: {'band_error_sum': 10, 'improved': False, 'personas_in_band': 1, 'round': 4, 'signed_bias': -3.833333333333333}
+
+### Round 4 (2026-12-27)
+- strategy: v3 -> v4
+- reverted base to v0 (this round's E=10 >= best prior E=2 + 2)
+- allocator: composition {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}, expected_solves {'current_affairs_fan': 4.803258145363408, 'entertainment_fan': 4.272268907563026, 'sports_fan': 4.578571428571428} (moved stretch -> headline, expected E 1.35, was 2.79)
+- reflection diagnosis: Sports_fan and entertainment_fan both failed to solve a single word because early grid placements forced them into immediate miss streaks (6A, 4A, 7A). 4A and 7A were fallback stretch words which are nearly unsolvable, causing sports_fan to quit after 3 misses before reaching any headline words. Furthermore, entertainment_fan missed headline word 1D, showing that clues.directness at 4 still permitted enough ambiguity for a headline item to fail.
+  - knob `composition.move` (allocator) -> `{'from': 'stretch', 'to': 'headline'}`: applied -- model-based allocation from pooled per-group solve-rate history
+  - knob `clues.directness` (llm) -> `5`: applied -- Headline word 1D was missed by entertainment_fan and body_sports word 6A was missed by sports_fan; directness 4 leaves too much room for ambiguity on accessible items.
+- lessons added: ['Round 4: Fallback stretch words (4A, 7A) placed early in the clue order trigger immediate 3- and 4-miss give-up streaks, blocking sports_fan and entertainment_fan from reaching headline words.', 'Round 4: Headline clue 1D missed by entertainment_fan confirms that clues.directness 4 still allows ambiguity on high-visibility items and must be at 5.']
