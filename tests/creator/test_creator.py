@@ -110,6 +110,7 @@ def test_judge_failure_excludes_word_and_recovers_via_targeted_extraction(synthe
                 "article_id": "other-2",
                 "evidence_quote": startup_article.body,
                 "why_newsworthy": "Local funding news matters to readers.",
+                "answer_type": "key_term",
             }
         ]
     }

@@ -99,3 +99,22 @@ def test_estimate_tokens_is_chars_over_four():
     assert context_mod.estimate_tokens("abcd") == 1
     assert context_mod.estimate_tokens("abcde") == 2
     assert context_mod.estimate_tokens("") == 0
+
+
+def test_default_max_tokens_scales_with_player_model_tpm():
+    # A stale hardcoded budget tuned for one player model silently
+    # truncates a high-article-count persona's own-topic bodies to zero
+    # words once the player's primary model changes (see
+    # engine/player/context.py's module docstring comment); the default
+    # must track whichever model is actually configured instead.
+    assert context_mod.compute_default_max_tokens(250_000) == 125_000
+    assert context_mod.compute_default_max_tokens(16_000) == 8_000
+    assert context_mod.compute_default_max_tokens(None) == 11_000
+
+
+def test_max_tokens_default_matches_configured_player_model():
+    from engine.llm.config import MODELS, ROLES
+
+    spec = MODELS[ROLES["player"].primary]
+    expected = context_mod.compute_default_max_tokens(spec.tpm)
+    assert context_mod.MAX_TOKENS_DEFAULT == expected

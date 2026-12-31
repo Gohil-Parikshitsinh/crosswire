@@ -42,6 +42,8 @@ class ScriptedCreatorLLM:
             "unique_fit": True,
             "leaks_answer": False,
             "breakfast_ok": True,
+            "news_specific": True,
+            "all_claims_supported": True,
             "fairness": 4,
         }
         self.polish_calls = 0

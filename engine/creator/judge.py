@@ -23,9 +23,14 @@ JUDGE_SCHEMA = {
                     "unique_fit": {"type": "boolean"},
                     "leaks_answer": {"type": "boolean"},
                     "breakfast_ok": {"type": "boolean"},
+                    "news_specific": {"type": "boolean"},
+                    "all_claims_supported": {"type": "boolean"},
                     "fairness": {"type": "integer", "minimum": 1, "maximum": 5},
                 },
-                "required": ["id", "supported", "unique_fit", "leaks_answer", "breakfast_ok", "fairness"],
+                "required": [
+                    "id", "supported", "unique_fit", "leaks_answer", "breakfast_ok",
+                    "news_specific", "all_claims_supported", "fairness",
+                ],
             },
         }
     },
@@ -42,6 +47,8 @@ class JudgeVerdict:
     unique_fit: bool
     leaks_answer: bool
     breakfast_ok: bool
+    news_specific: bool
+    all_claims_supported: bool
     fairness: int
 
     @property
@@ -51,6 +58,8 @@ class JudgeVerdict:
             and self.unique_fit
             and not self.leaks_answer
             and self.breakfast_ok
+            and self.news_specific
+            and self.all_claims_supported
             and self.fairness >= MIN_FAIRNESS
         )
 
@@ -61,13 +70,18 @@ class JudgeVerdict:
             "unique_fit": self.unique_fit,
             "leaks_answer": self.leaks_answer,
             "breakfast_ok": self.breakfast_ok,
+            "news_specific": self.news_specific,
+            "all_claims_supported": self.all_claims_supported,
             "fairness": self.fairness,
             "passed": self.passed,
         }
 
 
 def _fail_closed(word_id: str) -> JudgeVerdict:
-    return JudgeVerdict(word_id, supported=False, unique_fit=False, leaks_answer=True, breakfast_ok=False, fairness=0)
+    return JudgeVerdict(
+        word_id, supported=False, unique_fit=False, leaks_answer=True, breakfast_ok=False,
+        news_specific=False, all_claims_supported=False, fairness=0,
+    )
 
 
 def _build_judge_block(words: list[dict], clue_map: dict[str, str]) -> str:
@@ -94,6 +108,8 @@ def _parse_verdicts(data: object) -> dict[str, JudgeVerdict]:
                 unique_fit=bool(item.get("unique_fit", False)),
                 leaks_answer=bool(item.get("leaks_answer", True)),
                 breakfast_ok=bool(item.get("breakfast_ok", False)),
+                news_specific=bool(item.get("news_specific", False)),
+                all_claims_supported=bool(item.get("all_claims_supported", False)),
                 fairness=int(item.get("fairness", 0)),
             )
         except (TypeError, ValueError):

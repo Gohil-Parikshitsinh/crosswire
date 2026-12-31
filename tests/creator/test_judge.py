@@ -54,6 +54,22 @@ def test_judge_failure_path_flags_low_fairness():
     assert verdicts["1A"].passed is False
 
 
+def test_judge_failure_path_flags_non_news_specific_clue():
+    llm = ScriptedCreatorLLM(judge_by_answer={"ACTOR": {"news_specific": False}})
+    verdicts, _ = judge_puzzle(WORDS_META, CLUE_MAP, llm, seed=0, prompt_version="v1")
+    assert verdicts["1A"].passed is False
+    assert verdicts["1A"].news_specific is False
+    assert verdicts["2D"].passed is True
+
+
+def test_judge_failure_path_flags_unsupported_claims():
+    llm = ScriptedCreatorLLM(judge_by_answer={"BUDGET": {"all_claims_supported": False}})
+    verdicts, _ = judge_puzzle(WORDS_META, CLUE_MAP, llm, seed=0, prompt_version="v1")
+    assert verdicts["2D"].passed is False
+    assert verdicts["2D"].all_claims_supported is False
+    assert verdicts["1A"].passed is True
+
+
 def test_a_second_judge_call_is_refused_by_the_fake():
     llm = ScriptedCreatorLLM()
     judge_puzzle(WORDS_META, CLUE_MAP, llm, seed=0, prompt_version="v1")

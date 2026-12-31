@@ -13,6 +13,16 @@ from engine.player.llm_utils import resolve_llm
 from .prompts import get_sections
 from .strategy import Strategy
 
+# A candidate's self-reported newsworthiness classification. Only the
+# first six values describe an acceptable answer (a named, specific
+# subject of its story); "generic_word" is the model's own admission that
+# a candidate is just an ordinary word it could not avoid proposing, and
+# grounding.py rejects it outright -- see ANSWER_TYPES' module docstring.
+ANSWER_TYPES: tuple[str, ...] = (
+    "person", "team_or_organization", "place", "title_of_work", "event", "key_term", "generic_word",
+)
+GENERIC_ANSWER_TYPE = "generic_word"
+
 EXTRACT_SCHEMA = {
     "type": "object",
     "properties": {
@@ -26,8 +36,9 @@ EXTRACT_SCHEMA = {
                     "article_id": {"type": "string"},
                     "evidence_quote": {"type": "string"},
                     "why_newsworthy": {"type": "string"},
+                    "answer_type": {"type": "string", "enum": list(ANSWER_TYPES)},
                 },
-                "required": ["answer", "display_form", "article_id", "evidence_quote", "why_newsworthy"],
+                "required": ["answer", "display_form", "article_id", "evidence_quote", "why_newsworthy", "answer_type"],
             },
         }
     },
@@ -42,6 +53,7 @@ class RawCandidate:
     article_id: str
     evidence_quote: str
     why_newsworthy: str
+    answer_type: str
 
 
 def _truncate_words(text: str, n: int) -> str:
@@ -78,6 +90,12 @@ def _parse_candidates(data: object) -> list[RawCandidate]:
             continue
         if not all(isinstance(raw.get(k), str) for k in ("answer", "article_id", "evidence_quote")):
             continue
+        answer_type = raw.get("answer_type")
+        if answer_type not in ANSWER_TYPES:
+            # Fail closed: an unclassified or malformed candidate is
+            # treated as a generic word, not as any of the acceptable
+            # newsworthy categories, and grounding.py will reject it.
+            answer_type = GENERIC_ANSWER_TYPE
         out.append(
             RawCandidate(
                 answer=raw["answer"],
@@ -85,6 +103,7 @@ def _parse_candidates(data: object) -> list[RawCandidate]:
                 article_id=raw["article_id"],
                 evidence_quote=raw["evidence_quote"],
                 why_newsworthy=str(raw.get("why_newsworthy", "")),
+                answer_type=answer_type,
             )
         )
     return out

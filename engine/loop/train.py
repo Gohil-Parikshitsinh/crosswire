@@ -43,7 +43,7 @@ class TrainingError(Exception):
     pass
 
 
-def _load_all_strategies(strategy_dir: Path = STRATEGY_DIR) -> dict[str, Strategy]:
+def load_all_strategies(strategy_dir: Path = STRATEGY_DIR) -> dict[str, Strategy]:
     out: dict[str, Strategy] = {}
     for path in sorted(strategy_dir.glob("strategy_v*.json")):
         strat = Strategy.model_validate(json.loads(path.read_text(encoding="utf-8")))
@@ -199,7 +199,7 @@ def run_round(
     return history_entry, next_strategy
 
 
-def train(dates: list[date]) -> int:
+def train(dates: list[date], commit: bool = True) -> int:
     if len(dates) != TOTAL_ROUNDS:
         raise TrainingError(f"train needs exactly {TOTAL_ROUNDS} dates, got {len(dates)}: {dates}")
     for d in dates:
@@ -207,7 +207,7 @@ def train(dates: list[date]) -> int:
             raise TrainingError(f"refusing to train on held-out date {d.isoformat()}")
 
     STRATEGY_DIR.mkdir(parents=True, exist_ok=True)
-    strategy_by_version = _load_all_strategies()
+    strategy_by_version = load_all_strategies()
     if "v0" not in strategy_by_version:
         strategy_by_version["v0"] = load_strategy()
 
@@ -230,10 +230,11 @@ def train(dates: list[date]) -> int:
                 i, news_date, current_strategy, prior_history, strategy_by_version,
             )
         except QuotaExhausted as exc:
-            commit_and_push(
-                f"Training: partial progress, stopped before round {i} (quota exhausted for {exc.model})",
-                COMMIT_PATHS,
-            )
+            if commit:
+                commit_and_push(
+                    f"Training: partial progress, stopped before round {i} (quota exhausted for {exc.model})",
+                    COMMIT_PATHS,
+                )
             print(
                 f"\nQuota exhausted for {exc.model}; resets at {exc.resets_at.isoformat()}.\n"
                 f"Resume later with the same command -- round {i} onward will run "
@@ -263,11 +264,12 @@ def train(dates: list[date]) -> int:
             f"round {i} done: E={history_entry.band_error_sum}, "
             f"personas_in_band={history_entry.personas_in_band}/3 -> strategy {next_strategy.version}"
         )
-        commit_and_push(
-            f"Training round {i}/{TOTAL_ROUNDS}: {news_date.isoformat()} "
-            f"(E={history_entry.band_error_sum}, in_band={history_entry.personas_in_band}/3)",
-            COMMIT_PATHS,
-        )
+        if commit:
+            commit_and_push(
+                f"Training round {i}/{TOTAL_ROUNDS}: {news_date.isoformat()} "
+                f"(E={history_entry.band_error_sum}, in_band={history_entry.personas_in_band}/3)",
+                COMMIT_PATHS,
+            )
 
     print(f"\nTraining complete: {TOTAL_ROUNDS} rounds. See outputs/improvement_log.md")
     return 0

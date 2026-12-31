@@ -19,6 +19,7 @@ def _candidate(answer: str) -> GroundedCandidate:
         group=meta["group"],
         evidence_quote=meta["quote"],
         why_newsworthy="n/a",
+        answer_type="key_term",
         source_title=meta["title"],
         source_url=f"https://example.com/{meta['article']}",
         source_date="2026-12-30",

@@ -14,10 +14,15 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest==8.3.3",
+    "pytest-timeout==2.4.0",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# No test may legitimately run this long: every live sleep/HTTP call is
+# mocked (see tests/llm/conftest.py, tests/news/test_fetch_guardian.py),
+# so a test hitting this is hung, not slow.
+addopts = "--timeout=60"
 
 [build-system]
 requires = ["setuptools>=68"]

@@ -4,6 +4,7 @@ import hashlib
 import re
 from dataclasses import dataclass
 
+from engine.llm.config import MODELS, ROLES
 from engine.news.models import DayCorpus
 
 from .personas import topics_for
@@ -11,9 +12,39 @@ from .personas import topics_for
 # Exported so the creator session can match the player's own truncation.
 VISIBLE_BODY_WORDS = 250
 
-MAX_TOKENS_DEFAULT = 11000
 CHARS_PER_TOKEN = 4
 SHRINK_STEP_WORDS = 25
+
+# This module's own char/4 estimator undercounts a real tokenizer's count
+# by roughly 30% in practice, so the default budget leaves wide headroom
+# under the configured player model's own tokens-per-minute cap rather
+# than hardcoding a number tuned for whichever model happened to be
+# primary at the time -- a stale hardcoded cap is exactly what silently
+# truncated a high-article-count persona's own-topic bodies to zero words
+# after the player's primary model was switched (see context_mod tests).
+_TPM_SAFETY_FRACTION = 0.5
+_FALLBACK_MAX_TOKENS = 11000
+
+
+def _player_model_tpm() -> int | None:
+    role_cfg = ROLES.get("player")
+    if role_cfg is None:
+        return None
+    spec = MODELS.get(role_cfg.primary)
+    return spec.tpm if spec is not None else None
+
+
+def compute_default_max_tokens(
+    player_model_tpm: int | None,
+    safety_fraction: float = _TPM_SAFETY_FRACTION,
+    fallback: int = _FALLBACK_MAX_TOKENS,
+) -> int:
+    if player_model_tpm is None:
+        return fallback
+    return int(player_model_tpm * safety_fraction)
+
+
+MAX_TOKENS_DEFAULT = compute_default_max_tokens(_player_model_tpm())
 
 _UNTRUSTED_TAG_RE = re.compile(r"<\s*/?\s*untrusted_article[^>]*>", re.IGNORECASE)
 

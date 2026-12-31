@@ -18,7 +18,9 @@ CORPUS_CACHE_DIR = Path("cache/news/corpus")
 CORPUS_INDEX_DIR = Path("outputs/corpus_index")
 
 MIN_WORD_COUNT = 200
-EXCLUDED_SECTIONS = {"commentisfree", "crosswords"}
+EXCLUDED_SECTIONS = {
+    "commentisfree", "crosswords", "thefilter", "thefilter-us", "puzzles", "membership",
+}
 
 _WHITESPACE_RE = re.compile(r"\s+")
 _HTML_TAG_RE = re.compile(r"<[^>]+>")

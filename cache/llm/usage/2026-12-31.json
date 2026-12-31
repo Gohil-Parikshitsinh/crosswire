@@ -1,22 +1,22 @@
 {
   "gemini-3.1-flash-lite": {
-    "requests": 6,
-    "tokens": 104695
+    "requests": 15,
+    "tokens": 261910
   },
   "gemini-3.5-flash-lite": {
-    "requests": 24,
-    "tokens": 305774
+    "requests": 48,
+    "tokens": 805066
   },
   "gemini-3.8-flash": {
-    "requests": 1,
-    "tokens": 1853
+    "requests": 2,
+    "tokens": 3955
   },
   "gemma-4-31b-it": {
     "requests": 1,
     "tokens": 12772
   },
   "openai/gpt-oss-120b": {
-    "requests": 1,
-    "tokens": 5152
+    "requests": 2,
+    "tokens": 10808
   }
 }
