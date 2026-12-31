@@ -1,0 +1,155 @@
+{
+  "persona": "sports_fan",
+  "puzzle_id": "round-5",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "c94ab6408cf029c21fdf5551e828b19a4602cc6487bbf559c075c50efbc28f07",
+  "context_token_estimate": 16059,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "1D": 0,
+    "2D": 0,
+    "3D": 0,
+    "3A": 0,
+    "4D": 0,
+    "5A": 0,
+    "6A": 0
+  },
+  "order": [
+    "1A",
+    "1D",
+    "5A",
+    "3D",
+    "4D",
+    "3A",
+    "2D",
+    "6A"
+  ],
+  "attempts": [
+    {
+      "word": "1A",
+      "clue": "Greaves, the history-making PDC World Championship competitor (darts)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "BEAU",
+          "evidence_quote": "Greaves, the greatest women’s player of all time, is now officially the first woman to win three games at the PDC World Darts Championship after coming through another titanic tussle, this time with Jack Drayton.",
+          "normalized": "BEAU"
+        }
+      ],
+      "rejections": [],
+      "guess": "BEAU",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Company resuming a program for UK patients to receive free early access to medications",
+      "pattern": "Length 5. Pattern: B _ _ _ _ . Known: letter 1 = B",
+      "candidates_tried": [
+        {
+          "answer": "BAYER",
+          "evidence_quote": "Bayer to resume scheme giving UK patients early access to cancer drugs",
+          "normalized": "BAYER"
+        }
+      ],
+      "rejections": [],
+      "guess": "BAYER",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Designer of iconic Mercedes and BMW vehicles who passed away at 92",
+      "pattern": "Length 5. Pattern: _ R _ _ _ . Known: letter 2 = R",
+      "candidates_tried": [
+        {
+          "answer": "BRACQ",
+          "evidence_quote": "Paul Bracq obituary",
+          "normalized": "BRACQ"
+        }
+      ],
+      "rejections": [],
+      "guess": "BRACQ",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Character told to leave by a Frenchman in a poorly reviewed Dickens production (theater)",
+      "pattern": "Length 5. Pattern: _ _ C _ _ . Known: letter 3 = C",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "What landed on double four at 9.57pm to help Beau Greaves reach the PDC last 16? (sports)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "DART",
+          "evidence_quote": "As Beau Greaves’s dart landed double four at 9.57pm on Sunday evening, it was hard not to wonder how significant a slice of history we were witnessing.",
+          "normalized": "DART"
+        }
+      ],
+      "rejections": [],
+      "guess": "DART",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3A",
+      "clue": "Island included in the weekend tropical cyclone warning zone for far north Queensland",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ D . Known: letter 6 = D",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Henry who landed a 76th-minute penalty in his 200th league game for Exeter (rugby)",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "SLADE",
+          "evidence_quote": "It meant that Henry Slade, on his 200th league appearance, finished as the hero after kicking a 76th‑minute long-range penalty",
+          "normalized": "SLADE"
+        }
+      ],
+      "rejections": [],
+      "guess": "SLADE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Airline newcomer aiming to compete with Qantas and Virgin on Australian domestic routes",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "VietJet",
+          "evidence_quote": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
+          "normalized": "VIETJET"
+        }
+      ],
+      "rejections": [],
+      "guess": "VIETJET",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

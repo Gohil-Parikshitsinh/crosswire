@@ -8,6 +8,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | 2 | 2026-12-25 | 5 | 4 | 5 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | clues.directness->5; clues.wordplay_max->0 |
 | 3 | 2026-12-26 | 3 | 1 | 4 | 7 | 0/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | clues.fill_in_blank_max->3; candidates.min_per_topic->5 |
 | 4 | 2026-12-27 | 2 | 3 | 5 | 5 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 0, 'headline': 4, 'stretch': 2} | llm | composition.move->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness->5 |
+| 5 | 2026-12-28 | 6 | 4 | 6 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | clues.wordplay_max->0; clues.fill_in_blank_max->3 |
 
 ## Per-round notes
 
@@ -43,3 +44,11 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
   - knob `composition.move` -> `{'from': 'stretch', 'to': 'headline'}`: applied -- Eliminates the target stretch slot (1A, 6D had 1 solve total across 3 personas) in favor of an available headline slot without requesting unavailable body_sports.
   - knob `clues.directness` -> `5`: applied -- At directness 4, headline 7D was missed by all three personas and 5D was missed by both sports_fan and entertainment_fan, triggering sports_fan's quit streak.
 - lessons added: ['Round 4 (1A, 6D): Stretch words yield almost no solves across personas and compound into 2 slots when unavailable body_sports falls back to stretch.', 'Round 4 (7D, 5D): Hard current-affairs headlines at directness 4 caused sports_fan to hit its 3-miss quit limit before reaching later solvable words.']
+- next round outcome: {'band_error_sum': 1, 'improved': True, 'personas_in_band': 2, 'round': 5, 'signed_bias': -0.16666666666666696}
+
+### Round 5 (2026-12-28)
+- strategy: v4 -> v5
+- reflection diagnosis: The 5-headline/1-per-body composition worked well with sports_fan and current_affairs_fan both hitting the target band with 6 solves. However, entertainment_fan fell just short at 4 solves due to missing its own topic word (3D) and one headline (5A), likely tripped up by remaining wordplay or clue ambiguity.
+  - knob `clues.wordplay_max` -> `0`: applied -- Eliminating wordplay clues ensures all clues are fully direct, preventing topic fans from failing on their own body words.
+  - knob `clues.fill_in_blank_max` -> `3`: applied -- Fill-in-the-blank clues provide clearer syntactic anchoring for personas outside their specialty topic.
+- lessons added: ['Round 5 (3D): Even topic-matched personas can miss their own body words when wordplay clues obscure the answer.', 'Round 5 (5A): Headlines from other topics require high clue clarity (fill-in-the-blank/direct) to maintain universal solve rates.']

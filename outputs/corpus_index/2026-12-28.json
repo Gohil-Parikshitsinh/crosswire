@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
   "corpus_sha256": "49a45333373d3ff641c4d43a8ddd8447d476353fa644b86705fcf83d75e60de3",
-  "fetched_at": "2026-12-31T08:41:25.891719+00:00",
+  "fetched_at": "2026-12-31T11:27:00.296729+00:00",
   "articles": [
     {
       "id": "australia-news/2026/dec/28/extreme-heat-catastrophic-fire-danger-weather-forecast-australia",
@@ -440,8 +440,8 @@
       "title": "‘Right now, you suck’: celebrities hit back harder against critics in 2026 - but did anyone win?",
       "url": "https://www.theguardian.com/media/2026/dec/28/2026-celebrity-critic-clashes",
       "date": "2026-12-28",
-      "topic": "other",
-      "subtopic": "media",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
       "word_count": 1387
     },
     {
@@ -449,8 +449,8 @@
       "title": "ABC Victorian election night coverage didn’t breach standards, but not covering Greens leader a ‘shortcoming’",
       "url": "https://www.theguardian.com/media/2026/dec/28/abc-ombudsman-findings-victorian-election-coverage",
       "date": "2026-12-28",
-      "topic": "other",
-      "subtopic": "media",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
       "word_count": 519
     },
     {
