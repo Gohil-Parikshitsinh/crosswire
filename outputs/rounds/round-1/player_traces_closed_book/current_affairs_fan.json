@@ -1,0 +1,95 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-1",
+  "closed_book": true,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "context_token_estimate": 0,
+  "visible_body_words": 0,
+  "triage_scores": {
+    "1D": 0,
+    "2A": 0,
+    "3D": 0,
+    "4A": 0,
+    "5D": 0,
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "4A",
+    "2A",
+    "3D",
+    "6D",
+    "1D",
+    "5D"
+  ],
+  "attempts": [
+    {
+      "word": "4A",
+      "clue": "Premier League runner-up in an alternative awards category, ___ Diallo",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "2A",
+      "clue": "Flood-hit Bolivian town 92 miles north of La Paz",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Portland NWSL team Sophia Wilson is departing after seven years in the league",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Politician receiving taxpayer-funded armed protection (Reform UK leader)",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 4,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "One of this year's top ten folk albums, titled Peaks",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 5,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Y-shaped concrete blocks used to defend against waves (coastline protection)",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 6,
+      "llm_error": false
+    }
+  ]
+}

@@ -6,7 +6,8 @@ __pycache__/
 venv/
 .env
 
-# Generated LLM response cache (engine/llm/cache.py, engine/llm/rate_limiter.py):
-# ephemeral and machine-specific, never committed, mirrors cache/news/.gitignore.
-cache/llm/*
-!cache/llm/.gitkeep
+# The committed LLM response cache (engine/llm/cache.py) IS checked in --
+# it holds no prompt text, only responses, and lets reviewers replay a
+# training run offline (CROSSWIRE_LLM_MODE=replay) without live API keys.
+# Only its machine-specific daily usage/quota bookkeeping is ignored.
+cache/llm/usage/

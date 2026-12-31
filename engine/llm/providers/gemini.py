@@ -38,7 +38,7 @@ def generate(
     user: str,
     schema: dict | None,
     seed: int,
-    timeout: float = 30.0,
+    timeout: float = 120.0,
 ) -> tuple[str, int, int]:
     generation_config: dict = {"seed": seed}
     if spec.temperature is not None:

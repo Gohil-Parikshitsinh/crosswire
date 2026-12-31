@@ -11,7 +11,7 @@ from engine.grid.solver import Candidate, SolveResult, solve_grid
 
 from .errors import CreatorError
 from .grounding import GroundedCandidate
-from .strategy import GROUP_KEYS, Strategy
+from .strategy import GROUP_KEYS, TARGET_WORDS, Strategy
 
 
 def _candidates_for_solver(pool: list[GroundedCandidate]) -> list[Candidate]:
@@ -35,39 +35,79 @@ def _attempt(
     )
 
 
-MAX_RELAXED_VARIANTS = 6
+def _limits_for(composition: dict[str, int]) -> dict[str, dict[str, int]]:
+    return {key: {"min": value, "max": value} for key, value in composition.items()}
 
 
-def _relaxed_limit_sets(composition: dict[str, int]) -> list[dict[str, dict[str, int]]]:
-    """Alternate topic_limits, each shifting one group down by 1 and another
-    up by 1 so the total stays 8: the fallback ladder's second rung. Tries
-    relaxing the hardest-to-fill groups first (stretch down before
-    headline down), capped at a handful of variants so a pool that can
-    never reach 8 candidates fails this rung quickly rather than walking
-    every combinatorial relaxation."""
-    preferred_down = ["stretch", "body_current_affairs", "body_entertainment", "body_sports", "headline"]
-    preferred_up = ["headline", "body_sports", "body_entertainment", "body_current_affairs", "stretch"]
-    variants = []
-    for down in preferred_down:
-        if composition.get(down, 0) <= 0:
-            continue
-        for up in preferred_up:
-            if up == down:
-                continue
-            limits = {key: {"min": value, "max": value} for key, value in composition.items()}
-            limits[down] = {"min": composition[down] - 1, "max": composition[down] - 1}
-            limits[up] = {"min": composition[up] + 1, "max": composition[up] + 1}
-            variants.append(limits)
-            if len(variants) >= MAX_RELAXED_VARIANTS:
-                return variants
-    return variants
+def _group_counts(pool: list[GroundedCandidate]) -> dict[str, int]:
+    counts: dict[str, int] = {g: 0 for g in GROUP_KEYS}
+    for c in pool:
+        counts[c.group] = counts.get(c.group, 0) + 1
+    return counts
 
 
 def _group_shortfalls(pool: list[GroundedCandidate], composition: dict[str, int]) -> list[str]:
-    counts: dict[str, int] = {}
-    for c in pool:
-        counts[c.group] = counts.get(c.group, 0) + 1
+    counts = _group_counts(pool)
     return [g for g in GROUP_KEYS if counts.get(g, 0) < composition.get(g, 0)]
+
+
+# A nearby-composition search attempt uses a smaller budget than the exact
+# rungs -- it may try many compositions, so each one must fail fast rather
+# than burning the full per-puzzle budget on every candidate composition.
+NEARBY_RESTARTS = 150
+NEARBY_TIME_BUDGET_S = 3.0
+MAX_NEARBY_ATTEMPTS = 20
+
+
+def _feasible_compositions(
+    target: dict[str, int], available: dict[str, int], total: int = TARGET_WORDS
+) -> list[dict[str, int]]:
+    """Every composition across GROUP_KEYS that sums to `total` and never
+    asks a group for more than the pool actually has in it, ordered by
+    total absolute deviation from the target composition (nearest first,
+    ties broken deterministically by group order) -- so relaxing moves as
+    little as possible away from the strategy's intended balance."""
+    groups = list(GROUP_KEYS)
+    caps = [min(available.get(g, 0), total) for g in groups]
+    results: list[tuple[int, list[int]]] = []
+
+    def backtrack(i: int, remaining: int, current: list[int]) -> None:
+        if i == len(groups) - 1:
+            if 0 <= remaining <= caps[i]:
+                combo = current + [remaining]
+                dev = sum(abs(combo[j] - target.get(groups[j], 0)) for j in range(len(groups)))
+                results.append((dev, combo))
+            return
+        for v in range(0, min(caps[i], remaining) + 1):
+            backtrack(i + 1, remaining - v, current + [v])
+
+    backtrack(0, total, [])
+    results.sort(key=lambda item: (item[0], item[1]))
+    return [dict(zip(groups, combo)) for _dev, combo in results]
+
+
+def _search_nearby_compositions(
+    pool: list[GroundedCandidate], strategy: Strategy, seed: int, target: dict[str, int]
+) -> tuple[SolveResult, dict[str, int]] | None:
+    """Tries feasible compositions nearest the target first (by total
+    deviation), skipping the exact target (already tried by earlier
+    rungs), capped at MAX_NEARBY_ATTEMPTS so a large feasible set can't
+    make this run unboundedly long."""
+    available = _group_counts(pool)
+    attempts = 0
+    for composition in _feasible_compositions(target, available):
+        if composition == target:
+            continue
+        attempts += 1
+        if attempts > MAX_NEARBY_ATTEMPTS:
+            break
+        result = _attempt(
+            pool, _limits_for(composition), strategy, seed,
+            restarts=NEARBY_RESTARTS, time_budget=NEARBY_TIME_BUDGET_S,
+        )
+        if result is not None:
+            return result, composition
+    return None
 
 
 def select_words(
@@ -75,38 +115,42 @@ def select_words(
     strategy: Strategy,
     seed: int,
     more_candidates_fn: Callable[[list[str]], list[GroundedCandidate]] | None = None,
-) -> tuple[SolveResult, list[GroundedCandidate], str]:
+) -> tuple[SolveResult, list[GroundedCandidate], str, dict[str, int]]:
     """Run solve_grid against the strategy's exact composition, walking the
-    fallback ladder (more restarts -> relax each group by +/-1 -> one
-    targeted creator_bulk call for the short groups -> CreatorError) until
-    one of them succeeds. Returns (solve_result, final candidate pool used,
-    the rung name that succeeded)."""
-    composition = strategy.composition.as_dict()
-    exact_limits = strategy.topic_limits()
+    fallback ladder (more restarts -> one targeted creator_bulk call for
+    the short groups -> search every composition the enriched pool can
+    actually support, nearest the target first -> CreatorError) until one
+    of them succeeds. Returns (solve_result, final candidate pool used,
+    the rung name that succeeded, the realized composition -- which equals
+    the target's unless a later rung had to relax it)."""
+    target = strategy.composition.as_dict()
+    exact_limits = _limits_for(target)
 
     result = _attempt(pool, exact_limits, strategy, seed)
     if result is not None:
-        return result, pool, "exact"
+        return result, pool, "exact", target
 
     result = _attempt(
         pool, exact_limits, strategy, seed,
         restarts=strategy.grid.restarts * 2, time_budget=strategy.grid.time_budget_s * 1.5,
     )
     if result is not None:
-        return result, pool, "more_restarts"
+        return result, pool, "more_restarts", target
 
-    for limits in _relaxed_limit_sets(composition):
-        result = _attempt(pool, limits, strategy, seed)
-        if result is not None:
-            return result, pool, "relaxed"
-
+    working_pool = pool
     if more_candidates_fn is not None:
-        missing = _group_shortfalls(pool, composition) or list(GROUP_KEYS)
+        missing = _group_shortfalls(pool, target) or list(GROUP_KEYS)
         extra = more_candidates_fn(missing)
         known_answers = {c.answer for c in pool}
-        bigger_pool = pool + [c for c in extra if c.answer not in known_answers]
-        result = _attempt(bigger_pool, exact_limits, strategy, seed)
+        working_pool = pool + [c for c in extra if c.answer not in known_answers]
+
+        result = _attempt(working_pool, exact_limits, strategy, seed)
         if result is not None:
-            return result, bigger_pool, "targeted_extraction"
+            return result, working_pool, "targeted_extraction", target
+
+    nearby = _search_nearby_compositions(working_pool, strategy, seed, target)
+    if nearby is not None:
+        result, realized = nearby
+        return result, working_pool, "relaxed_composition", realized
 
     raise CreatorError("could not assemble a valid 8-word grid for this day's candidates")

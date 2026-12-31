@@ -1,0 +1,95 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-3",
+  "closed_book": true,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "context_token_estimate": 0,
+  "visible_body_words": 0,
+  "triage_scores": {
+    "1A": 0,
+    "1D": 0,
+    "2D": 0,
+    "3D": 0,
+    "4D": 0,
+    "5A": 0,
+    "6A": 0,
+    "7A": 0
+  },
+  "order": [
+    "3D",
+    "5A",
+    "6A",
+    "7A",
+    "1A",
+    "4D"
+  ],
+  "attempts": [
+    {
+      "word": "3D",
+      "clue": "Yemeni municipality where 60 were wounded in a school strike (city)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Automaker planning to cease operations at its Cologne-Niehl facility by 2028",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Heavily backed favorite in the recent King George horse race",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Presenter of 'The Trust' aided by a grant earlier in his career",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 4,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Melbourne synagogue targeted by Iran in political retaliation",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 5,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "East London neighborhood home to the midwives and nuns of the long-running TV drama",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 6,
+      "llm_error": false
+    }
+  ]
+}

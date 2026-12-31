@@ -103,6 +103,7 @@ def raw_candidates_payload(answers: list[str] | None = None) -> dict:
                 "article_id": WORDS[answer]["article"],
                 "evidence_quote": WORDS[answer]["quote"],
                 "why_newsworthy": f"{answer} is central to today's story.",
+                "answer_type": "key_term",
             }
             for answer in answers
         ]

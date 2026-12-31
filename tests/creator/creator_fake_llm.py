@@ -29,12 +29,14 @@ class ScriptedCreatorLLM:
         self,
         extract_responses: list[dict] | None = None,
         clue_by_answer: dict[str, str] | None = None,
+        redraft_clue_by_answer: dict[str, str] | None = None,
         polish_by_answer: dict[str, str] | None = None,
         judge_by_answer: dict[str, dict] | None = None,
         default_judge_verdict: dict | None = None,
     ):
         self.extract_queue = list(extract_responses or [])
         self.clue_by_answer = clue_by_answer or {}
+        self.redraft_clue_by_answer = redraft_clue_by_answer or {}
         self.polish_by_answer = polish_by_answer or {}
         self.judge_by_answer = judge_by_answer or {}
         self.default_judge_verdict = default_judge_verdict or {
@@ -42,6 +44,8 @@ class ScriptedCreatorLLM:
             "unique_fit": True,
             "leaks_answer": False,
             "breakfast_ok": True,
+            "news_specific": True,
+            "all_claims_supported": True,
             "fairness": 4,
         }
         self.polish_calls = 0
@@ -64,7 +68,20 @@ class ScriptedCreatorLLM:
 
         if role == "creator_bulk" and "clues" in props:
             pairs = self._id_answer_pairs(user)
-            clues = [{"id": wid, "clue": self.clue_by_answer.get(answer, "")} for wid, answer in pairs]
+            # clue_retry.user's distinctive wording marks a redraft call
+            # (used both for build_valid_clues' own internal retry and
+            # the single post-judge regeneration) -- tests that need a
+            # redraft to answer differently from the initial draft (e.g.
+            # to exercise a persistent post-judge failure) can set
+            # redraft_clue_by_answer for just that path.
+            is_redraft = "were rejected" in user
+            clues = []
+            for wid, answer in pairs:
+                if is_redraft and answer in self.redraft_clue_by_answer:
+                    clue = self.redraft_clue_by_answer[answer]
+                else:
+                    clue = self.clue_by_answer.get(answer, "")
+                clues.append({"id": wid, "clue": clue})
             return FakeResult(data={"clues": clues})
 
         if role == "creator_polish":

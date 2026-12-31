@@ -1,0 +1,35 @@
+{
+  "version": "v3",
+  "composition": {
+    "headline": 4,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 1
+  },
+  "clues": {
+    "directness": 4,
+    "fill_in_blank_max": 3,
+    "wordplay_max": 1,
+    "context_hint": true
+  },
+  "answers": {
+    "min_len": 4,
+    "max_len": 8,
+    "max_len8plus": 1,
+    "prefer_short_name_form": true
+  },
+  "candidates": {
+    "count": 22,
+    "min_per_topic": 5
+  },
+  "grid": {
+    "restarts": 500,
+    "time_budget_s": 10.0,
+    "beam": 4
+  },
+  "lessons": [
+    "Round 3 (4D): entertainment_fan quit before ever reaching its own-topic body clue due to an early 4-miss streak on clustered non-affinity headlines.",
+    "Round 3 (1D, 7A): Max directness and zero wordplay alone do not guarantee headline solves without stronger clue formats like fill-in-the-blank."
+  ]
+}

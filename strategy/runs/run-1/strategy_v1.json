@@ -1,0 +1,35 @@
+{
+  "version": "v1",
+  "composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "clues": {
+    "directness": 4,
+    "fill_in_blank_max": 2,
+    "wordplay_max": 1,
+    "context_hint": true
+  },
+  "answers": {
+    "min_len": 4,
+    "max_len": 8,
+    "max_len8plus": 1,
+    "prefer_short_name_form": true
+  },
+  "candidates": {
+    "count": 22,
+    "min_per_topic": 4
+  },
+  "grid": {
+    "restarts": 500,
+    "time_budget_s": 10.0,
+    "beam": 4
+  },
+  "lessons": [
+    "Round 1 (4A, 7A): Requesting stretch=1 relaxed into an extra body_sports word, disproportionately benefiting sports_fan.",
+    "Round 1 (6D): Personas can still miss an own-topic headline word, so 5 headlines provide needed buffer to stay in the 5-6 band."
+  ]
+}

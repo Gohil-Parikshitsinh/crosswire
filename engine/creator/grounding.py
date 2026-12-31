@@ -11,7 +11,7 @@ from engine.news.models import Article, DayCorpus
 from engine.player.context import VISIBLE_BODY_WORDS
 from engine.player.normalize import normalize_answer, normalize_loose
 
-from .extract import RawCandidate
+from .extract import GENERIC_ANSWER_TYPE, RawCandidate
 
 # Small stoplist of common words that make poor crossword answers even when
 # they are technically grounded in an article.
@@ -38,6 +38,7 @@ class GroundedCandidate:
     group: str  # visibility class: headline/body_sports/body_entertainment/body_current_affairs/stretch
     evidence_quote: str
     why_newsworthy: str
+    answer_type: str
     source_title: str
     source_url: str
     source_date: str
@@ -120,6 +121,9 @@ def _check_candidate(
     if norm_answer in STOPLIST:
         return None, "stoplist_word"
 
+    if raw.answer_type == GENERIC_ANSWER_TYPE:
+        return None, "generic_word"
+
     group = classify_visibility(norm_answer, corpus, visible_body_words)
     if group is None:
         return None, "visibility_unresolved"
@@ -132,6 +136,7 @@ def _check_candidate(
         group=group,
         evidence_quote=raw.evidence_quote,
         why_newsworthy=raw.why_newsworthy,
+        answer_type=raw.answer_type,
         source_title=article.title,
         source_url=article.url,
         source_date=article.published_date_ist.isoformat(),

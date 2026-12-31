@@ -1,0 +1,166 @@
+{
+  "persona": "sports_fan",
+  "puzzle_id": "round-2",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "8f2108d2a587f25265a85cc948ad9ddb71712a5465faba1018ae273c8d8a3b71",
+  "context_token_estimate": 10878,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4D": 0,
+    "5A": 0,
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "2D",
+    "8A",
+    "4D",
+    "5A",
+    "7A",
+    "1A",
+    "3D",
+    "6D"
+  ],
+  "attempts": [
+    {
+      "word": "2D",
+      "clue": "Character whose brother teased that she had gone mad while talking to plants",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Pop duo that claimed the UK Christmas number one spot for the third time",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Wham",
+          "evidence_quote": "Wham!’s Last Christmas becomes UK Christmas No 1 for third time",
+          "normalized": "WHAM"
+        }
+      ],
+      "rejections": [],
+      "guess": "WHAM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "US defense secretary who reportedly authorized military aid for domestic immigration transport missions.",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ H . Known: letter 7 = H",
+      "candidates_tried": [
+        {
+          "answer": "HEGSETH",
+          "evidence_quote": "Hegseth reportedly approves Pentagon support for ICE deportation flights",
+          "normalized": "HEGSETH"
+        }
+      ],
+      "rejections": [],
+      "guess": "HEGSETH",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "New presenter tasked with bringing a fresh feel to Desert Island Discs",
+      "pattern": "Length 5. Pattern: _ _ _ _ E . Known: letter 5 = E",
+      "candidates_tried": [
+        {
+          "answer": "CLARE",
+          "evidence_quote": "Clare Balding will give a new lease of life to Desert Island Discs",
+          "normalized": "CLARE"
+        }
+      ],
+      "rejections": [],
+      "guess": "CLARE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Ukrainian president who joined European leaders in pushing for extended holiday truces",
+      "pattern": "Length 8. Pattern: _ _ _ E _ _ _ _ . Known: letter 4 = E",
+      "candidates_tried": [
+        {
+          "answer": "ZELENSKYY",
+          "evidence_quote": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+          "normalized": "ZELENSKYY"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "ZELENSKYY",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "First word in the name of Rio's Bowie-inspired carnival bloc",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "DAVID",
+          "evidence_quote": "Queen, Bowie and the Beatles: British invasion sweeps Brazil’s carnival groups",
+          "normalized": "DAVID"
+        }
+      ],
+      "rejections": [],
+      "guess": "DAVID",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Aquatic devices emitting ultraviolet light to clear toxic algae from US waterways",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "DRONES",
+          "evidence_quote": "Floating drones use UV light to clear US lakes of dangerous algae",
+          "normalized": "DRONES"
+        }
+      ],
+      "rejections": [],
+      "guess": "DRONES",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Avoid relegation, as cited amid Manchester United's recent Premier League slump",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "STAY UP",
+          "evidence_quote": "There has been much focus on whether United can escape their predicament and stay up.",
+          "normalized": "STAYUP"
+        }
+      ],
+      "rejections": [],
+      "guess": "STAYUP",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}
