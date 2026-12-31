@@ -5,6 +5,7 @@ from the LLM; everything here is recomputed against the day's corpus.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from engine.news.models import Article, DayCorpus
@@ -23,6 +24,45 @@ STOPLIST = {
     "BEEN", "WERE", "ARE", "WAS", "FOR", "NOT", "BUT", "ALL", "ONE",
     "NEW", "NOW", "OUT", "GET", "CAN", "YOU", "HIS", "HER", "ITS",
 }
+
+# A word token: a run of letters (any script; accents are folded away by
+# normalize_answer), optionally joined by inner apostrophes ("O'Brien").
+# Hyphens, spaces, digits and all other punctuation are token boundaries.
+_TOKEN_RE = re.compile(r"[^\W\d_]+(?:['\u2019][^\W\d_]+)*")
+_POSSESSIVE_RE = re.compile(r"['\u2019][sS]$")
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+
+
+def word_tokens(text: str) -> list[str]:
+    """The text's words, each normalized to A-Z (possessive 's dropped, so
+    "Rashford's" -> RASHFORD), in order."""
+    tokens: list[str] = []
+    for match in _TOKEN_RE.finditer(text or ""):
+        norm = normalize_answer(_POSSESSIVE_RE.sub("", match.group(0)))
+        if norm:
+            tokens.append(norm)
+    return tokens
+
+
+def contains_whole_word(norm_answer: str, text: str) -> bool:
+    """True iff the normalized answer equals one complete word of the text,
+    or a run of consecutive complete words joined together (a multi-word
+    name: "Al Jazeera" -> ALJAZEERA). A fragment of a word never matches:
+    ALJAZEE is not in "Al Jazeera", TYRANNOS is not in "Tyrannosaurus",
+    ZELENSKY is not in "Zelenskyy", LNER is not in "vulnerable"."""
+    if not norm_answer:
+        return False
+    tokens = word_tokens(text)
+    for start in range(len(tokens)):
+        joined = ""
+        for token in tokens[start:]:
+            joined += token
+            if joined == norm_answer:
+                return True
+            if len(joined) >= len(norm_answer) or not norm_answer.startswith(joined):
+                break
+    return False
+
 
 # Visibility classes are checked in this order: a headline match always
 # wins, then body matches by topic (in this fixed order), then stretch.
@@ -59,28 +99,29 @@ def classify_visibility(
     """Compute an answer's visibility class from the WHOLE day's corpus, in
     code: a headline match anywhere beats a body match anywhere, which beats
     a stretch (other-topic body) match, regardless of which article the
-    candidate was sourced from. Returns None if the answer appears nowhere
-    a fan could have read it."""
+    candidate was sourced from. Matches are whole words only (see
+    contains_whole_word). Returns None if the answer appears nowhere a fan
+    could have read it."""
     if not norm_answer:
         return None
 
     articles = sorted(corpus.articles, key=lambda a: a.id)
 
     for article in articles:
-        if norm_answer in normalize_answer(article.title):
+        if contains_whole_word(norm_answer, article.title):
             return "headline"
 
     for topic in _BODY_TOPIC_ORDER:
         for article in articles:
             if article.topic != topic:
                 continue
-            if norm_answer in normalize_answer(_body_window(article, visible_body_words)):
+            if contains_whole_word(norm_answer, _body_window(article, visible_body_words)):
                 return f"body_{topic}"
 
     for article in articles:
         if article.topic != "other":
             continue
-        if norm_answer in normalize_answer(_body_window(article, visible_body_words)):
+        if contains_whole_word(norm_answer, _body_window(article, visible_body_words)):
             return "stretch"
 
     return None
@@ -90,12 +131,54 @@ def _title_source(norm_answer: str, proposed: Article, corpus: DayCorpus, news_d
     """The article a headline word must be sourced from: the proposed one
     if its own title contains the answer, else the first same-day article
     (by id) whose title does."""
-    if norm_answer in normalize_answer(proposed.title):
+    if contains_whole_word(norm_answer, proposed.title):
         return proposed
     for article in sorted(corpus.articles, key=lambda a: a.id):
-        if article.published_date_ist.isoformat() == news_date and norm_answer in normalize_answer(article.title):
+        if article.published_date_ist.isoformat() == news_date and contains_whole_word(norm_answer, article.title):
             return article
     return None
+
+
+def _group_topic(group: str) -> str:
+    """The article topic a body/stretch group must be sourced from."""
+    return "other" if group == "stretch" else group.removeprefix("body_")
+
+
+def _body_source(
+    norm_answer: str,
+    group: str,
+    proposed: Article,
+    corpus: DayCorpus,
+    news_date: str,
+    visible_body_words: int,
+) -> Article | None:
+    """The article a body_<topic> (or stretch) word must be sourced from: one
+    whose topic is <topic> ("other" for stretch) and whose VISIBLE body
+    contains the answer as a whole word -- the proposed article if it
+    qualifies, else the first same-day article (by id) that does."""
+    topic = _group_topic(group)
+
+    def qualifies(article: Article) -> bool:
+        return article.topic == topic and contains_whole_word(
+            norm_answer, _body_window(article, visible_body_words)
+        )
+
+    if qualifies(proposed):
+        return proposed
+    for article in sorted(corpus.articles, key=lambda a: a.id):
+        if article.published_date_ist.isoformat() == news_date and qualifies(article):
+            return article
+    return None
+
+
+def _evidence_sentence(norm_answer: str, article: Article, visible_body_words: int) -> str:
+    """The first sentence of the article's visible body that contains the
+    answer as a whole word (the whole visible window if none splits out)."""
+    window = _body_window(article, visible_body_words)
+    for sentence in _SENTENCE_SPLIT_RE.split(window):
+        if contains_whole_word(norm_answer, sentence):
+            return sentence
+    return window
 
 
 def _check_candidate(
@@ -121,6 +204,10 @@ def _check_candidate(
     norm_quote = normalize_answer(raw.evidence_quote)
     if not norm_answer or norm_answer not in norm_quote:
         return None, "answer_not_in_quote"
+    if not contains_whole_word(norm_answer, raw.evidence_quote):
+        # A fragment of a longer word or name (ALJAZEE from "Al Jazeera",
+        # TYRANNOS from "Tyrannosaurus") is not a real answer.
+        return None, "answer_not_whole_word"
 
     # normalize_answer already keeps A-Z only, so any answer that survives
     # down to here is already letters-only by construction.
@@ -152,6 +239,18 @@ def _check_candidate(
             return None, "headline_title_source_missing"
         article = title_article
         evidence_quote = article.title
+    else:
+        # A body_<topic> word must come from a <topic> article's visible
+        # body (stretch: an "other" article's), so its clue is written from
+        # text the right fan actually reads. If the proposed article isn't
+        # one, re-source to the article that is, and take the evidence from
+        # that article's own visible body.
+        body_article = _body_source(norm_answer, group, article, corpus, news_date, visible_body_words)
+        if body_article is None:
+            return None, "topic_source_missing"
+        if body_article.id != article.id:
+            evidence_quote = _evidence_sentence(norm_answer, body_article, visible_body_words)
+        article = body_article
 
     candidate = GroundedCandidate(
         answer=norm_answer,

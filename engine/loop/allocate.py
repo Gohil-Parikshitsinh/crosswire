@@ -10,26 +10,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from engine.creator.strategy import GROUP_KEYS, TARGET_WORDS
+from engine.creator.strategy import COMPOSITION_BOUNDS, GROUP_KEYS, TARGET_WORDS
 from engine.loop.metrics import band_error
 from engine.player.personas import PERSONA_ORDER
 
 # Beta(1, 1) (uniform) prior: p = (solved + 1) / (attempts + 2).
 BETA_PRIOR = 1.0
 
-# Hard per-group bounds on any composition the allocator may choose. Every
-# persona keeps at least one word from its own topic's body (without it, a
-# purely expected-band-error search drifts toward all-headline puzzles and
-# starves each fan of the content it is best at -- run 2 showed exactly
-# that), headline stays in 3..5 and stretch (solved by almost nobody) in
-# 0..1. Sum is always TARGET_WORDS.
-COMPOSITION_BOUNDS: dict[str, tuple[int, int]] = {
-    "headline": (3, 5),
-    "body_sports": (1, TARGET_WORDS),
-    "body_entertainment": (1, TARGET_WORDS),
-    "body_current_affairs": (1, TARGET_WORDS),
-    "stretch": (0, 1),
-}
+# Hard per-group composition bounds, shared with the creator (which may
+# never place a grid outside them either): see engine/creator/strategy.py.
 
 GroupStats = dict[str, dict[str, tuple[int, int]]]  # persona -> group -> (solved, attempts)
 

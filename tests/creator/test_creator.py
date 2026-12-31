@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 from datetime import date, datetime, timezone
 
 from engine.creator.creator import create_puzzle
@@ -55,6 +57,11 @@ def test_create_puzzle_happy_path_passes_official_checker(synthetic_corpus, stra
     assert llm.judge_calls == 1
     assert trace.target_composition == strategy.composition.as_dict()
     assert trace.realized_composition == trace.target_composition
+    saved = json.loads((tmp_path / "test-1.json").read_text(encoding="utf-8"))
+    assert saved["target_composition"] == trace.target_composition
+    assert saved["realized_composition"] == trace.realized_composition
+    assert saved["composition_bounds"]["headline"] == [3, 5]
+    assert saved["composition_bounds"]["stretch"] == [0, 1]
 
     assert _check_with_scripted_plays(puzzle) == []
 

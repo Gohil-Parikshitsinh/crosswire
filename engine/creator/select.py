@@ -1,17 +1,23 @@
 """Grid selection: map grounded candidates to their visibility group and
 call solve_grid with the strategy's exact composition as per-group
 min==max limits, walking a fallback ladder when the exact composition
-can't be placed.
+can't be placed. Every composition this module ever places -- the target
+and any relaxed fallback -- lies inside COMPOSITION_BOUNDS; when no such
+composition can be placed it fails with CreatorError instead of silently
+breaking them.
 """
 from __future__ import annotations
 
+import logging
 from typing import Callable
 
 from engine.grid.solver import Candidate, SolveResult, solve_grid
 
 from .errors import CreatorError
 from .grounding import GroundedCandidate
-from .strategy import GROUP_KEYS, TARGET_WORDS, Strategy
+from .strategy import COMPOSITION_BOUNDS, GROUP_KEYS, TARGET_WORDS, Strategy, composition_within_bounds
+
+logger = logging.getLogger(__name__)
 
 
 def _candidates_for_solver(pool: list[GroundedCandidate]) -> list[Candidate]:
@@ -47,8 +53,13 @@ def _group_counts(pool: list[GroundedCandidate]) -> dict[str, int]:
 
 
 def _group_shortfalls(pool: list[GroundedCandidate], composition: dict[str, int]) -> list[str]:
+    """Groups the pool can't fill: below the target's count, or below the
+    group's hard lower bound (which no relaxed composition may undercut)."""
     counts = _group_counts(pool)
-    return [g for g in GROUP_KEYS if counts.get(g, 0) < composition.get(g, 0)]
+    return [
+        g for g in GROUP_KEYS
+        if counts.get(g, 0) < max(composition.get(g, 0), COMPOSITION_BOUNDS.get(g, (0, 0))[0])
+    ]
 
 
 # A nearby-composition search attempt uses a smaller budget than the exact
@@ -60,25 +71,30 @@ MAX_NEARBY_ATTEMPTS = 20
 
 
 def _feasible_compositions(
-    target: dict[str, int], available: dict[str, int], total: int = TARGET_WORDS
+    target: dict[str, int],
+    available: dict[str, int],
+    total: int = TARGET_WORDS,
+    bounds: dict[str, tuple[int, int]] = COMPOSITION_BOUNDS,
 ) -> list[dict[str, int]]:
-    """Every composition across GROUP_KEYS that sums to `total` and never
-    asks a group for more than the pool actually has in it, ordered by
-    total absolute deviation from the target composition (nearest first,
-    ties broken deterministically by group order) -- so relaxing moves as
-    little as possible away from the strategy's intended balance."""
+    """Every composition across GROUP_KEYS that sums to `total`, stays
+    inside `bounds` and never asks a group for more than the pool actually
+    has in it, ordered by total absolute deviation from the target
+    composition (nearest first, ties broken deterministically by group
+    order) -- so relaxing moves as little as possible away from the
+    strategy's intended balance, and never outside the hard bounds."""
     groups = list(GROUP_KEYS)
-    caps = [min(available.get(g, 0), total) for g in groups]
+    lows = [bounds.get(g, (0, total))[0] for g in groups]
+    caps = [min(available.get(g, 0), total, bounds.get(g, (0, total))[1]) for g in groups]
     results: list[tuple[int, list[int]]] = []
 
     def backtrack(i: int, remaining: int, current: list[int]) -> None:
         if i == len(groups) - 1:
-            if 0 <= remaining <= caps[i]:
+            if lows[i] <= remaining <= caps[i]:
                 combo = current + [remaining]
                 dev = sum(abs(combo[j] - target.get(groups[j], 0)) for j in range(len(groups)))
                 results.append((dev, combo))
             return
-        for v in range(0, min(caps[i], remaining) + 1):
+        for v in range(lows[i], min(caps[i], remaining) + 1):
             backtrack(i + 1, remaining - v, current + [v])
 
     backtrack(0, total, [])
@@ -118,24 +134,31 @@ def select_words(
 ) -> tuple[SolveResult, list[GroundedCandidate], str, dict[str, int]]:
     """Run solve_grid against the strategy's exact composition, walking the
     fallback ladder (more restarts -> one targeted creator_bulk call for
-    the short groups -> search every composition the enriched pool can
-    actually support, nearest the target first -> CreatorError) until one
-    of them succeeds. Returns (solve_result, final candidate pool used,
-    the rung name that succeeded, the realized composition -- which equals
-    the target's unless a later rung had to relax it)."""
+    the short groups -> search every composition WITHIN COMPOSITION_BOUNDS
+    the enriched pool can actually support, nearest the target first ->
+    CreatorError) until one of them succeeds. Returns (solve_result, final
+    candidate pool used, the rung name that succeeded, the realized
+    composition -- which equals the target's unless a later rung had to
+    relax it, and is always inside the bounds)."""
     target = strategy.composition.as_dict()
+    if not composition_within_bounds(target):
+        raise CreatorError(f"target composition {target} is outside the hard bounds {COMPOSITION_BOUNDS}")
     exact_limits = _limits_for(target)
 
-    result = _attempt(pool, exact_limits, strategy, seed)
-    if result is not None:
-        return result, pool, "exact", target
+    # A pool with too few candidates in some group can never fill the exact
+    # target, however long the search runs: skip straight to the targeted
+    # extraction rung instead of burning both exact rungs' budgets.
+    if not _group_shortfalls(pool, target):
+        result = _attempt(pool, exact_limits, strategy, seed)
+        if result is not None:
+            return result, pool, "exact", target
 
-    result = _attempt(
-        pool, exact_limits, strategy, seed,
-        restarts=strategy.grid.restarts * 2, time_budget=strategy.grid.time_budget_s * 1.5,
-    )
-    if result is not None:
-        return result, pool, "more_restarts", target
+        result = _attempt(
+            pool, exact_limits, strategy, seed,
+            restarts=strategy.grid.restarts * 2, time_budget=strategy.grid.time_budget_s * 1.5,
+        )
+        if result is not None:
+            return result, pool, "more_restarts", target
 
     working_pool = pool
     if more_candidates_fn is not None:
@@ -151,6 +174,10 @@ def select_words(
     nearby = _search_nearby_compositions(working_pool, strategy, seed, target)
     if nearby is not None:
         result, realized = nearby
+        logger.warning("composition relaxed within bounds: target %s -> realized %s", target, realized)
         return result, working_pool, "relaxed_composition", realized
 
-    raise CreatorError("could not assemble a valid 8-word grid for this day's candidates")
+    raise CreatorError(
+        "could not assemble a valid 8-word grid within the composition bounds "
+        f"(target {target}, pool by group {_group_counts(working_pool)}, bounds {COMPOSITION_BOUNDS})"
+    )
