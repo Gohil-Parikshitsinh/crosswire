@@ -1,0 +1,17 @@
+# Improvement log
+
+One row per training round. E is the band-error sum (lower is better, 0 is the target); in band counts personas that solved 5 or 6 of 8 words.
+
+| round | date | sports | ent | ca | E | in band | composition (target -> realized) | path | what changed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-24 | 5 | 4 | 4 | 2 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 2, 'headline': 4, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
+
+## Per-round notes
+
+### Round 1 (2026-12-24)
+- strategy: v0 -> v1
+- allocator: composition {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}, expected_solves {'current_affairs_fan': 4.583333333333333, 'entertainment_fan': 5.083333333333334, 'sports_fan': 5.333333333333334} (moved stretch -> headline, expected E 0.42, was 0.83)
+- reflection diagnosis: No persona gave up early, but overall solve counts were slightly depressed (entertainment_fan and current_affairs_fan each solved 4). Critically, 1D (body_entertainment) was missed by its own topic fan, 4A (body_sports) was missed by sports_fan, and 6D (headline) was missed by current_affairs_fan, showing clue phrasing at directness=4 was slightly too ambiguous for topic fans to consistently convert body entries.
+  - knob `composition.move` (allocator) -> `{'from': 'stretch', 'to': 'headline'}`: applied -- model-based allocation from pooled per-group solve-rate history
+  - knob `clues.directness` (llm) -> `5`: applied -- 1D and 4A were missed by their respective subject-matter fans, indicating clues need maximum explicitness to avoid false negatives on niche body terms.
+- lessons added: ['Round 1: 1D (body_entertainment) and 4A (body_sports) missed by their own domain fans, showing directness=4 allows clues to be too oblique for obscure body terms.', 'Round 1: 6D (headline) was missed by current_affairs_fan despite topic alignment, indicating headline clues also require unambiguous framing.']
