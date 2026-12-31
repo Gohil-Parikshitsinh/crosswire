@@ -1,0 +1,179 @@
+{
+  "words": [
+    {
+      "word_id": "1D",
+      "answer": "STEPHEN",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "___ Palumbi, co-author of a study on environmental progress",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "BRACQ",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "French designer known for his work on iconic Mercedes and BMW models",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3A",
+      "answer": "TIRAMISU",
+      "group": "headline",
+      "topic": "other",
+      "clue": "Helen Goh's dessert hybrid inspired by a chocolate biscuit cake",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4D",
+      "answer": "SONAMARG",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Kashmir resort that saw over 120cm of snowfall in a single day",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5D",
+      "answer": "BRENT",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Premier League club where Drury held a staff position (sports)",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6A",
+      "answer": "SLADE",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Henry ___, who nailed a late long-range penalty in his 200th league game",
+      "solved_by": [],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [
+        "sports_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6D",
+      "answer": "STRAT",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Area of east London where the Hasanah Centre saw mid-December incidents (neighborhood)",
+      "solved_by": [],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [
+        "sports_fan"
+      ],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "SARA",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "___ Colucci, subject of a podcast mystery surrounding her strange demise",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    }
+  ],
+  "personas": {
+    "sports_fan": {
+      "persona": "sports_fan",
+      "gave_up": true,
+      "give_up_streak_words": [
+        "1D",
+        "4D",
+        "5D"
+      ],
+      "give_up_streak_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "entertainment_fan": {
+      "persona": "entertainment_fan",
+      "gave_up": true,
+      "give_up_streak_words": [
+        "1D",
+        "4D",
+        "5D",
+        "6A"
+      ],
+      "give_up_streak_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "current_affairs_fan": {
+      "persona": "current_affairs_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_sports",
+        "headline"
+      ]
+    }
+  }
+}

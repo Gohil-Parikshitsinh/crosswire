@@ -1,0 +1,35 @@
+{
+  "version": "v5",
+  "composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "clues": {
+    "directness": 5,
+    "fill_in_blank_max": 2,
+    "wordplay_max": 1,
+    "context_hint": true
+  },
+  "answers": {
+    "min_len": 4,
+    "max_len": 8,
+    "max_len8plus": 1,
+    "prefer_short_name_form": true
+  },
+  "candidates": {
+    "count": 22,
+    "min_per_topic": 4
+  },
+  "grid": {
+    "restarts": 500,
+    "time_budget_s": 10.0,
+    "beam": 4
+  },
+  "lessons": [
+    "Round 5 (1D, 6D, 5D): at directness 4, in-topic headline words (1D, 6D) and body words (5D) can still be missed by their own topic fan.",
+    "Round 5 (5D, 6A): missing an in-topic body word (5D) after earlier misses caused sports_fan to hit its 3-miss give-up streak before reaching a sports headline (6A)."
+  ]
+}
