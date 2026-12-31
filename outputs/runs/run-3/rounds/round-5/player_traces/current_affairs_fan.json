@@ -1,0 +1,155 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-5",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "5210e2c006c6d4d9a2b838538f014a7c2bcef5ff5d99af53eb4cf843b3694c2c",
+  "context_token_estimate": 32432,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1D": 0,
+    "2A": 0,
+    "2D": 0,
+    "3A": 0,
+    "4D": 0,
+    "5D": 0,
+    "6A": 0,
+    "7A": 0
+  },
+  "order": [
+    "2D",
+    "2A",
+    "3A",
+    "4D",
+    "1D",
+    "5D",
+    "6A",
+    "7A"
+  ],
+  "attempts": [
+    {
+      "word": "2D",
+      "clue": "Darts player who reached the PDC World Championship last 16 in a milestone run.",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "BEAU",
+          "evidence_quote": "Beau Greaves makes history as first woman to reach PDC World Championship last 16",
+          "normalized": "BEAU"
+        }
+      ],
+      "rejections": [],
+      "guess": "BEAU",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "2A",
+      "clue": "Automotive designer of the iconic Mercedes-Benz 600",
+      "pattern": "Length 5. Pattern: B _ _ _ _ . Known: letter 1 = B",
+      "candidates_tried": [
+        {
+          "answer": "BRACQ",
+          "evidence_quote": "Paul Bracq, the French car designer, who has died aged 92, was famous for some of the most beautiful and commercially successful Mercedes and BMW designs of the 1960s and 70s. For Mercedes he styled not only the 1963 230SL “Pagoda” sports car but also the 1963 600 limousine (beloved of pop stars and dictators), the graceful 1962 220SE coupe/cabriolet and the neat, handsome 1965 250 saloon.",
+          "normalized": "BRACQ"
+        }
+      ],
+      "rejections": [],
+      "guess": "BRACQ",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3A",
+      "clue": "Exeter rugby player who secured a festive victory over Saracens.",
+      "pattern": "Length 5. Pattern: _ _ A _ _ . Known: letter 3 = A",
+      "candidates_tried": [
+        {
+          "answer": "SLADE",
+          "evidence_quote": "Slade delivers another Christmas hit for Exeter with tense win against Saracens",
+          "normalized": "SLADE"
+        }
+      ],
+      "rejections": [],
+      "guess": "SLADE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Actor who played Captain Ross Poldark in the Cornish period drama.",
+      "pattern": "Length 5. Pattern: E _ _ _ _ . Known: letter 1 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Manchester United forward who helped defeat Nottingham Forest.",
+      "pattern": "Length 8. Pattern: _ _ S _ _ _ _ _ . Known: letter 3 = S",
+      "candidates_tried": [
+        {
+          "answer": "RASHFORD",
+          "evidence_quote": "Manchester United off bottom after Tielemans and Rashford floor Nottingham Forest",
+          "normalized": "RASHFORD"
+        }
+      ],
+      "rejections": [],
+      "guess": "RASHFORD",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Premier League club where manager Drury previously held a position.",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Queensland island located within the tropical cyclone warning zone.",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "LIZARD",
+          "evidence_quote": "The bureau issued a tropical cyclone warning on the weekend covering the area between Cape Melville and Cape Tribulation, including Cooktown, Wujal Wujal and Lizard Island.",
+          "normalized": "LIZARD"
+        }
+      ],
+      "rejections": [],
+      "guess": "LIZARD",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Airline aiming to compete with Qantas and Virgin in the Australian market.",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "VIETJET",
+          "evidence_quote": "The next challenger to Australia’s domestic airline duopoly has entered the field, with VietJet Australia’s first plane landing in the country on Christmas Eve and a second due to arrive in January.",
+          "normalized": "VIETJET"
+        }
+      ],
+      "rejections": [],
+      "guess": "VIETJET",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

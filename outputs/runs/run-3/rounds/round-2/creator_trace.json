@@ -1,0 +1,244 @@
+{
+  "puzzle_id": "round-2",
+  "strategy_version": "v1",
+  "news_date": "2026-12-25",
+  "candidates_extracted": 22,
+  "candidates_accepted": 15,
+  "rejections": [
+    {
+      "answer": "SALESHARKS",
+      "article_id": "sport/2026/dec/25/rugby-union-prem-sale-gloucester-alex-sanderson",
+      "evidence_quote": "few places quite as jovial as Sale Sharks right now",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "CHARLOT",
+      "article_id": "uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity",
+      "evidence_quote": "The king has said artificial intelligence has the potential for “tremendous good and also for great harm” in his Christmas address",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "KURRIMINE",
+      "article_id": "australia-news/2026/dec/26/my-summer-happy-place-queensland-house-up-north",
+      "evidence_quote": "everyone else as Kurrimine Beach",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "RAMSEY",
+      "article_id": "football/2026/dec/25/aaron-ramsey-bristol-city-top-target-manager-oxford",
+      "evidence_quote": "Bristol City have held talks with Aaron Ramsey",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "HEDGES",
+      "article_id": "environment/2026/dec/25/hedgelaying-course-ancient-craft-conservation",
+      "evidence_quote": "There are about 35 different styles of hedgelaying",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "STARLITE",
+      "article_id": "science/2026/dec/25/nasa-2027-plans",
+      "evidence_quote": "un-crewed return to flight of Boeing’s Starliner capsule",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "STURGEON",
+      "article_id": "tv-and-radio/2026/dec/25/best-tv-shows-christmas-streaming",
+      "evidence_quote": "a group of girls plagued by visions with a hint of the demonic",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "MOG",
+      "article_id": "tv-and-radio/2026/dec/25/christmas-day-tv-richard-curtis-new-romcom",
+      "evidence_quote": "Poor Mog hides in the attic after being told off for doing a poo in Mr Thomas’s chair.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "GEMINI",
+      "article_id": "science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
+      "evidence_quote": "Across 360 conversations with versions of GPT, Gemini and Claude",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "SALFORD",
+      "article_id": "sport/2026/dec/25/rugby-union-prem-sale-gloucester-alex-sanderson",
+      "evidence_quote": "If you are looking for some Christmas cheer across the Prem this festive period then there are few places quite as jovial as Sale Sharks right now",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "STRANGE",
+      "article_id": "lifeandstyle/2026/dec/25/christmas-day-1906-charity-hotpots-distributed-manchester-liverpool",
+      "evidence_quote": "The Liverpool hotpots The Liverpool Christmas Hotpot Committee created a record this year in distributing yesterday over 8,000 large hotpots",
+      "reason": "answer_not_in_quote"
+    }
+  ],
+  "selection_rung": "targeted_extraction",
+  "target_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "realized_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "placed_words": [
+    {
+      "id": "1A",
+      "answer": "BUMBA",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "2D",
+      "answer": "MONA",
+      "group": "body_entertainment",
+      "topic": "other"
+    },
+    {
+      "id": "3D",
+      "answer": "DRONES",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "4D",
+      "answer": "HEGSETH",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "5A",
+      "answer": "CLARE",
+      "group": "headline",
+      "topic": "entertainment"
+    },
+    {
+      "id": "6D",
+      "answer": "STAYUP",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
+      "id": "7A",
+      "answer": "ZELENSKY",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "8A",
+      "answer": "WHAM",
+      "group": "headline",
+      "topic": "entertainment"
+    }
+  ],
+  "judge_results": {
+    "1A": {
+      "word_id": "1A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "2D": {
+      "word_id": "2D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "3D": {
+      "word_id": "3D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "4D": {
+      "word_id": "4D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "5A": {
+      "word_id": "5A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "6D": {
+      "word_id": "6D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "7A": {
+      "word_id": "7A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "8A": {
+      "word_id": "8A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    }
+  },
+  "excluded_after_judge": [],
+  "llm_calls": {
+    "creator_bulk": 3,
+    "creator_polish": 1,
+    "judge": 1
+  }
+}

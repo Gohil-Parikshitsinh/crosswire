@@ -1,0 +1,171 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-2",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "3f09f5b41a1158550518c9b13b4a9afc9dc72a9797cd11aae61e8c90ecb6cd95",
+  "context_token_estimate": 20208,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4D": 0,
+    "5A": 0,
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "2D",
+    "8A",
+    "4D",
+    "5A",
+    "7A",
+    "1A",
+    "3D",
+    "6D"
+  ],
+  "attempts": [
+    {
+      "word": "2D",
+      "clue": "Sister accused of talking to plants in a personal story about a music box",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Band whose hit topped the holiday charts for the third time",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Wham",
+          "evidence_quote": "Wham!’s Last Christmas becomes UK Christmas No 1 for third time",
+          "normalized": "WHAM"
+        }
+      ],
+      "rejections": [],
+      "guess": "WHAM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Official who reportedly authorized military aid for immigration enforcement air travel",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ H . Known: letter 7 = H",
+      "candidates_tried": [
+        {
+          "answer": "HEGSETH",
+          "evidence_quote": "Pete Hegseth, the US defense secretary, has approved Pentagon support of US Immigration and Customs Enforcement (ICE) deportation flights from the US next year, according to reports on Thursday.",
+          "normalized": "HEGSETH"
+        }
+      ],
+      "rejections": [],
+      "guess": "HEGSETH",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Presenter named the new face of Desert Island Discs",
+      "pattern": "Length 5. Pattern: _ _ _ _ E . Known: letter 5 = E",
+      "candidates_tried": [
+        {
+          "answer": "CLARE",
+          "evidence_quote": "Clare Balding will give a new lease of life to Desert Island Discs",
+          "normalized": "CLARE"
+        }
+      ],
+      "rejections": [],
+      "guess": "CLARE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Leader who advocated extending the halt to fighting between Russia and Ukraine",
+      "pattern": "Length 8. Pattern: _ _ _ E _ _ _ _ . Known: letter 4 = E",
+      "candidates_tried": [
+        {
+          "answer": "ZELENSKYY",
+          "evidence_quote": "The Ukrainian president, Volodymyr Zelenskyy, and European leaders have called for a series of Christmas ceasefires with Russia to be extended to a full two weeks, even as Kyiv and Moscow accused each other of breaking the initial 48-hour truce within hours of it taking effect.",
+          "normalized": "ZELENSKYY"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "ZELENSKYY",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Part of the name of a Bowie-themed Brazilian carnival bloc",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "BOWIE",
+          "evidence_quote": "The names of the groups – Sargento Pimenta, O Bloco Sabbath, Bumba Meu Bowie and Carnawall – point to the Anglo-Brazilian blend playing an increasingly noisy role in the week-long South American celebration.",
+          "normalized": "BOWIE"
+        }
+      ],
+      "rejections": [],
+      "guess": "BOWIE",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Floating devices using ultraviolet light to remove lake algae",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "DRONES",
+          "evidence_quote": "Floating drones use UV light to clear US lakes of dangerous algae",
+          "normalized": "DRONES"
+        }
+      ],
+      "rejections": [],
+      "guess": "DRONES",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "What Manchester United aim to do to avoid relegation from the top division",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "SURVIVE",
+          "evidence_quote": "Manchester United are in a tough spot in battle against drop – but history shows it is not over yet",
+          "normalized": "SURVIVE"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "SURVIVE",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    }
+  ]
+}
