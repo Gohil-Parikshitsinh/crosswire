@@ -1,0 +1,77 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "round-2",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "973157c7cf4c2198cf5cc364c7133356c103baccfbc24a313c93d132b6f54a28",
+  "context_token_estimate": 8803,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1D": 0,
+    "2A": 0,
+    "3D": 0,
+    "4D": 0,
+    "5D": 0,
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "4D",
+    "8A",
+    "3D",
+    "6D"
+  ],
+  "attempts": [
+    {
+      "word": "4D",
+      "clue": "Father's humorous dish contributed to the 21st birthday cookbook (Recipe)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Ioan Marc Jones lists this as a specific book club theme (wine or walking)",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Akram, the individual fatally shot by law enforcement after the Bondi incident (Name)",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Northern rugby team described by Alex Sanderson as currently in high spirits (Rugby club)",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "SALESH",
+          "evidence_quote": "‘We don’t mind being underdogs up north’: Alex Sanderson smiling again as Sale Sharks bite back",
+          "normalized": "SALESH"
+        }
+      ],
+      "rejections": [],
+      "guess": "SALESH",
+      "correct": false,
+      "streak_after": 4,
+      "llm_error": false
+    }
+  ]
+}

@@ -5,6 +5,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | round | date | sports | ent | ca | E | in band | composition (target -> realized) | path | what changed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-24 | 6 | 5 | 4 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 2, 'headline': 4, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 0, 'headline': 5, 'stretch': 1}; clues.wordplay_max(llm)->0 |
+| 2 | 2026-12-25 | 0 | 0 | 3 | 12 | 0/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 0, 'headline': 5, 'stretch': 1} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 0, 'headline': 2, 'stretch': 4} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
 
 ## Per-round notes
 
@@ -15,3 +16,13 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
   - knob `composition.move` (allocator) -> `{'from': 'body_sports', 'to': 'headline'}`: applied -- model-based allocation from pooled per-group solve-rate history
   - knob `clues.wordplay_max` (llm) -> `0`: applied -- 6D (headline/current_affairs) was unexpectedly missed only by current_affairs_fan despite being in its own topic and a headline word, suggesting a wordplay clue tripped it up.
 - lessons added: ['Round 1 (1D, 2A, 4A, 7A): body_<topic> words are solved reliably by their own topic fan and missed by the other two personas.', "Round 1 (6D): even a headline word in a persona's own topic can be missed if clue style introduces trickiness, pushing a borderline persona below the 5-6 band."]
+- next round outcome: {'band_error_sum': 12, 'improved': False, 'personas_in_band': 0, 'round': 2, 'signed_bias': -4.5}
+
+### Round 2 (2026-12-25)
+- strategy: v1 -> v2
+- reverted base to v0 (this round's E=12 >= best prior E=1 + 2)
+- allocator: composition {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}, expected_solves {'current_affairs_fan': 5.0, 'entertainment_fan': 4.738095238095238, 'sports_fan': 5.5} (moved stretch -> headline, expected E 0.26, was 1.39)
+- reflection diagnosis: Round 2 collapsed (E=12, 0/3 in band) primarily because the realized puzzle fell back from 5 headline and 1 stretch words to 2 headline and 4 stretch words (4D, 5D, 7A, 8A). current_affairs_fan solved all reachable headline and own-topic words (1D, 6D, 3D) and missed only body_entertainment (2A) and the 4 stretch words. However, early misses on stretch words 4D and 8A plus out-of-topic body_current_affairs 3D caused sports_fan to give up after 3 misses without ever reaching 1D, 2A, 5D, 6D, or 7A. entertainment_fan missed 4D, 8A, 3D, and then missed headline/sports word 6D, hitting its 4-miss give-up limit before reaching 1D (headline/entertainment) or 2A (body_entertainment).
+  - knob `composition.move` (allocator) -> `{'from': 'stretch', 'to': 'headline'}`: applied -- model-based allocation from pooled per-group solve-rate history
+  - knob `clues.directness` (llm) -> `5`: applied -- entertainment_fan missed headline/sports word 6D at directness 4, completing its 4-miss give-up streak before reaching 1D and 2A.
+- lessons added: ['Round 2 (4D, 8A, 3D, 6D): early consecutive misses from fallback stretch words trigger give-ups before personas reach later solvable words (1D, 2A).', "Round 2 (6D): out-of-topic headline words can still be missed at directness 4 and complete a persona's give-up streak."]

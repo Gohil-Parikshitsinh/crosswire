@@ -1,0 +1,212 @@
+{
+  "puzzle_id": "round-2",
+  "news_date": "2026-12-25",
+  "grid": [
+    "S#ELSTREE",
+    "T###A#O#P",
+    "R#S#J#O#H",
+    "I#H#I#K#R",
+    "CLAUDE##U",
+    "T#R#####S",
+    "L#KINK##S",
+    "Y#S#####I",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "STRICTLY",
+      "clue": "Annual holiday dance competition broadcast in 2026 (TV show)",
+      "topic": "entertainment",
+      "source": {
+        "title": "Strictly Come Dancing Christmas Special 2026 – join in the cha-cha-chat",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/strictly-come-dancing-christmas-special-2026-join-in-the-cha-cha-chat",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "ELSTREE",
+      "clue": "Location of the studios where the festive dance special is recorded (Film site)",
+      "topic": "entertainment",
+      "source": {
+        "title": "Strictly Come Dancing Christmas Special 2026 – join in the cha-cha-chat",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/strictly-come-dancing-christmas-special-2026-join-in-the-cha-cha-chat",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "SAJID",
+      "clue": "Akram, the individual fatally shot by law enforcement after the Bondi incident (Name)",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tackling antisemitism after the Bondi terror attack is a delicate balance. How will Australia achieve it in 2027?",
+        "url": "https://www.theguardian.com/australia-news/2026/dec/26/antisemitism-after-bondi-terror-attack-delicate-balance-how-will-australia-achieve-it-in-2027-ntwnfb",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "ROOK",
+      "clue": "Father's humorous dish contributed to the 21st birthday cookbook (Recipe)",
+      "topic": "other",
+      "source": {
+        "title": "The gift that changed me: my mother made me a recipe book for my 21st – and gave me a new sense of self",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/25/the-gift-that-changed-me-my-mother-made-me-a-recipe-book-for-my-21st-and-gave-me-a-new-sense-of-self",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "EPHRUSSI",
+      "clue": "Banking family featured in Edmund de Waal's latest artistic exploration (Dynasty)",
+      "topic": "other",
+      "source": {
+        "title": "How to Begin by Edmund de Waal review – what does it take to become an artist? ",
+        "url": "https://www.theguardian.com/books/2026/dec/25/how-to-begin-by-edmund-de-waal-review-what-does-it-take-to-become-an-artist",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "SHARKS",
+      "clue": "Northern rugby team described by Alex Sanderson as currently in high spirits (Rugby club)",
+      "topic": "sports",
+      "source": {
+        "title": "‘We don’t mind being underdogs up north’: Alex Sanderson smiling again as Sale Sharks bite back",
+        "url": "https://www.theguardian.com/sport/2026/dec/25/rugby-union-prem-sale-gloucester-alex-sanderson",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "CLAUDE",
+      "clue": "AI model tested alongside Gemini and GPT in medical advice scenarios (Software)",
+      "topic": "other",
+      "source": {
+        "title": "Fear among doctors after AI found to abandon medical advice as patients push back ",
+        "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "KINK",
+      "clue": "Ioan Marc Jones lists this as a specific book club theme (wine or walking)",
+      "topic": "other",
+      "source": {
+        "title": "Give Infinite Jest a go at your book club",
+        "url": "https://www.theguardian.com/books/2026/dec/25/give-infinite-jest-a-go-at-your-book-club",
+        "published_date": "2026-12-25"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "SALESH"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 0
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "SAJID"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "SHARKS"
+        },
+        {
+          "word": "1D",
+          "guess": "STRICTLY"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}
