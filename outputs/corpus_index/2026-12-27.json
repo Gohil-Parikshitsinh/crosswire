@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
-  "corpus_sha256": "92200b7657328bcd09c4405534b31949ad237f7ddd3476c13dc4dbda00d8bb68",
-  "fetched_at": "2026-12-31T15:42:33.225506+00:00",
+  "corpus_sha256": "75c5052130f36cc095516bbec7baa1d2942b6138753dbd3f6806f9ffe9f6b2a3",
+  "fetched_at": "2027-01-01T09:46:34.344597+00:00",
   "articles": [
     {
       "id": "artanddesign/2026/dec/27/charles-dickens-bleak-house-exhibition-175th-anniversary",
@@ -20,51 +20,6 @@
       "topic": "entertainment",
       "subtopic": "other_ent",
       "word_count": 1918
-    },
-    {
-      "id": "australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack",
-      "title": "Bunnings warns all online customers they may have been affected in cyber-attack",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack",
-      "date": "2026-12-27",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 666
-    },
-    {
-      "id": "australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger",
-      "title": "First cyclone of the season heads for Queensland as Victoria and SA brace for catastrophic bushfire danger",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger",
-      "date": "2026-12-27",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 503
-    },
-    {
-      "id": "australia-news/2026/dec/27/indigenous-australians-face-violent-extremism-police-protection-ntwnfb",
-      "title": "Indigenous Australians face an ‘ongoing threat’ from racism, hate and violence. Can they trust the police for protection?",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/27/indigenous-australians-face-violent-extremism-police-protection-ntwnfb",
-      "date": "2026-12-27",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 1013
-    },
-    {
-      "id": "australia-news/2026/dec/27/shepparton-doctor-homophobic-abuse-victoria-australia-ntwnfb",
-      "title": "A doctor and his husband fled homophobic abuse in a regional Australian town. So why are some blaming them?",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/27/shepparton-doctor-homophobic-abuse-victoria-australia-ntwnfb",
-      "date": "2026-12-27",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 3007
-    },
-    {
-      "id": "australia-news/2026/dec/27/up-to-88-per-swim-victorian-council-latest-to-consider-closing-or-scaling-back-public-pools-over-cost",
-      "title": "Up to $88 a swim: Victorian council latest to consider closing or scaling back public pools over cost",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/27/up-to-88-per-swim-victorian-council-latest-to-consider-closing-or-scaling-back-public-pools-over-cost",
-      "date": "2026-12-27",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 738
     },
     {
       "id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
@@ -130,15 +85,6 @@
       "word_count": 909
     },
     {
-      "id": "education/2026/dec/27/clive-bush-obituary",
-      "title": "Clive Bush obituary",
-      "url": "https://www.theguardian.com/education/2026/dec/27/clive-bush-obituary",
-      "date": "2026-12-27",
-      "topic": "other",
-      "subtopic": "education",
-      "word_count": 482
-    },
-    {
       "id": "environment/2026/dec/27/dinosaurs-still-walk-and-soar-among-us",
       "title": "Dinosaurs still walk and soar among us",
       "url": "https://www.theguardian.com/environment/2026/dec/27/dinosaurs-still-walk-and-soar-among-us",
@@ -182,15 +128,6 @@
       "topic": "entertainment",
       "subtopic": "film",
       "word_count": 992
-    },
-    {
-      "id": "film/2026/dec/27/lance-henriksen-obituary",
-      "title": "Lance Henriksen obituary",
-      "url": "https://www.theguardian.com/film/2026/dec/27/lance-henriksen-obituary",
-      "date": "2026-12-27",
-      "topic": "entertainment",
-      "subtopic": "film",
-      "word_count": 1436
     },
     {
       "id": "film/2026/dec/27/lgbtq-queer-cinema-film",
@@ -463,15 +400,6 @@
       "word_count": 292
     },
     {
-      "id": "media/2026/dec/27/ian-richardson-obituary",
-      "title": "Ian Richardson obituary",
-      "url": "https://www.theguardian.com/media/2026/dec/27/ian-richardson-obituary",
-      "date": "2026-12-27",
-      "topic": "current_affairs",
-      "subtopic": "other_ca",
-      "word_count": 504
-    },
-    {
       "id": "media/2026/dec/28/truth-and-accountability-15-guardian-australia-stories-that-made-a-difference-in-2026",
       "title": "Truth and accountability: 15 Guardian Australia stories that made a difference in 2026",
       "url": "https://www.theguardian.com/media/2026/dec/28/truth-and-accountability-15-guardian-australia-stories-that-made-a-difference-in-2026",
@@ -515,15 +443,6 @@
       "topic": "current_affairs",
       "subtopic": "politics",
       "word_count": 954
-    },
-    {
-      "id": "society/2026/dec/27/charmian-goldwyn-obituary",
-      "title": "Charmian Goldwyn obituary",
-      "url": "https://www.theguardian.com/society/2026/dec/27/charmian-goldwyn-obituary",
-      "date": "2026-12-27",
-      "topic": "other",
-      "subtopic": "society",
-      "word_count": 396
     },
     {
       "id": "society/2026/dec/27/david-v-goliath-mother-fights-for-safer-buildings-after-sons-fatal-balcony-fall",

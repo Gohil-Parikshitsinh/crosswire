@@ -7,6 +7,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | 1 | 2026-12-24 | 4 | 5 | 5 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 2, 'body_entertainment': 1, 'body_sports': 1, 'headline': 3, 'stretch': 1} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
 | 2 | 2026-12-25 | 4 | 5 | 4 | 2 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} -> {'body_current_affairs': 2, 'body_entertainment': 1, 'body_sports': 1, 'headline': 3, 'stretch': 1} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.wordplay_max(llm)->0 |
 | 3 | 2026-12-26 | 4 | 5 | 5 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.fill_in_blank_max(llm)->3 |
+| 4 | 2026-12-27 | - | - | - | None | - | - | creator_failed | (skipped: no valid puzzle with any creator seed; strategy unchanged) |
 
 ## Per-round notes
 
@@ -37,3 +38,10 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
   - knob `clues.fill_in_blank_max` (llm) -> `3`: applied -- Headline word 1D and body words 4A and 6A were missed by personas who typically solve them; raising fill-in-the-blank clues from 2 to 3 provides clearer syntactic cues.
 - lessons added: ['Round 3 (6A, 4A): Body-topic words can be missed even by their targeted topic fan if the chosen term is obscure or lacks fill-in-the-blank framing.', 'Round 3 (1D): Niche headline words may fail to act as universal solves unless clue phrasing strongly hints at the answer.']
 - lessons removed: ['Round 2 (1D): When daily news cannot supply enough headline candidates, composition falls back to stretch words like 1D that all personas miss.']
+
+### Round 4 (2026-12-27)
+- strategy: v3 -> v3
+- creator_failed: E = None, reflection skipped, strategy unchanged
+  - creator seed 1: could not assemble a valid 8-word grid within the composition bounds (target {'headline': 5, 'body_sports': 1, 'body_entertainment': 1, 'body_current_affairs': 1, 'stretch': 0}, pool by group {'headline': 8, 'body_sports': 0, 'body_entertainment': 1, 'body_current_affairs': 3, 'stretch': 2}, bounds {'headline': (3, 5), 'body_sports': (1, 8), 'body_entertainment': (1, 8), 'body_current_affairs': (1, 8), 'stretch': (0, 1)})
+  - creator seed 2: could not assemble a valid 8-word grid within the composition bounds (target {'headline': 5, 'body_sports': 1, 'body_entertainment': 1, 'body_current_affairs': 1, 'stretch': 0}, pool by group {'headline': 9, 'body_sports': 0, 'body_entertainment': 5, 'body_current_affairs': 4, 'stretch': 2}, bounds {'headline': (3, 5), 'body_sports': (1, 8), 'body_entertainment': (1, 8), 'body_current_affairs': (1, 8), 'stretch': (0, 1)})
+  - creator seed 3: could not assemble a valid 8-word grid within the composition bounds (target {'headline': 5, 'body_sports': 1, 'body_entertainment': 1, 'body_current_affairs': 1, 'stretch': 0}, pool by group {'headline': 7, 'body_sports': 1, 'body_entertainment': 2, 'body_current_affairs': 4, 'stretch': 1}, bounds {'headline': (3, 5), 'body_sports': (1, 8), 'body_entertainment': (1, 8), 'body_current_affairs': (1, 8), 'stretch': (0, 1)})
