@@ -1,0 +1,297 @@
+{
+  "puzzle_id": "round-1",
+  "strategy_version": "v0",
+  "news_date": "2026-12-24",
+  "candidates_extracted": 20,
+  "candidates_accepted": 10,
+  "rejections": [
+    {
+      "answer": "DAVINCI",
+      "article_id": "artanddesign/2026/dec/24/the-best-art-photography-and-architecture-of-2026",
+      "evidence_quote": "greater than Leonardo da Vinci",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "SHELL",
+      "article_id": "business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
+      "evidence_quote": "including Shell and the US giant ExxonMobil",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "EXXON",
+      "article_id": "business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
+      "evidence_quote": "ExxonMobil, the largest western oil company",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "CAMBRIDGE",
+      "article_id": "education/2026/dec/23/2026-university-of-cambridge-chris-smith-jason-arday-wyn-evans",
+      "evidence_quote": "the University of Cambridge",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "CARMEL",
+      "article_id": "us-news/2026/dec/24/clint-eastwood-carmel-california-mayor",
+      "evidence_quote": "The quaint California enclave where Clint Eastwood served as mayor",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "KANE",
+      "article_id": "football/2026/dec/24/harry-kane-gamble-best-world-bayern-munich-england",
+      "evidence_quote": "Harry Kane is the Guardian’s best male footballer in the world.",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "ZELENSKY",
+      "article_id": "science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+      "evidence_quote": "the Ukrainian president, Volodymyr Zelenskyy",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "STARLIN",
+      "article_id": "science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+      "evidence_quote": "SpaceX said it slowed Starlink in Ukraine",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "SANTAR",
+      "article_id": "business/2026/dec/24/santa-rally-ftse-100-stock-markets",
+      "evidence_quote": "a Santa rally",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "BAGGIES",
+      "article_id": "football/2026/dec/23/russell-hoult-west-brom-goalkeeper-dies-aged-54",
+      "evidence_quote": "a Baggies statement read",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "SHAD",
+      "article_id": "football/2026/dec/23/sophia-wilson-portland-thorns-departure-nwsl-uswnt",
+      "evidence_quote": "second in club history behind Christine Sinclair",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "SCHL",
+      "article_id": "news/2026/dec/23/corrections-and-clarifications",
+      "evidence_quote": "Xaver Schlager: ‘We train our body every day but we should also train our mind’",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "BOB",
+      "article_id": "tv-and-radio/2026/dec/24/tv-tonight-celebrity-parlour-games-miranda-hart",
+      "evidence_quote": "Mortimer and Whitehouse: Gone Christmas Fishing",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "DAVY",
+      "article_id": "food/2026/dec/24/roast-rolled-pork-porchetta-rosemary-fennel-seeds-recipe-rachel-roddy",
+      "evidence_quote": "bar that wouldn’t be out of place in Wolf Hall, behind which illuminated shelves hint at a New York cocktail bar",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "ADELE",
+      "article_id": "uk-news/2026/dec/24/mars-tapes-manchester-uk-music-cassette-shop",
+      "evidence_quote": "music videos from artists such as Idles and Adele.",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "GEMINI",
+      "article_id": "society/2026/dec/24/httpsviewergutoolscoukpreviewsociety2026dec24public-warning-needed-as-vulnerable-people-turn-to-ai-chatbots-says-mind",
+      "evidence_quote": "The popularity of ChatGPT, Claude and Gemini has soared",
+      "reason": "article_already_used"
+    }
+  ],
+  "selection_rung": "targeted_extraction",
+  "target_composition": {
+    "headline": 4,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 1
+  },
+  "realized_composition": {
+    "headline": 4,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 1
+  },
+  "composition_bounds": {
+    "headline": [
+      3,
+      5
+    ],
+    "body_sports": [
+      1,
+      8
+    ],
+    "body_entertainment": [
+      1,
+      8
+    ],
+    "body_current_affairs": [
+      1,
+      8
+    ],
+    "stretch": [
+      0,
+      1
+    ]
+  },
+  "floor_relaxed": [],
+  "placed_words": [
+    {
+      "id": "1A",
+      "answer": "AVENGERS",
+      "group": "headline",
+      "topic": "entertainment"
+    },
+    {
+      "id": "1D",
+      "answer": "ALTRIA",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "2D",
+      "answer": "EMILY",
+      "group": "headline",
+      "topic": "entertainment"
+    },
+    {
+      "id": "3A",
+      "answer": "RYAN",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
+      "id": "4D",
+      "answer": "CLAUDE",
+      "group": "stretch",
+      "topic": "other"
+    },
+    {
+      "id": "5A",
+      "answer": "FARAGE",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "6D",
+      "answer": "ALDO",
+      "group": "body_entertainment",
+      "topic": "entertainment"
+    },
+    {
+      "id": "7A",
+      "answer": "DOLOSSE",
+      "group": "headline",
+      "topic": "other"
+    }
+  ],
+  "judge_results": {
+    "1A": {
+      "word_id": "1A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "1D": {
+      "word_id": "1D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": false,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
+    },
+    "2D": {
+      "word_id": "2D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": false,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
+    },
+    "3A": {
+      "word_id": "3A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": false,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 3,
+      "passed": false
+    },
+    "4D": {
+      "word_id": "4D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": false,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 3,
+      "passed": false
+    },
+    "5A": {
+      "word_id": "5A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": false,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
+    },
+    "6D": {
+      "word_id": "6D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "7A": {
+      "word_id": "7A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": false,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
+    }
+  },
+  "excluded_after_judge": [],
+  "llm_calls": {
+    "creator_bulk": 9,
+    "creator_polish": 1,
+    "judge": 1
+  }
+}

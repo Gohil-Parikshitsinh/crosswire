@@ -1,0 +1,159 @@
+{
+  "words": [
+    {
+      "word_id": "1A",
+      "answer": "AVENGERS",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "Marvel superhero team criticized for a messy post-credits scene",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "1D",
+      "answer": "ALTRIA",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "US tobacco giant linked to a takeover bid for Imperial Brands",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "EMILY",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "Parisian fantasy character who says au revoir",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3A",
+      "answer": "RYAN",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Assistant coach who oversaw Norwich's four most recent fixtures",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4D",
+      "answer": "CLAUDE",
+      "group": "stretch",
+      "topic": "other",
+      "clue": "Anthropic chatbot flagged alongside ChatGPT in a mental health warning",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5A",
+      "answer": "FARAGE",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Politician facing fresh speculation about a HMRC tax investigation",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6D",
+      "answer": "ALDO",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "Chef who competed in the Christmas Eve games night special",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "DOLOSSE",
+      "group": "headline",
+      "topic": "other",
+      "clue": "Y-shaped concrete blocks protecting coastlines around the world",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    }
+  ],
+  "personas": {
+    "sports_fan": {
+      "persona": "sports_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_entertainment",
+        "body_sports",
+        "stretch"
+      ]
+    },
+    "entertainment_fan": {
+      "persona": "entertainment_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_entertainment",
+        "body_sports",
+        "stretch"
+      ]
+    },
+    "current_affairs_fan": {
+      "persona": "current_affairs_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_entertainment",
+        "body_sports",
+        "stretch"
+      ]
+    }
+  }
+}

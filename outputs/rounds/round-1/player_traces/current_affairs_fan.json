@@ -1,0 +1,149 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-1",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "9815ccf0b2cb7f52f0d4e95c442282378ad3bdd80cafc08ea6780f103382a91b",
+  "context_token_estimate": 28400,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "1D": 0,
+    "2D": 0,
+    "3A": 0,
+    "4D": 0,
+    "5A": 0,
+    "6D": 0,
+    "7A": 0
+  },
+  "order": [
+    "3A",
+    "6D",
+    "2D",
+    "1A",
+    "1D",
+    "5A",
+    "4D",
+    "7A"
+  ],
+  "attempts": [
+    {
+      "word": "3A",
+      "clue": "Assistant coach who oversaw Norwich's four most recent fixtures",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Chef who competed in the Christmas Eve games night special",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Parisian fantasy character who says au revoir",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "EMILY",
+          "evidence_quote": "Au revoir, Emily in Paris – the frothy fantasy so comforting it left me in the foetal position",
+          "normalized": "EMILY"
+        }
+      ],
+      "rejections": [],
+      "guess": "EMILY",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Marvel superhero team criticized for a messy post-credits scene",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ E _ _ . Known: letter 6 = E",
+      "candidates_tried": [
+        {
+          "answer": "AVENGERS",
+          "evidence_quote": "The Avengers: Doomsday post-credits farrago shows that Marvel is taking its fans for granted. Bad idea",
+          "normalized": "AVENGERS"
+        }
+      ],
+      "rejections": [],
+      "guess": "AVENGERS",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "US tobacco giant linked to a takeover bid for Imperial Brands",
+      "pattern": "Length 6. Pattern: A _ _ _ _ _ . Known: letter 1 = A",
+      "candidates_tried": [
+        {
+          "answer": "ALTRIA",
+          "evidence_quote": "The US group Altria, which makes Marlboro and Benson & Hedges cigarettes, submitted a new joint offer with Japan Tobacco worth £40 a share in cash on Wednesday.",
+          "normalized": "ALTRIA"
+        }
+      ],
+      "rejections": [],
+      "guess": "ALTRIA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Politician facing fresh speculation about a HMRC tax investigation",
+      "pattern": "Length 6. Pattern: _ A _ _ _ _ . Known: letter 2 = A",
+      "candidates_tried": [
+        {
+          "answer": "FARAGE",
+          "evidence_quote": "Nigel Farage has complained that tax authorities are “all over” him in comments to a US podcast that have renewed speculation about a possible investigation by HM Revenue and Customs.",
+          "normalized": "FARAGE"
+        }
+      ],
+      "rejections": [],
+      "guess": "FARAGE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Anthropic chatbot flagged alongside ChatGPT in a mental health warning",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Y-shaped concrete blocks protecting coastlines around the world",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "DOLOSSE",
+          "evidence_quote": "How curious Y-shaped dolosse protect coastlines around the world",
+          "normalized": "DOLOSSE"
+        }
+      ],
+      "rejections": [],
+      "guess": "DOLOSSE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}
