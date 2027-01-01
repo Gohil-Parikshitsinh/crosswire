@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-1",
+  "news_date": "2026-12-24",
+  "grid": [
+    "##BUNKER#",
+    "######X##",
+    "#BONEYM#F",
+    "#A##M#O#A",
+    "#G##I#O#R",
+    "#G#ALTRIA",
+    "#I##Y###G",
+    "#E######E",
+    "ISTANBUL#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "BUNKER",
+      "clue": "Crime author who influenced Quentin Tarantino's character development",
+      "topic": "other",
+      "source": {
+        "title": "The Adventures of Cliff Booth by Quentin Tarantino review – spot the differences from the film",
+        "url": "https://www.theguardian.com/books/2026/dec/24/the-adventures-of-cliff-booth-by-quentin-tarantino-review-spot-the-differences-from-the-film",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "EXMOOR",
+      "clue": "National park targeting rainforest restoration in Devon",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Charity plans to restore Devon rainforest ‘where wildlife doesn’t just survive but thrives’",
+        "url": "https://www.theguardian.com/environment/2026/dec/24/devon-plans-for-39000-trees-to-restore-rainforest",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "BONEYM",
+      "clue": "Band whose Daddy Cool hit features in the King musical number",
+      "topic": "entertainment",
+      "source": {
+        "title": "King review – Shah Rukh Khan as funny-charming as ever in glorious festive-season dadsploitation",
+        "url": "https://www.theguardian.com/film/2026/dec/24/king-review-shah-rukh-khan-glorious-dadsploitation-suhana-khan",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "BAGGIES",
+      "clue": "Nickname for the West Brom side that Russell Hoult represented",
+      "topic": "sports",
+      "source": {
+        "title": "Russell Hoult, goalkeeper and hero of West Brom’s ‘great escape’, dies aged 54",
+        "url": "https://www.theguardian.com/football/2026/dec/23/russell-hoult-west-brom-goalkeeper-dies-aged-54",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "EMILY",
+      "clue": "Character in the frothy Parisian fantasy series",
+      "topic": "entertainment",
+      "source": {
+        "title": "Au revoir, Emily in Paris – the frothy fantasy so comforting it left me in the foetal position ",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/24/au-revoir-emily-in-paris-ending-comfort-tv",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "FARAGE",
+      "clue": "Figure facing fresh scrutiny from tax authorities",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Farage says tax authorities are ‘all over’ him, prompting fresh speculation about HMRC investigation",
+        "url": "https://www.theguardian.com/politics/2026/dec/23/nigel-farage-tax-authorities-hmrc-investigation-speculation",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "ALTRIA",
+      "clue": "Tobacco firm identified as a potential rival bidder to Imperial",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tobacco group Imperial Brands ‘minded to recommend’ fifth takeover offer from rivals",
+        "url": "https://www.theguardian.com/business/2026/dec/24/imperial-brands-takeover-offer-altria-japanese-tobacco-ftse",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "ISTANBUL",
+      "clue": "City hosting the World Rapid and World Blitz chess tournaments",
+      "topic": "sports",
+      "source": {
+        "title": "Chess: Sick Carlsen faces World Rapid and World Blitz title tests in Istanbul",
+        "url": "https://www.theguardian.com/sport/2026/dec/24/chess-sick-carlsen-faces-world-rapid-and-world-blitz-title-tests-in-istanbul",
+        "published_date": "2026-12-24"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "EMILY"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "ALTRIA"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "FARAGE"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "ESCAPES"
+        },
+        {
+          "word": "7A",
+          "guess": "ISTANBUL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "EMILY"
+        },
+        {
+          "word": "3A",
+          "guess": "BONEYM"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "ALTRIA"
+        },
+        {
+          "word": "5D",
+          "guess": "FARAGE"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "ISTANBUL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "EMILY"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "ALTRIA"
+        },
+        {
+          "word": "2D",
+          "guess": "EXMOOR"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "FARAGE"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "ISTANBUL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

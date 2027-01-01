@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-3",
+  "news_date": "2026-12-26",
+  "grid": [
+    "#E###B###",
+    "ALCARAZ##",
+    "#B###V###",
+    "#A##PUNCH",
+    "##F##M###",
+    "#KOKTAIL#",
+    "##R#A####",
+    "LUDWIG###",
+    "####Z####"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "ELBA",
+      "clue": "Actor Idris who shares an on-screen spark with the King",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Trust review – longtime friends Idris Elba and King Charles have brilliant chemistry",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/the-trust-review-netflix-idris-elba-king-charles-brilliant-chemistry",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "BAVUMA",
+      "clue": "South African captain who defied England during the second Test",
+      "topic": "sports",
+      "source": {
+        "title": "England seize upper hand against South Africa in second Test despite Bavuma defiance",
+        "url": "https://www.theguardian.com/sport/2026/dec/26/england-seize-upper-hand-against-south-africa-in-second-test-despite-bavuma-defiance",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "ALCARAZ",
+      "clue": "Tennis star who sips pickle juice to combat on-court cramps",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Pass the brine! Pickle juice drinks prove popular this Christmas",
+        "url": "https://www.theguardian.com/business/2026/dec/26/pickle-juice-brine-soft-drinks-christmas",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "PUNCH",
+      "clue": "Lucy, the actress who plays Amanda's mother in the festive stage show",
+      "topic": "entertainment",
+      "source": {
+        "title": "Amandaland: The Ghost of Christmas Past review – a perfectly curled ribbon of festive ridiculousness",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/amandaland-the-ghost-of-christmas-past-review-a-perfectly-curled-ribbon-of-festive-ridiculousness",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "FORD",
+      "clue": "Automaker ending a century of production in Cologne",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘Into the unknown’: Cologne closure to end 100 years of Ford making cars in Germany",
+        "url": "https://www.theguardian.com/business/2026/dec/26/factory-closure-ford-cologne-niehl-germany",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "KOKTAIL",
+      "clue": "Horse who stepped up to a three-mile trip to win the King George",
+      "topic": "sports",
+      "source": {
+        "title": "Lulamba makes serious Gold Cup statement with outstanding King George win",
+        "url": "https://www.theguardian.com/sport/2026/dec/26/lulamba-serious-gold-cup-statement-outstanding-king-george-vi-chase-win-horse-racing-tips",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 6,
+      "col": 5,
+      "answer": "TAIZ",
+      "clue": "Yemeni city where a school was targeted by a Houthi drone",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+        "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "LUDWIG",
+      "clue": "David Suchet-led festive special airing on Boxing Day",
+      "topic": "entertainment",
+      "source": {
+        "title": "Boxing Day TV: David Suchet stars in the fun Ludwig Christmas special",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/boxing-day-tv-david-suchet-stars-in-the-fun-ludwig-christmas-special",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "FORD"
+        },
+        {
+          "word": "8A",
+          "guess": "LUDWIG"
+        },
+        {
+          "word": "7D",
+          "guess": "TAIZ"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "BAVUMA"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "ELBA"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "FORD"
+        },
+        {
+          "word": "8A",
+          "guess": "LUDWIG"
+        },
+        {
+          "word": "7D",
+          "guess": "TAIZ"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "BAVUMA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "FORD"
+        },
+        {
+          "word": "8A",
+          "guess": "LUDWIG"
+        },
+        {
+          "word": "7D",
+          "guess": "TAIZ"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "BAVUMA"
+        },
+        {
+          "word": "3A",
+          "guess": "ALCARAZ"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}
