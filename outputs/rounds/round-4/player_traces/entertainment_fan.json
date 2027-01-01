@@ -1,0 +1,171 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "round-4",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "df880de329cdff2f8a33a1640c16f44020108238553f359d41a07ce81ac0d919",
+  "context_token_estimate": 10005,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4A": 0,
+    "5D": 0,
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "2D",
+    "8A",
+    "6D",
+    "7A",
+    "5D",
+    "1A",
+    "3D",
+    "4A"
+  ],
+  "attempts": [
+    {
+      "word": "2D",
+      "clue": "Pet dog planned to join Downing Street",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "LARRY",
+          "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
+          "normalized": "LARRY"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "LARRY",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "City player who secured a win at Newcastle",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Doku",
+          "evidence_quote": "Doku earns Manchester City win at Newcastle after another Donnarumma howler",
+          "normalized": "DOKU"
+        }
+      ],
+      "rejections": [],
+      "guess": "DOKU",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Dickens novel featured in an anniversary exhibition (5)",
+      "pattern": "Length 5. Pattern: _ _ _ _ K . Known: letter 5 = K",
+      "candidates_tried": [
+        {
+          "answer": "BLEAK",
+          "evidence_quote": "When Charles Dickens published the first monthly instalment of his hefty tome Bleak House, the 25,000 print run sold out on day one and was reprinted twice.",
+          "normalized": "BLEAK"
+        }
+      ],
+      "rejections": [],
+      "guess": "BLEAK",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "English football division where Pep Guardiola manages a revolution",
+      "pattern": "Length 7. Pattern: _ _ E _ _ _ _ . Known: letter 3 = E",
+      "candidates_tried": [
+        {
+          "answer": "PREMIER",
+          "evidence_quote": "Premier League is tighter than ever but Guardiola’s perpetual revolution is missed",
+          "normalized": "PREMIER"
+        }
+      ],
+      "rejections": [],
+      "guess": "PREMIER",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "German manufacturer chosen to expand the train fleet",
+      "pattern": "Length 7. Pattern: _ _ _ _ E _ _ . Known: letter 5 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "TV writer and performer behind The Pursuit of Unhappiness",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Larry",
+          "evidence_quote": "Life, Larry and the Pursuit of Unhappiness We all know what a talented writer and performer Larry David is.",
+          "normalized": "LARRY"
+        }
+      ],
+      "rejections": [],
+      "guess": "LARRY",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Newcastle winger who chipped Donnarumma to equalise",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "DOKU",
+          "evidence_quote": "Doku earns Manchester City win at Newcastle after another Donnarumma howler",
+          "normalized": "DOKU"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "DOKU",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "Train operator planning a partnership with Virgin",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Eurostar",
+          "evidence_quote": "Fast track: Eurostar gears up for new future with rival Virgin",
+          "normalized": "EUROSTAR"
+        }
+      ],
+      "rejections": [],
+      "guess": "EUROSTAR",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}
