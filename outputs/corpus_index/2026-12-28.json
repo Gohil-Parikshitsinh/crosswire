@@ -1,62 +1,8 @@
 {
   "date": "2026-12-28",
-  "corpus_sha256": "49a45333373d3ff641c4d43a8ddd8447d476353fa644b86705fcf83d75e60de3",
-  "fetched_at": "2026-12-31T15:52:14.199699+00:00",
+  "corpus_sha256": "62a517c764ae334d91051a5836d30c9ed9f3eec6a4ae82146a85ac4043b3d0c6",
+  "fetched_at": "2027-01-01T09:47:23.253799+00:00",
   "articles": [
-    {
-      "id": "australia-news/2026/dec/28/extreme-heat-catastrophic-fire-danger-weather-forecast-australia",
-      "title": "Extreme heat and catastrophic fire danger forecast in parts of Australia with Melbourne to hit 40C",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/28/extreme-heat-catastrophic-fire-danger-weather-forecast-australia",
-      "date": "2026-12-28",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 1006
-    },
-    {
-      "id": "australia-news/2026/dec/28/queensland-tropical-low-downgraded-cyclone-unlikely-weather",
-      "title": "Cyclone threat passes as heavy rain lashes far north Queensland",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/28/queensland-tropical-low-downgraded-cyclone-unlikely-weather",
-      "date": "2026-12-28",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 274
-    },
-    {
-      "id": "australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction",
-      "title": "The year in Australian politics: one moment made sure inflation would drive Labor to distraction ",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/29/australian-politics-wrapped-inflation-drove-labor-to-distraction",
-      "date": "2026-12-28",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 1477
-    },
-    {
-      "id": "australia-news/2026/dec/29/first-nations-people-suffering-power-outages-remote-nt-ntwnfb",
-      "title": "In remote NT, prepaid electricity plans mean First Nations people are suffering dozens of power outages a year",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/29/first-nations-people-suffering-power-outages-remote-nt-ntwnfb",
-      "date": "2026-12-28",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 926
-    },
-    {
-      "id": "australia-news/2026/dec/29/queensland-union-pressures-labor-leadership-team-steven-miles",
-      "title": "Queensland union boss calls for fresh Labor team, adding to pressure on Steven Miles",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/29/queensland-union-pressures-labor-leadership-team-steven-miles",
-      "date": "2026-12-28",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 766
-    },
-    {
-      "id": "australia-news/2026/dec/29/return-regift-resale-what-to-do-with-presents-you-dont-want",
-      "title": "Return, regift, resell: what to do with presents you don’t want",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/29/return-regift-resale-what-to-do-with-presents-you-dont-want",
-      "date": "2026-12-28",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 716
-    },
     {
       "id": "books/2026/dec/28/birth-of-a-culture-by-grandmaster-flash-and-scoop-jackson-review-hip-hops-origin-story",
       "title": "Birth of a Culture by Grandmaster Flash and Scoop Jackson review – hip-hop’s origin story",
@@ -83,15 +29,6 @@
       "topic": "current_affairs",
       "subtopic": "business",
       "word_count": 508
-    },
-    {
-      "id": "business/2026/dec/28/paul-bracq-obituary",
-      "title": "Paul Bracq obituary",
-      "url": "https://www.theguardian.com/business/2026/dec/28/paul-bracq-obituary",
-      "date": "2026-12-28",
-      "topic": "current_affairs",
-      "subtopic": "business",
-      "word_count": 842
     },
     {
       "id": "business/2026/dec/28/poundstretcher-nears-administration-thousands-of-jobs-at-risk",
@@ -508,15 +445,6 @@
       "word_count": 975
     },
     {
-      "id": "politics/2026/dec/28/mike-watts-obituary",
-      "title": "Mike Watts obituary",
-      "url": "https://www.theguardian.com/politics/2026/dec/28/mike-watts-obituary",
-      "date": "2026-12-28",
-      "topic": "current_affairs",
-      "subtopic": "politics",
-      "word_count": 485
-    },
-    {
       "id": "politics/2026/dec/28/parliaments-rules-on-lobbying-and-second-jobs-still-fail-sniff-test-says-top-labour-mp",
       "title": "Parliament’s rules on lobbying and second jobs still fail ‘sniff test’, says top Labour MP",
       "url": "https://www.theguardian.com/politics/2026/dec/28/parliaments-rules-on-lobbying-and-second-jobs-still-fail-sniff-test-says-top-labour-mp",
@@ -749,15 +677,6 @@
       "topic": "entertainment",
       "subtopic": "tv",
       "word_count": 338
-    },
-    {
-      "id": "tv-and-radio/2026/dec/28/jill-townsend-obituary",
-      "title": "Jill Townsend obituary",
-      "url": "https://www.theguardian.com/tv-and-radio/2026/dec/28/jill-townsend-obituary",
-      "date": "2026-12-28",
-      "topic": "entertainment",
-      "subtopic": "tv",
-      "word_count": 955
     },
     {
       "id": "tv-and-radio/2026/dec/28/the-best-tv-you-never-watched-in-2026",
@@ -1012,15 +931,6 @@
       "word_count": 617
     },
     {
-      "id": "world/2026/dec/28/lydia-tischler-obituary",
-      "title": "Lydia Tischler obituary",
-      "url": "https://www.theguardian.com/world/2026/dec/28/lydia-tischler-obituary",
-      "date": "2026-12-28",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 567
-    },
-    {
       "id": "world/2026/dec/28/monday-briefing-it-doesnt-feel-like-a-ceasefire-the-reality-of-daily-life-in-gaza",
       "title": "Monday briefing: ‘It doesn’t feel like a ceasefire’ – the reality of daily life in Gaza",
       "url": "https://www.theguardian.com/world/2026/dec/28/monday-briefing-it-doesnt-feel-like-a-ceasefire-the-reality-of-daily-life-in-gaza",
@@ -1037,15 +947,6 @@
       "topic": "current_affairs",
       "subtopic": "world",
       "word_count": 692
-    },
-    {
-      "id": "world/2026/dec/28/pasqual-maragall-obituary",
-      "title": "Pasqual Maragall obituary",
-      "url": "https://www.theguardian.com/world/2026/dec/28/pasqual-maragall-obituary",
-      "date": "2026-12-28",
-      "topic": "sports",
-      "subtopic": "other_sport",
-      "word_count": 805
     },
     {
       "id": "world/2026/dec/28/serbia-student-movement-president-radomir-saicic-election",
