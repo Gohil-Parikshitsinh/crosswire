@@ -7,6 +7,13 @@ With --seeds N, both strategies build each held-out day's puzzle with
 creator seeds 1..N (the player's seed stays fixed: the player never
 changes), so one lucky or unlucky creator draw can't decide the
 comparison. Results are reported per seed and as the mean over seeds.
+
+With --dates, only those held-out days are run (each must have ended in
+IST), and their rows are MERGED into outputs/eval/eval_summary.json with
+the rows of earlier runs (a re-run (seed, day) replaces its old row), so
+31 Dec + 1 Jan can run one day and 2 Jan the next, ending in one combined
+table (outputs/eval/eval_table.md). Every merged row must compare v0 with
+the same latest strategy version.
 """
 from __future__ import annotations
 
@@ -97,20 +104,91 @@ def _summarize(rows: list[dict]) -> dict:
     }
 
 
+def _validate_dates(dates: list[date]) -> list[date]:
+    if not dates:
+        raise ValueError("eval needs at least one held-out date")
+    if len(set(dates)) != len(dates):
+        raise ValueError(f"eval got a date more than once: {[d.isoformat() for d in dates]}")
+    not_heldout = [d.isoformat() for d in dates if d not in HELDOUT_DATES]
+    if not_heldout:
+        heldout = ", ".join(d.isoformat() for d in HELDOUT_DATES)
+        raise ValueError(f"eval runs only on held-out dates ({heldout}); not held-out: {not_heldout}")
+    return sorted(dates)
+
+
+def _load_existing_rows(summary_path: Path, latest_version: str) -> list[dict]:
+    if not summary_path.exists():
+        return []
+    existing = json.loads(summary_path.read_text(encoding="utf-8"))
+    if existing.get("latest_strategy_version") != latest_version:
+        raise ValueError(
+            f"{summary_path} compares v0 with {existing.get('latest_strategy_version')}, but the latest "
+            f"strategy is now {latest_version}; one combined eval table must use one strategy -- "
+            f"remove {summary_path} to start a fresh eval"
+        )
+    return list(existing.get("rows", []))
+
+
+def render_table(summary: dict) -> str:
+    """The combined eval table (markdown): one row per (day, seed), then the
+    per-seed means and the overall result."""
+    version = summary["latest_strategy_version"]
+    lines = [
+        f"# Held-out eval: v0 vs {version}",
+        "",
+        "E = band-error sum over the three personas (lower is better, 0 = every persona in band). "
+        "Diff = latest - v0 (negative means the trained strategy did better).",
+        "",
+        f"| day | creator seed | v0 E | {version} E | diff | v0 in band | {version} in band | v0 give-ups | {version} give-ups |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for r in summary["rows"]:
+        lines.append(
+            f"| {r['news_date']} | {r['seed']} | {r['v0']['E']} | {r['latest']['E']} | {r['E_diff']:+d} | "
+            f"{r['v0']['in_band']}/3 | {r['latest']['in_band']}/3 | {r['v0']['give_ups']} | {r['latest']['give_ups']} |"
+        )
+    lines += ["", "| creator seed | days | mean v0 E | mean latest E | mean diff | latest better / worse / tied |",
+              "| --- | --- | --- | --- | --- | --- |"]
+    for s in summary["per_seed"]:
+        sc = s["sign_count"]
+        lines.append(
+            f"| {s['seed']} | {', '.join(s['dates'])} | {s['mean_E_v0']:.2f} | {s['mean_E_latest']:.2f} | "
+            f"{s['mean_E_diff']:+.2f} | {sc['latest_improved']} / {sc['latest_worse']} / {sc['tied']} |"
+        )
+    m = summary["mean_over_seeds"]
+    sc = summary["sign_count"]
+    lines += [
+        "",
+        f"Mean over seeds: v0 E {m['mean_E_v0']:.2f}, {version} E {m['mean_E_latest']:.2f}, "
+        f"diff {m['mean_E_diff']:+.2f}. Over all {len(summary['rows'])} (day, seed) pairs: mean diff "
+        f"{summary['mean_E_diff']:+.2f}; {version} better {sc['latest_improved']}, worse {sc['latest_worse']}, "
+        f"tied {sc['tied']}.",
+        "",
+        f"Coverage: {'complete' if summary['complete'] else 'INCOMPLETE'} -- held-out days covered: "
+        f"{', '.join(summary['dates_covered']) or 'none'}; missing (day, seed) pairs: "
+        f"{', '.join(summary['missing']) or 'none'}.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def run_eval(
     allow_not_ended: bool = False,
     strategy_dir: Path = Path("strategy"),
     seeds: int = 1,
     eval_dir: Path = EVAL_DIR,
     play_one: Callable | None = None,
+    dates: list[date] | None = None,
 ) -> dict:
-    """Paired v0-vs-latest comparison on every held-out day, for creator
-    seeds 1..`seeds`. Returns (and writes to eval_dir/eval_summary.json)
-    per-seed summaries plus the mean over seeds; `mean_E_diff` and
-    `sign_count` at the top level are over every (seed, day) pair."""
+    """Paired v0-vs-latest comparison on the requested held-out days (all of
+    them by default), for creator seeds 1..`seeds`, merged with the rows of
+    earlier eval runs into one combined summary. Returns (and writes to
+    eval_dir/eval_summary.json and eval_table.md) per-seed summaries plus
+    the mean over seeds; `mean_E_diff` and `sign_count` at the top level
+    are over every (seed, day) pair in the combined table."""
     if seeds < 1:
         raise ValueError(f"--seeds must be >= 1, got {seeds}")
-    for d in HELDOUT_DATES:
+    run_dates = _validate_dates(list(dates) if dates is not None else list(HELDOUT_DATES))
+    for d in run_dates:
         if not allow_not_ended and not ist_day_has_ended(d):
             raise ValueError(f"held-out date {d.isoformat()}'s IST day has not ended yet")
 
@@ -119,16 +197,17 @@ def run_eval(
     latest = latest_strategy(strategy_dir)
 
     eval_dir.mkdir(parents=True, exist_ok=True)
-    rows: list[dict] = []
-    per_seed: list[dict] = []
+    summary_path = eval_dir / "eval_summary.json"
+    existing_rows = _load_existing_rows(summary_path, latest.version)
+
+    new_rows: list[dict] = []
     for creator_seed in range(1, seeds + 1):
-        seed_rows = []
-        for news_date in HELDOUT_DATES:
+        for news_date in run_dates:
             v0_id = eval_puzzle_id(strategy_v0.version, creator_seed, news_date)
             latest_id = eval_puzzle_id(latest.version, creator_seed, news_date)
             _puzzle_v0, metrics_v0, errs_v0 = play_one(strategy_v0, news_date, v0_id, creator_seed, eval_dir)
             _puzzle_latest, metrics_latest, errs_latest = play_one(latest, news_date, latest_id, creator_seed, eval_dir)
-            seed_rows.append({
+            new_rows.append({
                 "seed": creator_seed,
                 "news_date": news_date.isoformat(),
                 "v0_puzzle_id": v0_id,
@@ -137,13 +216,33 @@ def run_eval(
                 "latest": _row_for(metrics_latest, errs_latest),
                 "E_diff": metrics_latest.band_error_sum - metrics_v0.band_error_sum,
             })
-        per_seed.append({"seed": creator_seed, **_summarize(seed_rows), "rows": seed_rows})
-        rows.extend(seed_rows)
 
+    replaced = {(r["seed"], r["news_date"]) for r in new_rows}
+    rows = [r for r in existing_rows if (r["seed"], r["news_date"]) not in replaced] + new_rows
+    rows.sort(key=lambda r: (r["news_date"], r["seed"]))
+
+    seed_list = sorted({r["seed"] for r in rows})
+    per_seed = []
+    for creator_seed in seed_list:
+        seed_rows = [r for r in rows if r["seed"] == creator_seed]
+        per_seed.append({
+            "seed": creator_seed,
+            "dates": [r["news_date"] for r in seed_rows],
+            **_summarize(seed_rows),
+            "rows": seed_rows,
+        })
+
+    covered = {(r["seed"], r["news_date"]) for r in rows}
+    missing = [
+        f"{d.isoformat()}/s{s}" for s in seed_list for d in HELDOUT_DATES if (s, d.isoformat()) not in covered
+    ]
     overall = _summarize(rows)
     summary = {
         "latest_strategy_version": latest.version,
-        "seeds": seeds,
+        "seeds": seed_list,
+        "dates_covered": sorted({r["news_date"] for r in rows}),
+        "complete": not missing,
+        "missing": missing,
         "per_seed": per_seed,
         "mean_over_seeds": {
             "mean_E_v0": _mean([s["mean_E_v0"] for s in per_seed]),
@@ -154,5 +253,6 @@ def run_eval(
         "mean_E_diff": overall["mean_E_diff"],
         "sign_count": overall["sign_count"],
     }
-    (eval_dir / "eval_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    (eval_dir / "eval_table.md").write_text(render_table(summary), encoding="utf-8")
     return summary

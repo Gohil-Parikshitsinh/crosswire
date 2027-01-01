@@ -4,8 +4,13 @@ Run from the repo root:
     python run.py fetch --dates 2026-12-24..2026-12-28
     python run.py smoke
     python run.py train --dates 2026-12-24..2026-12-28
-    python run.py final --dates 2026-12-30,2026-12-31,2027-01-01 --allow-heldout
-    python run.py eval
+    python run.py final --dates 2026-12-31,2027-01-01 --allow-heldout   # any subset of the held-out days
+    python run.py final --dates 2027-01-02 --allow-heldout              # ...the rest once its IST day has ended
+    python run.py eval --dates 2026-12-31,2027-01-01 --seeds 3          # merges into one combined table
+    python run.py eval --dates 2027-01-02 --seeds 3
+
+Held-out dates: 2026-12-31, 2027-01-01, 2027-01-02 (final-1..3). Spare
+(never used): 2026-12-29, 2026-12-30. Training: 2026-12-24..2026-12-28.
     python run.py replay --dates 2026-12-24..2026-12-28
 """
 from __future__ import annotations
@@ -62,9 +67,16 @@ def train(
     raise typer.Exit(code=code)
 
 
-@app.command(help="Build 3 held-out puzzles (final-1..3) from the latest trained strategy.")
+@app.command(
+    help="Build final puzzles from the latest trained strategy: final-1..3 = held-out dates "
+    "2026-12-31, 2027-01-01, 2027-01-02. Accepts any subset of them (each day only once its IST day "
+    "has ended); web/puzzles/index.json always lists every final puzzle built so far."
+)
 def final(
-    dates: str = typer.Option(..., "--dates", help="Exactly 3 dates, usually the held-out dates."),
+    dates: str = typer.Option(
+        ..., "--dates",
+        help="One or more held-out dates, e.g. '2026-12-31,2027-01-01' (then '2027-01-02' on its own later).",
+    ),
     allow_heldout: bool = typer.Option(
         False, "--allow-heldout", help="Required to use a held-out date (that is this command's normal use)."
     ),
@@ -81,13 +93,23 @@ def final(
         raise typer.Exit(code=1)
     for path in written:
         typer.echo(f"wrote {path}")
+    status = final_mod.final_status()
+    typer.echo(f"final puzzles built: {', '.join(status['built']) or 'none'}")
+    typer.echo(f"still missing: {', '.join(status['missing']) or 'none -- final-1..3 complete'}")
     raise typer.Exit(code=0)
 
 
-@app.command(help="Compare strategy v0 vs the latest trained strategy on the 3 held-out days.")
+@app.command(
+    help="Compare strategy v0 vs the latest trained strategy on held-out days (2026-12-31, 2027-01-01, "
+    "2027-01-02). Rows from separate runs are merged into one combined table (outputs/eval/eval_table.md)."
+)
 def eval(
+    dates: str = typer.Option(
+        None, "--dates",
+        help="Held-out dates to run now (default: all three), e.g. '2026-12-31,2027-01-01'; merged with earlier runs.",
+    ),
     allow_not_ended: bool = typer.Option(
-        False, "--allow-not-ended", help="Skip the check that every held-out day's IST calendar day has ended."
+        False, "--allow-not-ended", help="Skip the check that every requested day's IST calendar day has ended."
     ),
     seeds: int = typer.Option(
         1, "--seeds", min=1,
@@ -95,23 +117,17 @@ def eval(
     ),
 ) -> None:
     try:
-        summary = eval_mod.run_eval(allow_not_ended=allow_not_ended, seeds=seeds)
+        parsed = news_cli.parse_dates(dates) if dates else None
+    except ValueError as exc:
+        typer.echo(f"Invalid --dates value: {exc}", err=True)
+        raise typer.Exit(code=1)
+    try:
+        summary = eval_mod.run_eval(allow_not_ended=allow_not_ended, seeds=seeds, dates=parsed)
     except ValueError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1)
-    typer.echo(f"latest strategy: {summary['latest_strategy_version']}")
-    for seed_summary in summary["per_seed"]:
-        typer.echo(
-            f"seed {seed_summary['seed']}: mean E v0 {seed_summary['mean_E_v0']:.2f}, "
-            f"latest {seed_summary['mean_E_latest']:.2f}, diff {seed_summary['mean_E_diff']:+.2f}, "
-            f"sign count {seed_summary['sign_count']}"
-        )
-    mean = summary["mean_over_seeds"]
-    typer.echo(
-        f"mean over {summary['seeds']} seed(s): E v0 {mean['mean_E_v0']:.2f}, "
-        f"latest {mean['mean_E_latest']:.2f}, diff (latest - v0) {mean['mean_E_diff']:+.2f}"
-    )
-    typer.echo(f"sign count over all (seed, day) pairs: {summary['sign_count']}")
+    typer.echo(eval_mod.render_table(summary))
+    typer.echo("written to outputs/eval/eval_summary.json and outputs/eval/eval_table.md")
     raise typer.Exit(code=0)
 
 

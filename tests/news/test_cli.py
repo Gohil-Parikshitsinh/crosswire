@@ -68,18 +68,18 @@ def _make_corpus(day, topic_counts):
 
 def test_fetch_refuses_heldout_dates_without_flag(monkeypatch):
     monkeypatch.setenv("GUARDIAN_API_KEY", "testkey")
-    result = runner.invoke(cli.app, ["fetch", "--dates", "2026-12-30"])
+    result = runner.invoke(cli.app, ["fetch", "--dates", "2026-12-31"])
     assert result.exit_code == 1
     assert "held-out" in result.output
     assert "--allow-heldout" in result.output
-    assert "2026-12-30" in result.output
+    assert "2026-12-31" in result.output
 
 
 def test_fetch_allows_heldout_dates_with_flag(monkeypatch):
     monkeypatch.setenv("GUARDIAN_API_KEY", "testkey")
 
     good_corpus = _make_corpus(
-        date(2026, 12, 30),
+        date(2026, 12, 31),
         [("sports", "cricket", 5), ("entertainment", "film", 5), ("current_affairs", "world", 5)],
     )
 
@@ -88,18 +88,18 @@ def test_fetch_allows_heldout_dates_with_flag(monkeypatch):
 
     monkeypatch.setattr(cli.corpus, "build_day", fake_build_day)
 
-    result = runner.invoke(cli.app, ["fetch", "--dates", "2026-12-30", "--allow-heldout"])
+    result = runner.invoke(cli.app, ["fetch", "--dates", "2026-12-31", "--allow-heldout"])
     assert result.exit_code == 0
 
 
 def test_fetch_refuses_dates_whose_ist_day_has_not_ended(monkeypatch):
     monkeypatch.setenv("GUARDIAN_API_KEY", "testkey")
-    result = runner.invoke(
-        cli.app, ["fetch", "--dates", "2027-01-01", "--allow-heldout"]
-    )
+    # A far-future date, so this never turns into a past day as the
+    # calendar moves on (the guard itself is time-dependent).
+    result = runner.invoke(cli.app, ["fetch", "--dates", "2099-01-01"])
     assert result.exit_code == 1
     assert "IST day has not ended yet" in result.output
-    assert "2027-01-01" in result.output
+    assert "2099-01-01" in result.output
 
 
 def test_fetch_missing_api_key(monkeypatch):

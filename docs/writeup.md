@@ -67,7 +67,8 @@ went from 1/5 rounds to 3/5 (allocator), and headline solve rate from 62% to
 73% (title-only clues). Each fix then revealed the next bottleneck.
 
 The real test is the paired held-out eval: v0 and the final strategy on the
-same three unseen days. Run 4: {{RUN4_TABLE}}. Eval: {{EVAL_TABLE}}.
+same three unseen days (2026-12-31, 2027-01-01 and 2027-01-02, the day before
+submission; 2026-12-29/30 are unused spares). Run 4: {{RUN4_TABLE}}. Eval: {{EVAL_TABLE}}.
 Verdict: {{EVAL_VERDICT}}.
 
 ## Where the player is unlike a real person

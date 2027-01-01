@@ -33,9 +33,10 @@ flowchart LR
 
 One **training round** = one news date: create → play ×3 → metrics → update
 strategy → write a log entry and commit. `train` runs 5 rounds over
-2026-12-24..28. `final` builds 3 puzzles on the held-out dates (2026-12-30,
-2026-12-31, 2027-01-01) with the latest strategy. `eval` compares strategy v0
-with the latest strategy on those same held-out dates.
+2026-12-24..28. `final` builds 3 puzzles on the held-out dates (2026-12-31,
+2027-01-01, 2027-01-02: the last is the day before submission) with the latest
+strategy. `eval` compares strategy v0 with the latest strategy on those same
+held-out dates. 2026-12-29 and 2026-12-30 are spare days, used by neither.
 
 **Metric.** For each persona, band error = how far its solve count is from
 the 5–6 band (so 4 or 7 gives 1, 2 gives 3). **E** is the sum over the three
@@ -157,11 +158,19 @@ python run.py train --dates 2026-12-24..2026-12-28
 ```
 
 ```bash
-python run.py final --dates 2026-12-30,2026-12-31,2027-01-01 --allow-heldout
+python run.py final --dates 2026-12-31,2027-01-01 --allow-heldout
 ```
 
 ```bash
-python run.py eval
+python run.py final --dates 2027-01-02 --allow-heldout
+```
+
+```bash
+python run.py eval --dates 2026-12-31,2027-01-01 --seeds 3
+```
+
+```bash
+python run.py eval --dates 2027-01-02 --seeds 3
 ```
 
 ```bash
@@ -176,10 +185,18 @@ python run.py replay --dates 2026-12-24..2026-12-28
   and `outputs/improvement_log.{jsonl,md}`. It commits after each round.
   `--closed-book` also plays every puzzle with no news at all, to measure
   answer leakage from world knowledge (this doubles player calls).
-- `final` builds `final-1..3` on the held-out dates with the latest strategy.
-  It also writes them to `web/puzzles/`.
-- `eval` is a paired comparison of v0 and the latest strategy on the 3
-  held-out days. It refuses to run until each day has ended in IST.
+- `final` builds `final-1..3` on the held-out dates with the latest strategy
+  (final-1 = 2026-12-31, final-2 = 2027-01-01, final-3 = 2027-01-02). It
+  accepts any subset of those dates, so days can be built as each one ends
+  in IST. It also writes them to `web/puzzles/`, rebuilding
+  `web/puzzles/index.json` to list every final puzzle built so far.
+  `outputs/final/final_manifest.json` records each puzzle's strategy
+  version, and a run refuses to mix strategies across the three.
+- `eval` is a paired comparison of v0 and the latest strategy on the
+  held-out days, with creator seeds 1..N (`--seeds`, default 1). `--dates`
+  runs a subset (default: all three); each run's rows are merged with
+  earlier runs into one combined table, `outputs/eval/eval_table.md` (and
+  `eval_summary.json`). It refuses a day until that day has ended in IST.
 - `replay` checks determinism: it re-runs training from the committed LLM
   cache into `outputs/replay/` and diffs against the committed outputs.
   It needs no Gemini/Groq key, only a Guardian key to rebuild the corpus.
@@ -270,7 +287,8 @@ See [SECURITY.md](SECURITY.md). In short:
   code, so an injected instruction can't produce an answer.
 - The player never sees answers or source URLs.
 - Puzzle ids and dates are validated before they touch the filesystem.
-- There is no `eval`/`exec`/`pickle`/`subprocess`.
+- There is no `eval`/`exec`/`pickle`/`shell=True`. The only subprocess is
+  `git` (argument list, no shell) for `train`'s per-round commit.
 - The web page renders data with `textContent`, and source links must be
   http(s).
 
