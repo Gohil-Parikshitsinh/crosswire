@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-1",
+  "news_date": "2026-12-24",
+  "grid": [
+    "#AVENGERS",
+    "#L####M##",
+    "#T####I##",
+    "#RYAN#L#C",
+    "#I####Y#L",
+    "FARAGE##A",
+    "###L####U",
+    "###D####D",
+    "##DOLOSSE"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "AVENGERS",
+      "clue": "Marvel superhero team criticized for a messy post-credits scene",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Avengers: Doomsday post-credits farrago shows that Marvel is taking its fans for granted. Bad idea",
+        "url": "https://www.theguardian.com/film/2026/dec/24/avengers-doomsday-post-credits-marvel-taking-fans-granted",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "ALTRIA",
+      "clue": "US tobacco giant linked to a takeover bid for Imperial Brands",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tobacco group Imperial Brands ‘minded to recommend’ fifth takeover offer from rivals",
+        "url": "https://www.theguardian.com/business/2026/dec/24/imperial-brands-takeover-offer-altria-japanese-tobacco-ftse",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "EMILY",
+      "clue": "Parisian fantasy character who says au revoir",
+      "topic": "entertainment",
+      "source": {
+        "title": "Au revoir, Emily in Paris – the frothy fantasy so comforting it left me in the foetal position ",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/24/au-revoir-emily-in-paris-ending-comfort-tv",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "RYAN",
+      "clue": "Assistant coach who oversaw Norwich's four most recent fixtures",
+      "topic": "sports",
+      "source": {
+        "title": "Norwich appoint Tomasson until end of season after Clement’s cancer diagnosis",
+        "url": "https://www.theguardian.com/football/2026/dec/24/norwich-jon-dahl-tomasson-head-coach-philippe-clement-cancer",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "CLAUDE",
+      "clue": "Anthropic chatbot flagged alongside ChatGPT in a mental health warning",
+      "topic": "other",
+      "source": {
+        "title": "Public warning needed as vulnerable people turn to AI chatbots, says Mind",
+        "url": "https://www.theguardian.com/society/2026/dec/24/httpsviewergutoolscoukpreviewsociety2026dec24public-warning-needed-as-vulnerable-people-turn-to-ai-chatbots-says-mind",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "FARAGE",
+      "clue": "Politician facing fresh speculation about a HMRC tax investigation",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Farage says tax authorities are ‘all over’ him, prompting fresh speculation about HMRC investigation",
+        "url": "https://www.theguardian.com/politics/2026/dec/23/nigel-farage-tax-authorities-hmrc-investigation-speculation",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "ALDO",
+      "clue": "Chef who competed in the Christmas Eve games night special",
+      "topic": "entertainment",
+      "source": {
+        "title": "Christmas Eve TV: Miranda Hart’s games night is such fun",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/24/tv-tonight-celebrity-parlour-games-miranda-hart",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "DOLOSSE",
+      "clue": "Y-shaped concrete blocks protecting coastlines around the world",
+      "topic": "other",
+      "source": {
+        "title": "How curious Y-shaped dolosse protect coastlines around the world",
+        "url": "https://www.theguardian.com/news/2026/dec/24/how-curious-y-shaped-dolosse-protect-coastlines-around-the-world",
+        "published_date": "2026-12-24"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "EMILY"
+        },
+        {
+          "word": "1A",
+          "guess": "AVENGERS"
+        },
+        {
+          "word": "1D",
+          "guess": "ALTRIA"
+        },
+        {
+          "word": "5A",
+          "guess": "FARAGE"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "DOLOSSE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "EMILY"
+        },
+        {
+          "word": "1A",
+          "guess": "AVENGERS"
+        },
+        {
+          "word": "1D",
+          "guess": "ALTRIA"
+        },
+        {
+          "word": "5A",
+          "guess": "FARAGE"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "DOLOSSE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "EMILY"
+        },
+        {
+          "word": "1A",
+          "guess": "AVENGERS"
+        },
+        {
+          "word": "1D",
+          "guess": "ALTRIA"
+        },
+        {
+          "word": "5A",
+          "guess": "FARAGE"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "DOLOSSE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

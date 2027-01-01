@@ -50,7 +50,7 @@ before it is used.
 | Step | Done by | Why |
 |---|---|---|
 | Candidate answers + evidence quote | LLM (`creator_bulk`) | Needs reading comprehension |
-| Grounding: is the quote really in the article, and is the answer in the quote? | **Code** (`engine/creator/grounding.py`) | Fail-closed, so the model can't hallucinate or be prompt-injected into an answer |
+| Grounding: is the quote really in the article, is the answer a whole word of it, does the source topic match, does the source pass the breakfast filter? | **Code** (`engine/creator/grounding.py`) | Fail-closed, so the model can't hallucinate or be prompt-injected into an answer |
 | Visibility class of each answer | **Code** | Must match exactly what each persona can see |
 | Grid fill (9×9, exact composition) | **Code** (randomised restarts + beam, `engine/grid/solver.py`) | Search problem, so it is deterministic per seed |
 | Clue drafting / polishing | LLM | Writing quality |
@@ -78,7 +78,11 @@ stretch) is the main lever for steering each persona separately.
 probability per group from all rounds so far (Beta(1,1)-smoothed, pooled). It
 then tries every composition one word-move away and picks the one with the
 lowest expected E. The bounds are: each body group ≥ 1, headline 3–5,
-stretch 0–1. The reflection LLM (`prompts/loop/reflect_v1.md`) reads the
+stretch 0–1. The creator's fallbacks never break them, with one exception:
+if a body group has no candidate even after a targeted extra call, its
+floor drops to 0 for that puzzle (logged as `floor_relaxed`). If the
+creator still can't build a grid, it retries with creator seeds 2 and 3;
+after that the round is logged as `creator_failed` and training moves on. The reflection LLM (`prompts/loop/reflect_v1.md`) reads the
 play logs and diagnoses each miss (bad clue, obscure answer, or never
 reached because the persona gave up). It may change **at most one**
 clue-style knob (directness, wordplay_max, fill_in_blank_max, ...). Code
@@ -90,9 +94,13 @@ built from v0 (the baseline) instead of from the strategy that just failed.
 One bad round can't push the creator into a drift spiral.
 
 **Grounding + judge.** A word is rejected unless its evidence quote is a
-verbatim substring of the source article and the answer is a substring of
-that quote. A headline word is re-sourced to the same-day article whose
-*title* contains it. The judge (`engine/creator/judge.py`) then checks every
+verbatim substring of the source article and the answer is a **whole word**
+(or joined multi-word name) of that quote, never a fragment. A headline word
+is re-sourced to the same-day article whose *title* contains it; a
+`body_<topic>` word must come from a `<topic>` article (stretch from
+`other`). Obituaries are dropped from the news, and an article whose title,
+trail or first 100 body words mention violence or disaster can't be an
+answer's source (it stays in the personas' news). The judge (`engine/creator/judge.py`) then checks every
 word for supported, unique_fit, leaks_answer, breakfast_ok, news_specific
 and fairness. A failed word is redrafted once, then dropped and reselected.
 
@@ -205,37 +213,69 @@ python run.py replay --dates 2026-12-24..2026-12-28
 **Checking a puzzle** (official checker, standard library only):
 
 ```bash
-python tools/check_puzzle.py outputs/runs/run-3/rounds/round-5/puzzle.json
+python tools/check_puzzle.py outputs/rounds/round-5/puzzle.json
 ```
 
 `tools/check_local.py` runs the same check plus a few extra local ones. All
-15 committed training puzzles (runs 1–3) pass `check_puzzle.py`.
+23 committed training puzzles (runs 1–5) pass `check_puzzle.py`.
 
 ## Results
 
-> **Status:** training runs 1–3 are complete. Run 4 (the official run, after
-> the creator correctness fixes), the final puzzles and the held-out eval are
-> **not done yet**. Everything in `{{...}}` is a placeholder.
+> **Status:** training is complete. Run 5 is the final official run; its
+> strategy (v5) is the one `final` and `eval` use. The held-out eval and
+> final puzzles run on 2026-12-31..2027-01-02 once each IST day has ended;
+> `{{...}}` marks what is filled in then.
 
-**Training runs so far** (from `outputs/runs/run-N/improvement_log.md`):
+**Training runs** (same 5 days each; logs in `outputs/runs/run-N/` and, for
+run 5, `outputs/improvement_log.md`). S/E/C = words solved of 8 by the
+sports / entertainment / current-affairs fan; E = band error sum.
 
-| Run | Learner | E per round (R1..R5) | Mean E | Rounds with ≥2 personas in band |
-|---|---|---|---|---|
-| 1 | Reflection LLM changes every knob | 1, 1, 7, 5, 1 | 3.0 | 3/5 |
-| 2 | + allocator owns composition | 1, 12, 6, 1, 7 | 5.4 | 2/5 |
-| 3 | + title-only headline clues, allocator bounds | 2, 2, 4, 10, 1 | 3.8 | 1/5 |
-| 4 (official) | + creator correctness fixes | {{RUN4_E_PER_ROUND}} | {{RUN4_MEAN_E}} | {{RUN4_IN_BAND}} |
+| Round | Run 1 | Run 2 | Run 3 | Run 4 | **Run 5 (final)** |
+|---|---|---|---|---|---|
+| 1 (12-24) | 6/5/4, E 1 | 6/5/4, E 1 | 5/4/4, E 2 | 4/5/5, E 1 | **5/5/5, E 0** |
+| 2 (12-25) | 5/4/5, E 1 | 0/0/3, E 12 | 5/4/4, E 2 | 4/5/4, E 2 | 3/5/3, E 4 |
+| 3 (12-26) | 3/1/4, E 7 | 2/5/2, E 6 | 3/4/4, E 4 | 4/5/5, E 1 | 4/4/3, E 4 |
+| 4 (12-27) | 2/3/5, E 5 | 4/6/6, E 1 | 0/0/5, E 10 | creator_failed | **5/5/5, E 0** |
+| 5 (12-28) | 6/4/6, E 1 | 2/3/3, E 7 | 4/5/6, E 1 | creator_failed | 6/5/4, E 1 |
+| **Mean E** | 3.0 | 5.4 | 3.8 | 1.3 (3 rounds) | **1.8** |
+| Personas in band | 7/15 | 5/15 | 5/15 | 5/9 | **9/15** |
+| Headline words solved | 72% | 62% | 73% | 94% | 85% |
+| Own-topic body words solved (when reached) | 79% | 69% | 53% | 64% | 72% |
 
-The training numbers do **not** show steady improvement. Within each run, E
-swings a lot from day to day, because the news itself changes. See
-[docs/writeup.md](docs/writeup.md) for what changed between runs and why.
+What each run taught:
 
-{{RUN4_TABLE}}
+1. **Run 1: LLM-only knobs can't fix one persona.** The reflection LLM only
+   changed clue style, which moves every persona together; the
+   entertainment fan stayed below band in 4 of 5 rounds.
+2. **Run 2: the allocator over-concentrated.** Code took over the
+   composition, but kept adding headline words while their solve rate fell
+   from 72% to 62%.
+3. **Run 3: "headline" was mis-defined.** A word in *any* title counted as
+   headline even when its clue came from another article's body (solved 33%
+   vs 73% for title-sourced words). Title-only headline clues and bounds
+   fixed that, and exposed creator bugs.
+4. **Run 4: creator correctness fixes.** Whole-word answers (no `ALJAZEE`,
+   `TYRANNOS`, `BRENT`), hard composition bounds, topic-matched sources,
+   obituaries and australia-news excluded. Headline words reached 94%, but
+   with fragments gone nearly every sports name was also in a headline, and
+   rounds 4–5 were `creator_failed` (no sports body word at all).
+5. **Run 5: thin sports pool fixed.** The extra-candidate call now asks
+   each missing body group for body-only names (goalscorers, horses,
+   venues, characters...) and lists every headline word to avoid; an empty
+   body group may drop its floor (never needed); and violent/disaster
+   articles can't be answer sources. Every round produced a puzzle, with
+   two rounds at E = 0.
+
+The training curve is still noisy: E swings from 0 to 12 with the day's
+news, and all runs reuse the same 5 days. See
+[docs/writeup.md](docs/writeup.md).
 
 **Held-out evaluation: v0 vs final strategy, same 3 days, paired**
-(`outputs/eval/eval_summary.json`):
+(`outputs/eval/eval_table.md`):
 
 {{EVAL_TABLE}}
+
+{{EVAL_VERDICT}}
 
 **Final puzzles** (`outputs/final/final-{1,2,3}.json`, each with all three
 personas' play logs): {{FINAL_PUZZLES_SUMMARY}}
@@ -268,14 +308,14 @@ personas' play logs): {{FINAL_PUZZLES_SUMMARY}}
 pytest -q
 ```
 
-294 tests, all passing at the run-3 snapshot, in about 40 s. Tests never
+358 tests, all passing at the run-5 snapshot, in about 15 s. Tests never
 call a live API: every HTTP call, LLM call and sleep is mocked, and a
 60-second timeout per test catches hangs. They cover grid solving and
 numbering, clue rules, grounding (including prompt-injection cases), the
 judge, the player's give-up rule and information isolation, the allocator's
-maths and bounds, the controller's revert rule, cache robustness and
-key-leak checks. The test count may change as run-4 fixes land:
-{{TEST_COUNT_FINAL}}.
+maths and bounds, the controller's revert rule, creator seed retries and
+`creator_failed` rounds, soft floors, the breakfast source filter, held-out
+subsets for `final`/`eval`, cache robustness and key-leak checks.
 
 ## Security
 
@@ -294,19 +334,26 @@ See [SECURITY.md](SECURITY.md). In short:
 
 ## Limitations
 
-- **Small, noisy signal.** There are 5 rounds per run and one puzzle per day.
-  Day-to-day variation in the news is as big as any strategy effect, so the
-  held-out paired eval, not the training curve, is the real test.
+- **Clues still slip past the rules.** Run 5's `RASHFORD` ("Player who
+  helped sink Nottingham Forest...") is the vague kind of clue the prompt
+  forbids, and the judge passed it. `PUTIN` (a Ukraine-truce story) and
+  `SOLAIA` (a wine heist) got past the breakfast rules: the code filter is a
+  word list, and the judge is an LLM.
+- **Day-to-day noise.** 5 rounds per run, one puzzle per day, and E swings
+  0–12 with the news, so the held-out paired eval, not the training curve,
+  is the real test.
+- **Player triage is only weakly persona-specific.** The three personas
+  often attempt words in the same order (identical in run 5 round 1), so
+  the order reflects each fan's interests only weakly.
 - **Same model family** for creator and player (see above).
 - **The player is not a person.** It reads only allowed articles but
   remembers them perfectly. Headline/body visibility is all-or-nothing. See
   the write-up.
-- **Training puzzles have known creator bugs**, fixed before run 4. Examples:
-  the truncated answer `ALJAZEE` (run 3, round 3), and realized compositions
-  falling outside the allocator's bounds when the fallback ladder kicked in.
-- Free-tier quotas: a provider outage or 429 can force a round onto the
-  no-LLM fallback path. Run 3 round 2 is an example, and it is logged as
-  `fallback`.
+- **Earlier runs keep their bugs.** Runs 1–3 contain creator bugs fixed
+  later (fragments like `ALJAZEE`, out-of-bounds fallbacks, obituary
+  sources); they are kept unchanged as the record of what was learned.
+- **Free-tier quotas.** A provider outage or 429 can force a round onto the
+  no-LLM fallback path (run 3 round 2, logged as `fallback`).
 
 ## Licence and data
 

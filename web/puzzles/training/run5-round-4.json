@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-4",
+  "news_date": "2026-12-27",
+  "grid": [
+    "LARRY###M",
+    "#X######U",
+    "#EUROSTAR",
+    "#L###I##P",
+    "##B##E##H",
+    "##L##M##Y",
+    "PREMIER##",
+    "##A##N###",
+    "DOKU#S###"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "LARRY",
+      "clue": "TV writer and performer behind The Pursuit of Unhappiness",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘The ick to end all icks!’ It’s the TV letdowns of the year",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/27/tv-letdowns-flops-2026",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "AXEL",
+      "clue": "Pet dog planned to join Downing Street",
+      "topic": "other",
+      "source": {
+        "title": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
+        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/27/larry-cat-andy-burnham-no-10",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "MURPHY",
+      "clue": "Newcastle winger who chipped Donnarumma to equalise",
+      "topic": "sports",
+      "source": {
+        "title": "Doku earns Manchester City win at Newcastle after another Donnarumma howler",
+        "url": "https://www.theguardian.com/football/2026/dec/26/newcastle-manchester-city-premier-league-match-report",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "EUROSTAR",
+      "clue": "Train operator planning a partnership with Virgin",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Fast track: Eurostar gears up for new future with rival Virgin",
+        "url": "https://www.theguardian.com/business/2026/dec/27/eurostar-virgin-share-london-depot",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "SIEMENS",
+      "clue": "German manufacturer chosen to expand the train fleet",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Fast track: Eurostar gears up for new future with rival Virgin",
+        "url": "https://www.theguardian.com/business/2026/dec/27/eurostar-virgin-share-london-depot",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "BLEAK",
+      "clue": "Dickens novel featured in an anniversary exhibition (5)",
+      "topic": "entertainment",
+      "source": {
+        "title": "Charles Dickens’ Bleak House decoded in new exhibition to mark 175th anniversary",
+        "url": "https://www.theguardian.com/artanddesign/2026/dec/27/charles-dickens-bleak-house-exhibition-175th-anniversary",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "PREMIER",
+      "clue": "English football division where Pep Guardiola manages a revolution",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League is tighter than ever but Guardiola’s perpetual revolution is missed",
+        "url": "https://www.theguardian.com/football/2026/dec/26/premier-league-tighter-than-ever-pep-guardiola-football",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "DOKU",
+      "clue": "City player who secured a win at Newcastle",
+      "topic": "sports",
+      "source": {
+        "title": "Doku earns Manchester City win at Newcastle after another Donnarumma howler",
+        "url": "https://www.theguardian.com/football/2026/dec/26/newcastle-manchester-city-premier-league-match-report",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "DOKU"
+        },
+        {
+          "word": "6D",
+          "guess": "BLEAK"
+        },
+        {
+          "word": "7A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "MURPHY"
+        },
+        {
+          "word": "4A",
+          "guess": "EUROSTAR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "DOKU"
+        },
+        {
+          "word": "6D",
+          "guess": "BLEAK"
+        },
+        {
+          "word": "7A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "LARRY"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "EUROSTAR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "DOKU"
+        },
+        {
+          "word": "6D",
+          "guess": "BLEAK"
+        },
+        {
+          "word": "7A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "5D",
+          "guess": "SIEMENS"
+        },
+        {
+          "word": "4A",
+          "guess": "EUROSTAR"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

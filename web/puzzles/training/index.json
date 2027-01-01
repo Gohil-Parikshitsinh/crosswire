@@ -1,37 +1,37 @@
 [
   {
-    "file": "training/run3-round-1.json",
+    "file": "training/run5-round-1.json",
     "puzzle_id": "round-1",
     "news_date": "2026-12-24",
-    "group": "Training run 3",
-    "label": "Round 1 · 2026-12-24 · AI players solved 5 (sports) / 4 (ent.) / 4 (CA) of 8"
+    "group": "Training run 5 (final)",
+    "label": "Round 1 · 2026-12-24 · AI players solved 5 (sports) / 5 (ent.) / 5 (CA) of 8"
   },
   {
-    "file": "training/run3-round-2.json",
+    "file": "training/run5-round-2.json",
     "puzzle_id": "round-2",
     "news_date": "2026-12-25",
-    "group": "Training run 3",
-    "label": "Round 2 · 2026-12-25 · AI players solved 5 (sports) / 4 (ent.) / 4 (CA) of 8"
+    "group": "Training run 5 (final)",
+    "label": "Round 2 · 2026-12-25 · AI players solved 3 (sports) / 5 (ent.) / 3 (CA) of 8"
   },
   {
-    "file": "training/run3-round-3.json",
+    "file": "training/run5-round-3.json",
     "puzzle_id": "round-3",
     "news_date": "2026-12-26",
-    "group": "Training run 3",
-    "label": "Round 3 · 2026-12-26 · AI players solved 3 (sports) / 4 (ent.) / 4 (CA) of 8"
+    "group": "Training run 5 (final)",
+    "label": "Round 3 · 2026-12-26 · AI players solved 4 (sports) / 4 (ent.) / 3 (CA) of 8"
   },
   {
-    "file": "training/run3-round-4.json",
+    "file": "training/run5-round-4.json",
     "puzzle_id": "round-4",
     "news_date": "2026-12-27",
-    "group": "Training run 3",
-    "label": "Round 4 · 2026-12-27 · AI players solved 0 (sports) / 0 (ent.) / 5 (CA) of 8"
+    "group": "Training run 5 (final)",
+    "label": "Round 4 · 2026-12-27 · AI players solved 5 (sports) / 5 (ent.) / 5 (CA) of 8"
   },
   {
-    "file": "training/run3-round-5.json",
+    "file": "training/run5-round-5.json",
     "puzzle_id": "round-5",
     "news_date": "2026-12-28",
-    "group": "Training run 3",
-    "label": "Round 5 · 2026-12-28 · AI players solved 4 (sports) / 5 (ent.) / 6 (CA) of 8"
+    "group": "Training run 5 (final)",
+    "label": "Round 5 · 2026-12-28 · AI players solved 6 (sports) / 5 (ent.) / 4 (CA) of 8"
   }
 ]
