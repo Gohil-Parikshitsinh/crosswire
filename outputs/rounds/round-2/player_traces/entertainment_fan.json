@@ -1,0 +1,171 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "round-2",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "d2fc4fb11fac1843c14bbea6083257757433b6670bacb326af0f2efe1ccf3c2b",
+  "context_token_estimate": 8407,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "1D": 0,
+    "2D": 0,
+    "3D": 0,
+    "4A": 0,
+    "5D": 0,
+    "6A": 0,
+    "7A": 0
+  },
+  "order": [
+    "1A",
+    "1D",
+    "4A",
+    "5D",
+    "6A",
+    "3D",
+    "7A",
+    "2D"
+  ],
+  "attempts": [
+    {
+      "word": "1A",
+      "clue": "President who claimed no truce requests came from Ukraine",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "PUTIN",
+          "evidence_quote": "Ukraine war briefing: Christmas ceasefire a ‘breath of fresh air’ say soldiers on the frontline",
+          "normalized": "PUTIN"
+        }
+      ],
+      "rejections": [],
+      "guess": "PUTIN",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Rare albino bear seen surviving to maturity in China",
+      "pattern": "Length 5. Pattern: P _ _ _ _ . Known: letter 1 = P",
+      "candidates_tried": [
+        {
+          "answer": "PANDA",
+          "evidence_quote": "Rare all-white giant panda in China makes ‘amazing’ survival into adulthood",
+          "normalized": "PANDA"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "PANDA",
+          "reason": "ungrounded"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "English football club whose recent recruits are playing well",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Musical artist featured on Strictly Come Dancing's holiday playlist",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "BJÖRK",
+          "evidence_quote": "There’s no Mariah Carey on the playlist but we will hear blasts of Michael Bublé, Stevie Wonder, Shakin’ Stevens, Björk and Kylie.",
+          "normalized": "BJORK"
+        }
+      ],
+      "rejections": [],
+      "guess": "BJORK",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Hit drama series cited as a comparison for binge-worthy TV",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ R _ _ . Known: letter 6 = R",
+      "candidates_tried": [
+        {
+          "answer": "EUPHORIA",
+          "evidence_quote": "It has been compared to everything from Cruel Intentions to Euphoria, Spring Breakers to Yellowjackets ...",
+          "normalized": "EUPHORIA"
+        }
+      ],
+      "rejections": [],
+      "guess": "EUPHORIA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Official reportedly backing Defense Department aid for ICE removals",
+      "pattern": "Length 7. Pattern: _ _ _ _ E _ _ . Known: letter 5 = E",
+      "candidates_tried": [
+        {
+          "answer": "HEGSETH",
+          "evidence_quote": "Hegseth reportedly approves Pentagon support for ICE deportation flights",
+          "normalized": "HEGSETH"
+        }
+      ],
+      "rejections": [],
+      "guess": "HEGSETH",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Northern rugby team whose coach is happy with their fightback",
+      "pattern": "Length 6. Pattern: _ H _ _ _ _ . Known: letter 2 = H",
+      "candidates_tried": [
+        {
+          "answer": "SHARKS",
+          "evidence_quote": "‘We don’t mind being underdogs up north’: Alex Sanderson smiling again as Sale Sharks bite back",
+          "normalized": "SHARKS"
+        }
+      ],
+      "rejections": [],
+      "guess": "SHARKS",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Region where holiday swims were cut over RNLI safety rules",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ A _ _ . Known: letter 6 = A",
+      "candidates_tried": [
+        {
+          "answer": "BRITAIN",
+          "evidence_quote": "Several UK festive swims cancelled over new water safety guidelines",
+          "normalized": "BRITAIN"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "BRITAIN",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    }
+  ]
+}

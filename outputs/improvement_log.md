@@ -5,6 +5,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | round | date | sports | ent | ca | E | in band | composition (target -> realized) | path | what changed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-24 | 5 | 5 | 5 | 0 | 3/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} |
+| 2 | 2026-12-25 | 3 | 5 | 3 | 4 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 2, 'body_entertainment': 2, 'body_sports': 1, 'headline': 3, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
 
 ## Per-round notes
 
@@ -14,3 +15,15 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 - reflection diagnosis: Round 1 achieved band_error_sum=0 with all three personas solving 5 of 8 words and no early give-ups (never_reached_by is empty for all words). All 4 headline words (1A, 2D, 5A, 7A) and 1D (body_current_affairs) were solved by all three personas, while 4D (stretch) was missed by all as expected. Unexpectedly, 3A (body_sports) was missed even by sports_fan and 6D (body_entertainment) was missed even by entertainment_fan, likely due to overly difficult clues or obscure answers for those two body entries; however, because everyone hit the 5-6 solve target and the allocator keeps composition unchanged, no knob change is needed yet.
   - knob `composition.move` (allocator) -> `None`: applied -- model-based allocation from pooled per-group solve-rate history
 - lessons added: ['Round 1 (3A, 6D): body_sports and body_entertainment clues/answers can still miss their own topic fans, so monitor whether this recurs before raising directness.', 'Round 1 (1D): body_current_affairs answers can be accessible enough for all personas to solve, helping keep everyone in the 5-6 band.']
+- next round outcome: {'band_error_sum': 4, 'improved': False, 'personas_in_band': 1, 'round': 2, 'signed_bias': -1.8333333333333335}
+
+### Round 2 (2026-12-25)
+- strategy: v1 -> v2
+- creator succeeded with seed 2 after: seed 1: could not assemble a valid 8-word grid within the composition bounds (target {'headline': 4, 'body_sports': 1, 'body_entertainment': 1, 'body_current_affairs': 1, 'stretch': 1}, pool by group {'headline': 2, 'body_sports': 3, 'body_entertainment': 3, 'body_current_affairs': 2, 'stretch': 2}, bounds {'headline': (3, 5), 'body_sports': (1, 8), 'body_entertainment': (1, 8), 'body_current_affairs': (1, 8), 'stretch': (0, 1)})
+- reverted base to v0 (this round's E=4 >= best prior E=0 + 2)
+- allocator: composition {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}, expected_solves {'current_affairs_fan': 4.938888888888889, 'entertainment_fan': 5.338888888888889, 'sports_fan': 4.988888888888889} (moved stretch -> headline, expected E 0.07, was 1.07)
+- reflection diagnosis: Round 2 had band_error_sum=4 (sports_fan=3, entertainment_fan=5, current_affairs_fan=3) largely because 1D (headline/current_affairs) was missed by all three personas and 1A (body_current_affairs) was missed by current_affairs_fan despite all eight words being attempted (sports_fan gave up on its final streak of 6A, 5D, 2D after missing 1A and 1D earlier). With the allocator shifting next round to 5 headlines and predicting 4.99, 5.34, and 4.94 solves, clue clarity is slightly too low to keep sports_fan and current_affairs_fan reliably in the 5-6 band.
+  - knob `composition.move` (allocator) -> `{'from': 'stretch', 'to': 'headline'}`: applied -- model-based allocation from pooled per-group solve-rate history
+  - knob `clues.directness` (llm) -> `5`: applied -- 1D (headline) was missed by all three personas and 1A (body_current_affairs) was missed by current_affairs_fan, indicating clues need maximum directness.
+- lessons added: ['Round 2 (1D): headline answers can still be missed by all three personas when the clue is not direct enough.', 'Round 2 (1A): body_current_affairs answers can miss current_affairs_fan while being solved by another fan, contributing to under-solving.']
+- lessons removed: ['Round 1 (3A, 6D): body_sports and body_entertainment clues/answers can still miss their own topic fans, so monitor whether this recurs before raising directness.']

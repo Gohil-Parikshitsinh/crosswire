@@ -1,0 +1,172 @@
+{
+  "words": [
+    {
+      "word_id": "1A",
+      "answer": "PUTIN",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "President who claimed no truce requests came from Ukraine",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "1D",
+      "answer": "PANDA",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Rare albino bear seen surviving to maturity in China",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "CORNWALL",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Region where holiday swims were cut over RNLI safety rules",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3D",
+      "answer": "HEGSETH",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Official reportedly backing Defense Department aid for ICE removals",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4A",
+      "answer": "LEEDS",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "English football club whose recent recruits are playing well",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5D",
+      "answer": "BJORK",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "Musical artist featured on Strictly Come Dancing's holiday playlist",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6A",
+      "answer": "EUPHORIA",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "Hit drama series cited as a comparison for binge-worthy TV",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "SHARKS",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Northern rugby team whose coach is happy with their fightback",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    }
+  ],
+  "personas": {
+    "sports_fan": {
+      "persona": "sports_fan",
+      "gave_up": true,
+      "give_up_streak_words": [
+        "6A",
+        "5D",
+        "2D"
+      ],
+      "give_up_streak_groups": [
+        "body_current_affairs",
+        "body_entertainment"
+      ],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment",
+        "headline"
+      ]
+    },
+    "entertainment_fan": {
+      "persona": "entertainment_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "current_affairs_fan": {
+      "persona": "current_affairs_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment",
+        "body_sports",
+        "headline"
+      ]
+    }
+  }
+}

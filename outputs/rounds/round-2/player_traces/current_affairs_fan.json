@@ -1,0 +1,148 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-2",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "4faa077875572581f5746724697612d03d72964353017ff93770fbd0962104bc",
+  "context_token_estimate": 17180,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "1D": 0,
+    "2D": 0,
+    "3D": 0,
+    "4A": 0,
+    "5D": 0,
+    "6A": 0,
+    "7A": 0
+  },
+  "order": [
+    "1A",
+    "1D",
+    "4A",
+    "5D",
+    "7A",
+    "3D",
+    "6A",
+    "2D"
+  ],
+  "attempts": [
+    {
+      "word": "1A",
+      "clue": "President who claimed no truce requests came from Ukraine",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "PUTIN",
+          "evidence_quote": "while president Vladimir Putin said Russia had received \"no other\" requests related to its truces with Ukraine over Christmas and the New Year.",
+          "normalized": "PUTIN"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "PUTIN",
+          "reason": "ungrounded"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Rare albino bear seen surviving to maturity in China",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "English football club whose recent recruits are playing well",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Musical artist featured on Strictly Come Dancing's holiday playlist",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 4,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Northern rugby team whose coach is happy with their fightback",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "SHARKS",
+          "evidence_quote": "‘We don’t mind being underdogs up north’: Alex Sanderson smiling again as Sale Sharks bite back",
+          "normalized": "SHARKS"
+        }
+      ],
+      "rejections": [],
+      "guess": "SHARKS",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Official reportedly backing Defense Department aid for ICE removals",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ H . Known: letter 7 = H",
+      "candidates_tried": [
+        {
+          "answer": "HEGSETH",
+          "evidence_quote": "Pete Hegseth, the US defense secretary, has approved Pentagon support of US Immigration and Customs Enforcement (ICE) deportation flights from the US next year, according to reports on Thursday.",
+          "normalized": "HEGSETH"
+        }
+      ],
+      "rejections": [],
+      "guess": "HEGSETH",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Hit drama series cited as a comparison for binge-worthy TV",
+      "pattern": "Length 8. Pattern: E _ _ _ _ _ _ _ . Known: letter 1 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Region where holiday swims were cut over RNLI safety rules",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "CORNWALL",
+          "evidence_quote": "Swims in Carmarthenshire, Cornwall and Cumbria have all referenced “recent changes” to RNLI guidance on organised events as a reason for their cancellation.",
+          "normalized": "CORNWALL"
+        }
+      ],
+      "rejections": [],
+      "guess": "CORNWALL",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}
