@@ -1,42 +1,11 @@
 {
   "words": [
     {
-      "word_id": "1D",
-      "answer": "CLADACH",
-      "group": "body_entertainment",
-      "topic": "entertainment",
-      "clue": "Tenth-ranked 2026 folk record by Peaks (Scottish Gaelic term for a shoreline)",
-      "solved_by": [],
-      "missed_by": [
-        "sports_fan",
-        "entertainment_fan",
-        "current_affairs_fan"
-      ],
-      "never_reached_by": [],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "2A",
-      "answer": "SORATA",
-      "group": "body_current_affairs",
-      "topic": "current_affairs",
-      "clue": "Bolivian town located 92 miles north of La Paz (geography)",
-      "solved_by": [
-        "current_affairs_fan"
-      ],
-      "missed_by": [
-        "sports_fan",
-        "entertainment_fan"
-      ],
-      "never_reached_by": [],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "3D",
-      "answer": "THORNS",
+      "word_id": "1A",
+      "answer": "AVENGERS",
       "group": "headline",
-      "topic": "sports",
-      "clue": "NWSL team departing Sophia Wilson after seven seasons (soccer)",
+      "topic": "entertainment",
+      "clue": "Marvel superhero team criticized for a messy post-credits scene",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -47,11 +16,41 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "4A",
-      "answer": "AMAD",
+      "word_id": "1D",
+      "answer": "ALTRIA",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "US tobacco giant linked to a takeover bid for Imperial Brands",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "EMILY",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "Parisian fantasy character who says au revoir",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3A",
+      "answer": "RYAN",
       "group": "body_sports",
       "topic": "sports",
-      "clue": "Runner-up for a 2026 Premier League supersub award",
+      "clue": "Assistant coach who oversaw Norwich's four most recent fixtures",
       "solved_by": [],
       "missed_by": [
         "sports_fan",
@@ -62,11 +61,26 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "5D",
-      "answer": "DOLOSSE",
-      "group": "headline",
+      "word_id": "4D",
+      "answer": "CLAUDE",
+      "group": "stretch",
       "topic": "other",
-      "clue": "Y-shaped concrete blocks used as coastal defenses (coastal protection)",
+      "clue": "Anthropic chatbot flagged alongside ChatGPT in a mental health warning",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5A",
+      "answer": "FARAGE",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Politician facing fresh speculation about a HMRC tax investigation",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -78,30 +92,13 @@
     },
     {
       "word_id": "6D",
-      "answer": "FARAGE",
-      "group": "headline",
-      "topic": "current_affairs",
-      "clue": "Political leader receiving state-funded armed protection (surname)",
-      "solved_by": [
+      "answer": "ALDO",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "Chef who competed in the Christmas Eve games night special",
+      "solved_by": [],
+      "missed_by": [
         "sports_fan",
-        "entertainment_fan"
-      ],
-      "missed_by": [
-        "current_affairs_fan"
-      ],
-      "never_reached_by": [],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "7A",
-      "answer": "GLASNER",
-      "group": "body_sports",
-      "topic": "sports",
-      "clue": "Crystal Palace manager suggested as a potential Manchester United recruit",
-      "solved_by": [
-        "sports_fan"
-      ],
-      "missed_by": [
         "entertainment_fan",
         "current_affairs_fan"
       ],
@@ -109,11 +106,11 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "8A",
-      "answer": "IMPERIAL",
+      "word_id": "7A",
+      "answer": "DOLOSSE",
       "group": "headline",
-      "topic": "current_affairs",
-      "clue": "Tobacco firm considering the fifth bid received from competitors (headline)",
+      "topic": "other",
+      "clue": "Y-shaped concrete blocks protecting coastlines around the world",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -131,9 +128,9 @@
       "give_up_streak_words": [],
       "give_up_streak_groups": [],
       "missed_groups": [
-        "body_current_affairs",
         "body_entertainment",
-        "body_sports"
+        "body_sports",
+        "stretch"
       ]
     },
     "entertainment_fan": {
@@ -142,9 +139,9 @@
       "give_up_streak_words": [],
       "give_up_streak_groups": [],
       "missed_groups": [
-        "body_current_affairs",
         "body_entertainment",
-        "body_sports"
+        "body_sports",
+        "stretch"
       ]
     },
     "current_affairs_fan": {
@@ -155,7 +152,7 @@
       "missed_groups": [
         "body_entertainment",
         "body_sports",
-        "headline"
+        "stretch"
       ]
     }
   }

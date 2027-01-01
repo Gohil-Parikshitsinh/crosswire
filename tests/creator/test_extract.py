@@ -7,6 +7,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+from conftest import NEWS_DATE, make_article
+
 from engine.creator.extract import (
     RawCandidate,
     extract_candidates,
@@ -127,3 +129,38 @@ def test_render_corpus_handles_zero_visible_body_words(synthetic_corpus):
     # every article's own body text is truncated away entirely
     for article in synthetic_corpus.articles:
         assert article.body not in text
+
+
+def test_targeted_call_names_each_missing_groups_body_sources_and_the_headline_words_to_avoid(
+    synthetic_corpus, strategy
+):
+    from engine.creator.extract import headline_words
+
+    llm = StaticLLM({"candidates": []})
+    extract_targeted_candidates(
+        synthetic_corpus, strategy, ["body_sports", "body_entertainment"], llm=llm, seed=0, prompt_version="v1"
+    )
+    user = llm.calls[-1]["user"]
+    assert "- body_sports: Names or terms from the BODY of topic=sports articles" in user
+    assert "goalscorers" in user and "horses" in user and "venues" in user
+    assert "- body_entertainment: Names or terms from the BODY of topic=entertainment articles" in user
+    assert "characters" in user
+    assert "body_current_affairs: Names" not in user  # only the missing groups
+    words = headline_words(synthetic_corpus, strategy.answers.min_len, strategy.answers.max_len)
+    assert "WICKET" in words and "SINGER" in words and "MEDAL" not in words
+    assert ", ".join(words) in user
+
+
+def test_headline_words_include_joined_multi_word_names():
+    from datetime import datetime, timezone
+
+    from engine.creator.extract import headline_words
+    from engine.news.models import DayCorpus
+
+    corpus = DayCorpus(
+        date=NEWS_DATE, fetched_at=datetime.now(timezone.utc), corpus_sha256="0" * 64,
+        articles=[make_article("ca-9", "Pakistan bans Al Jazeera", "Body.", "current_affairs")],
+    )
+    words = headline_words(corpus, 4, 9)
+    assert "ALJAZEERA" in words and "JAZEERA" in words and "PAKISTAN" in words
+    assert "AL" not in words  # shorter than min_len

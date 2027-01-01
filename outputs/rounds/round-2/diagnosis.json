@@ -2,10 +2,26 @@
   "words": [
     {
       "word_id": "1A",
-      "answer": "BUMBA",
+      "answer": "PUTIN",
       "group": "body_current_affairs",
       "topic": "current_affairs",
-      "clue": "Part of the name of a Bowie-themed Brazilian carnival bloc",
+      "clue": "President who claimed no truce requests came from Ukraine",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "1D",
+      "answer": "PANDA",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Rare albino bear seen surviving to maturity in China",
       "solved_by": [],
       "missed_by": [
         "sports_fan",
@@ -17,40 +33,26 @@
     },
     {
       "word_id": "2D",
-      "answer": "MONA",
-      "group": "body_entertainment",
-      "topic": "other",
-      "clue": "Sister accused of talking to plants in a personal story about a music box",
-      "solved_by": [],
+      "answer": "CORNWALL",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Region where holiday swims were cut over RNLI safety rules",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
       "missed_by": [
         "sports_fan",
-        "entertainment_fan",
-        "current_affairs_fan"
+        "entertainment_fan"
       ],
       "never_reached_by": [],
       "closed_book_solved_by": []
     },
     {
       "word_id": "3D",
-      "answer": "DRONES",
-      "group": "headline",
-      "topic": "current_affairs",
-      "clue": "Floating devices using ultraviolet light to remove lake algae",
-      "solved_by": [
-        "sports_fan",
-        "entertainment_fan",
-        "current_affairs_fan"
-      ],
-      "missed_by": [],
-      "never_reached_by": [],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "4D",
       "answer": "HEGSETH",
       "group": "headline",
       "topic": "current_affairs",
-      "clue": "Official who reportedly authorized military aid for immigration enforcement air travel",
+      "clue": "Official reportedly backing Defense Department aid for ICE removals",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -61,26 +63,11 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "5A",
-      "answer": "CLARE",
-      "group": "headline",
-      "topic": "entertainment",
-      "clue": "Presenter named the new face of Desert Island Discs",
-      "solved_by": [
-        "sports_fan",
-        "entertainment_fan",
-        "current_affairs_fan"
-      ],
-      "missed_by": [],
-      "never_reached_by": [],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "6D",
-      "answer": "STAYUP",
+      "word_id": "4A",
+      "answer": "LEEDS",
       "group": "body_sports",
       "topic": "sports",
-      "clue": "What Manchester United aim to do to avoid relegation from the top division",
+      "clue": "English football club whose recent recruits are playing well",
       "solved_by": [
         "sports_fan"
       ],
@@ -92,26 +79,43 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "7A",
-      "answer": "ZELENSKY",
-      "group": "headline",
-      "topic": "current_affairs",
-      "clue": "Leader who advocated extending the halt to fighting between Russia and Ukraine",
-      "solved_by": [],
+      "word_id": "5D",
+      "answer": "BJORK",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "Musical artist featured on Strictly Come Dancing's holiday playlist",
+      "solved_by": [
+        "entertainment_fan"
+      ],
       "missed_by": [
         "sports_fan",
-        "entertainment_fan",
         "current_affairs_fan"
       ],
       "never_reached_by": [],
       "closed_book_solved_by": []
     },
     {
-      "word_id": "8A",
-      "answer": "WHAM",
-      "group": "headline",
+      "word_id": "6A",
+      "answer": "EUPHORIA",
+      "group": "body_entertainment",
       "topic": "entertainment",
-      "clue": "Band whose hit topped the holiday charts for the third time",
+      "clue": "Hit drama series cited as a comparison for binge-worthy TV",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "SHARKS",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Northern rugby team whose coach is happy with their fightback",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -125,9 +129,16 @@
   "personas": {
     "sports_fan": {
       "persona": "sports_fan",
-      "gave_up": false,
-      "give_up_streak_words": [],
-      "give_up_streak_groups": [],
+      "gave_up": true,
+      "give_up_streak_words": [
+        "6A",
+        "5D",
+        "2D"
+      ],
+      "give_up_streak_groups": [
+        "body_current_affairs",
+        "body_entertainment"
+      ],
       "missed_groups": [
         "body_current_affairs",
         "body_entertainment",
@@ -141,7 +152,6 @@
       "give_up_streak_groups": [],
       "missed_groups": [
         "body_current_affairs",
-        "body_entertainment",
         "body_sports",
         "headline"
       ]

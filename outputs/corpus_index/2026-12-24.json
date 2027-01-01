@@ -1,17 +1,8 @@
 {
   "date": "2026-12-24",
-  "corpus_sha256": "9b5c48a3d73fd8573af588eb1b6aecd82e91a35b6bf88409b49a95f7d18920f6",
-  "fetched_at": "2026-12-31T14:25:34.225817+00:00",
+  "corpus_sha256": "700adb39acbf1f2b72168214b521d0b873ecb9139a34a0d9cf04e7647531e280",
+  "fetched_at": "2027-01-01T10:14:59.390005+00:00",
   "articles": [
-    {
-      "id": "artanddesign/2026/dec/24/david-firmstone-obituary",
-      "title": "David Firmstone obituary",
-      "url": "https://www.theguardian.com/artanddesign/2026/dec/24/david-firmstone-obituary",
-      "date": "2026-12-24",
-      "topic": "entertainment",
-      "subtopic": "other_ent",
-      "word_count": 412
-    },
     {
       "id": "artanddesign/2026/dec/24/the-best-art-photography-and-architecture-of-2026",
       "title": "The best art, photography and architecture of 2026 – from the Bayeux tapestry to Tracey Emin laid bare",
@@ -20,78 +11,6 @@
       "topic": "entertainment",
       "subtopic": "other_ent",
       "word_count": 2772
-    },
-    {
-      "id": "australia-news/2026/dec/24/anthony-albanese-and-angus-taylor-acknowledge-cost-of-living-pressures-in-christmas-messages",
-      "title": "Anthony Albanese and Angus Taylor acknowledge cost-of-living pressures in Christmas messages",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/24/anthony-albanese-and-angus-taylor-acknowledge-cost-of-living-pressures-in-christmas-messages",
-      "date": "2026-12-24",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 450
-    },
-    {
-      "id": "australia-news/2026/dec/24/australia-christmas-day-weather-forecast-sydney-storms-tasmania-bushfire",
-      "title": "Storms, rain and hazardous surf expected for Christmas Day in south-east Australia",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/24/australia-christmas-day-weather-forecast-sydney-storms-tasmania-bushfire",
-      "date": "2026-12-24",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 741
-    },
-    {
-      "id": "australia-news/2026/dec/24/covid-christmas-new-variant-pj21-australia-ntwnfb",
-      "title": "Covid cases surge in lead-up to Christmas as new variant spreads in Australia",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/24/covid-christmas-new-variant-pj21-australia-ntwnfb",
-      "date": "2026-12-24",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 420
-    },
-    {
-      "id": "australia-news/2026/dec/24/three-bodies-found-in-search-for-missing-boat-carrying-children-off-tasmanias-east-coast",
-      "title": "Bodies of three children found in search for missing boat off Tasmania’s east coast",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/24/three-bodies-found-in-search-for-missing-boat-carrying-children-off-tasmanias-east-coast",
-      "date": "2026-12-24",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 338
-    },
-    {
-      "id": "australia-news/2026/dec/24/two-indigenous-people-died-in-custody-on-same-day-western-australia-ntwnfb",
-      "title": "Two Indigenous people die in custody on the same day in Western Australia",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/24/two-indigenous-people-died-in-custody-on-same-day-western-australia-ntwnfb",
-      "date": "2026-12-24",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 734
-    },
-    {
-      "id": "australia-news/2026/dec/24/victoria-coalition-ditch-gas-appliance-ban-politics-analysis",
-      "title": "Victoria’s Coalition is ditching the ban on gas appliances. But that won’t fix the state’s looming energy problem",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/24/victoria-coalition-ditch-gas-appliance-ban-politics-analysis",
-      "date": "2026-12-24",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 869
-    },
-    {
-      "id": "australia-news/2026/dec/24/victorian-politics-coalition-one-nation-pass-adult-time-bill-ntwnfb",
-      "title": "Victorian Coalition fury as One Nation joins with Greens and Labor to thwart bid to rush new bail laws ",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/24/victorian-politics-coalition-one-nation-pass-adult-time-bill-ntwnfb",
-      "date": "2026-12-24",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 966
-    },
-    {
-      "id": "books/2026/dec/24/olivia-byard-obituary",
-      "title": "Olivia Byard obituary",
-      "url": "https://www.theguardian.com/books/2026/dec/24/olivia-byard-obituary",
-      "date": "2026-12-24",
-      "topic": "other",
-      "subtopic": "books",
-      "word_count": 411
     },
     {
       "id": "books/2026/dec/24/the-adventures-of-cliff-booth-by-quentin-tarantino-review-spot-the-differences-from-the-film",
@@ -272,15 +191,6 @@
       "topic": "entertainment",
       "subtopic": "film",
       "word_count": 371
-    },
-    {
-      "id": "film/2026/dec/24/marta-meszaros-obituary",
-      "title": "Márta Mészáros obituary",
-      "url": "https://www.theguardian.com/film/2026/dec/24/marta-meszaros-obituary",
-      "date": "2026-12-24",
-      "topic": "entertainment",
-      "subtopic": "film",
-      "word_count": 1074
     },
     {
       "id": "film/2026/dec/24/shah-rukh-khan-mania-king-bollywood-movie-india",

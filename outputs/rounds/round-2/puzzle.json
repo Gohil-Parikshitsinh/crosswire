@@ -2,108 +2,24 @@
   "puzzle_id": "round-2",
   "news_date": "2026-12-25",
   "grid": [
-    "BUMBA####",
-    "##O###D##",
-    "##N#H#R##",
-    "CLARE#O#S",
-    "####G#N#T",
-    "####S#E#A",
-    "#ZELENSKY",
-    "####T###U",
-    "###WHAM#P"
+    "###PUTIN#",
+    "###A####C",
+    "#H#N####O",
+    "LEEDS#B#R",
+    "#G#A##J#N",
+    "#S####O#W",
+    "#EUPHORIA",
+    "#T####K#L",
+    "SHARKS##L"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 1,
-      "answer": "BUMBA",
-      "clue": "Part of the name of a Bowie-themed Brazilian carnival bloc",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Queen, Bowie and the Beatles: British invasion sweeps Brazil’s carnival groups",
-        "url": "https://www.theguardian.com/world/2026/dec/25/brazil-carnival-groups-british-invasion-queen-bowie-beatles-blocos",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "2D",
-      "direction": "down",
-      "row": 1,
-      "col": 3,
-      "answer": "MONA",
-      "clue": "Sister accused of talking to plants in a personal story about a music box",
-      "topic": "other",
-      "source": {
-        "title": "The gift that changed me: I opened the music box – and was suddenly in another world",
-        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/25/the-gift-that-changed-me-i-opened-the-music-box-and-was-suddenly-in-another-world",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 2,
-      "col": 7,
-      "answer": "DRONES",
-      "clue": "Floating devices using ultraviolet light to remove lake algae",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Floating drones use UV light to clear US lakes of dangerous algae",
-        "url": "https://www.theguardian.com/environment/2026/dec/25/great-lakes-algae-drones",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 3,
-      "col": 5,
-      "answer": "HEGSETH",
-      "clue": "Official who reportedly authorized military aid for immigration enforcement air travel",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Hegseth reportedly approves Pentagon support for ICE deportation flights",
-        "url": "https://www.theguardian.com/us-news/2026/dec/24/hegseth-pentagon-support-for-ice-deportation-flights",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 4,
-      "col": 1,
-      "answer": "CLARE",
-      "clue": "Presenter named the new face of Desert Island Discs",
-      "topic": "entertainment",
-      "source": {
-        "title": "Clare Balding will give a new lease of life to Desert Island Discs",
-        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/clare-balding-will-give-a-new-lease-of-life-to-desert-island-discs",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "6D",
-      "direction": "down",
-      "row": 4,
-      "col": 9,
-      "answer": "STAYUP",
-      "clue": "What Manchester United aim to do to avoid relegation from the top division",
-      "topic": "sports",
-      "source": {
-        "title": "Manchester United are in a tough spot in battle against drop – but history shows it is not over yet",
-        "url": "https://www.theguardian.com/football/2026/dec/25/manchester-united-bottom-at-christmas-relegation-data-statistics",
-        "published_date": "2026-12-25"
-      }
-    },
-    {
-      "id": "7A",
-      "direction": "across",
-      "row": 7,
-      "col": 2,
-      "answer": "ZELENSKY",
-      "clue": "Leader who advocated extending the halt to fighting between Russia and Ukraine",
+      "col": 4,
+      "answer": "PUTIN",
+      "clue": "President who claimed no truce requests came from Ukraine",
       "topic": "current_affairs",
       "source": {
         "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
@@ -112,16 +28,100 @@
       }
     },
     {
-      "id": "8A",
-      "direction": "across",
-      "row": 9,
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
       "col": 4,
-      "answer": "WHAM",
-      "clue": "Band whose hit topped the holiday charts for the third time",
+      "answer": "PANDA",
+      "clue": "Rare albino bear seen surviving to maturity in China",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Rare all-white panda in China makes ‘amazing’ survival into adulthood",
+        "url": "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "CORNWALL",
+      "clue": "Region where holiday swims were cut over RNLI safety rules",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Several UK festive swims cancelled over new water safety guidelines",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/24/several-uk-festive-swims-cancelled-over-new-water-safety-guidelines",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "HEGSETH",
+      "clue": "Official reportedly backing Defense Department aid for ICE removals",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Hegseth reportedly approves Pentagon support for ICE deportation flights",
+        "url": "https://www.theguardian.com/us-news/2026/dec/24/hegseth-pentagon-support-for-ice-deportation-flights",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "LEEDS",
+      "clue": "English football club whose recent recruits are playing well",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League: 10 things to look out for this weekend",
+        "url": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "BJORK",
+      "clue": "Musical artist featured on Strictly Come Dancing's holiday playlist",
       "topic": "entertainment",
       "source": {
-        "title": "Wham!’s Last Christmas becomes UK Christmas No 1 for third time",
-        "url": "https://www.theguardian.com/music/2026/dec/25/wham-last-christmas-uk-christmas-no-1",
+        "title": "Strictly Come Dancing Christmas Special 2026 – join in the cha-cha-chat",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/strictly-come-dancing-christmas-special-2026-join-in-the-cha-cha-chat",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "EUPHORIA",
+      "clue": "Hit drama series cited as a comparison for binge-worthy TV",
+      "topic": "entertainment",
+      "source": {
+        "title": "The 12 streams of Christmas – it’s the best TV shows to binge this break ",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/best-tv-shows-christmas-streaming",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SHARKS",
+      "clue": "Northern rugby team whose coach is happy with their fightback",
+      "topic": "sports",
+      "source": {
+        "title": "‘We don’t mind being underdogs up north’: Alex Sanderson smiling again as Sale Sharks bite back",
+        "url": "https://www.theguardian.com/sport/2026/dec/25/rugby-union-prem-sale-gloucester-alex-sanderson",
         "published_date": "2026-12-25"
       }
     }
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": ""
-        },
-        {
-          "word": "8A",
-          "guess": "WHAM"
-        },
-        {
-          "word": "4D",
-          "guess": "HEGSETH"
-        },
-        {
-          "word": "5A",
-          "guess": "CLARE"
-        },
-        {
-          "word": "7A",
-          "guess": ""
-        },
-        {
           "word": "1A",
-          "guess": "QUEEN"
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "LEEDS"
         },
         {
           "word": "3D",
-          "guess": "DRONES"
+          "guess": "HEGSETH"
         },
         {
-          "word": "6D",
-          "guess": "STAYUP"
+          "word": "7A",
+          "guess": "SHARKS"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PUTIN"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "BJORK"
+        },
+        {
+          "word": "6A",
+          "guess": "EUPHORIA"
+        },
+        {
+          "word": "3D",
+          "guess": "HEGSETH"
+        },
+        {
+          "word": "7A",
+          "guess": "SHARKS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
         }
       ],
       "gave_up": false,
       "words_solved": 5
     },
     {
-      "persona": "entertainment_fan",
-      "attempts": [
-        {
-          "word": "2D",
-          "guess": ""
-        },
-        {
-          "word": "8A",
-          "guess": "WHAM"
-        },
-        {
-          "word": "4D",
-          "guess": "HEGSETH"
-        },
-        {
-          "word": "5A",
-          "guess": "CLARE"
-        },
-        {
-          "word": "7A",
-          "guess": ""
-        },
-        {
-          "word": "1A",
-          "guess": "BOWIE"
-        },
-        {
-          "word": "3D",
-          "guess": "DRONES"
-        },
-        {
-          "word": "6D",
-          "guess": ""
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 4
-    },
-    {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "2D",
+          "word": "1A",
           "guess": ""
         },
         {
-          "word": "8A",
-          "guess": "WHAM"
+          "word": "1D",
+          "guess": ""
         },
         {
-          "word": "4D",
-          "guess": "HEGSETH"
+          "word": "4A",
+          "guess": ""
         },
         {
-          "word": "5A",
-          "guess": "CLARE"
+          "word": "5D",
+          "guess": ""
         },
         {
           "word": "7A",
-          "guess": ""
-        },
-        {
-          "word": "1A",
-          "guess": "BOWIE"
+          "guess": "SHARKS"
         },
         {
           "word": "3D",
-          "guess": "DRONES"
+          "guess": "HEGSETH"
         },
         {
-          "word": "6D",
+          "word": "6A",
           "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "CORNWALL"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 3
     }
   ]
 }

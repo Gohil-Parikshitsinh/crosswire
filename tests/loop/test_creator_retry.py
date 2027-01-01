@@ -16,6 +16,7 @@ from engine.loop import log as log_mod
 from engine.loop import train as train_mod
 from engine.loop.creator_retry import CREATOR_SEEDS, CreatorRetriesExhausted, create_with_seed_retries
 from engine.loop.reflect import HistoryEntry
+from engine.news.config import HELDOUT_DATES
 
 TRAIN_DATES = [date(2026, 12, d) for d in (24, 25, 26, 27, 28)]
 
@@ -146,6 +147,7 @@ class FakeRunRound:
                 [{"seed": s, "error": f"no in-bounds grid (seed {s})"} for s in CREATOR_SEEDS],
             )
         next_strategy = current_strategy.model_copy(update={"version": f"v{round_num}"})
+        train_mod.save_strategy(next_strategy, train_mod.STRATEGY_DIR)  # as the real round does
         e = 2 * round_num
         log_mod.append_entry({
             "round": round_num, "news_date": news_date.isoformat(), "status": "ok",
@@ -215,7 +217,7 @@ def test_every_round_failing_still_finishes_cleanly_on_v0(tmp_path, monkeypatch)
 
 
 def test_final_retries_seeds_then_stops_on_a_failing_day_without_substituting(tmp_path, monkeypatch):
-    days = [date(2026, 12, 29), date(2026, 12, 30), date(2026, 12, 31)]
+    days = list(HELDOUT_DATES)
     created = []
 
     def create_puzzle(corpus, strategy, llm, puzzle_id, seed, traces_dir):
@@ -250,4 +252,6 @@ def test_final_retries_seeds_then_stops_on_a_failing_day_without_substituting(tm
     assert "without substituting another day" in str(info.value)
     assert isinstance(info.value, RuntimeError)  # run.py final reports it and exits 1
     assert (tmp_path / "final" / "final-1.json").exists()
-    assert not (tmp_path / "web" / "index.json").exists()
+    # The index lists what was built before the stop: final-1 only.
+    index = json.loads((tmp_path / "web" / "index.json").read_text(encoding="utf-8"))
+    assert [e["puzzle_id"] for e in index] == ["final-1"]

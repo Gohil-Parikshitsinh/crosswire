@@ -8,9 +8,9 @@
     "stretch": 0
   },
   "clues": {
-    "directness": 5,
+    "directness": 4,
     "fill_in_blank_max": 2,
-    "wordplay_max": 1,
+    "wordplay_max": 0,
     "context_hint": true
   },
   "answers": {
@@ -29,7 +29,8 @@
     "beam": 4
   },
   "lessons": [
-    "Round 4: Fallback stretch words (4A, 7A) placed early in the clue order trigger immediate 3- and 4-miss give-up streaks, blocking sports_fan and entertainment_fan from reaching headline words.",
-    "Round 4: Headline clue 1D missed by entertainment_fan confirms that clues.directness 4 still allows ambiguity on high-visibility items and must be at 5."
+    "Round 3 (6A, 7A): headline answers are not always solved universally and can miss out-of-topic personas when clues are not straightforward.",
+    "Round 4 (4A, 6D, 7A, 8A): Headline answers achieve universal solve rates across all personas when wordplay is eliminated and directness is high.",
+    "Round 4 (1A, 3D, 5D): Topic fans consistently solve their respective body clues under wordplay=0 and directness=4 without giving up."
   ]
 }

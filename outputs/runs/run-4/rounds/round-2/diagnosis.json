@@ -1,0 +1,163 @@
+{
+  "words": [
+    {
+      "word_id": "1A",
+      "answer": "BRISTOL",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Managerial job currently targeting Aaron Ramsey",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "1D",
+      "answer": "BRAMBLY",
+      "group": "stretch",
+      "topic": "other",
+      "clue": "Hedge-dwelling series for 5+ readers mentioned in the roundup (children's)",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "LUCAS",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Vocalist Pelluzzo, performing in Brazil's musical carnival groups",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3A",
+      "answer": "SALE",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "___ Sharks, the rugby team Alex Sanderson coached to a comeback",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4A",
+      "answer": "WHAM",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "Duo whose hit claimed a third UK Christmas number one",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5D",
+      "answer": "META",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Company whose chief executive faces UK public unease over smart glasses",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "sports_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6A",
+      "answer": "LEEDS",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Weekend visitor facing Aston Villa in the Premier League",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "SANDRA",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "Actor Hüller, starring in the film Fatherland",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    }
+  ],
+  "personas": {
+    "sports_fan": {
+      "persona": "sports_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment",
+        "stretch"
+      ]
+    },
+    "entertainment_fan": {
+      "persona": "entertainment_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "stretch"
+      ]
+    },
+    "current_affairs_fan": {
+      "persona": "current_affairs_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment",
+        "body_sports",
+        "stretch"
+      ]
+    }
+  }
+}

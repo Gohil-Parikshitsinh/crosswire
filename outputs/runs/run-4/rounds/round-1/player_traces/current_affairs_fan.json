@@ -1,0 +1,160 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-1",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "9815ccf0b2cb7f52f0d4e95c442282378ad3bdd80cafc08ea6780f103382a91b",
+  "context_token_estimate": 28400,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3A": 0,
+    "3D": 0,
+    "4D": 0,
+    "5D": 0,
+    "6A": 0,
+    "7A": 0
+  },
+  "order": [
+    "4D",
+    "3A",
+    "6A",
+    "2D",
+    "1A",
+    "5D",
+    "3D",
+    "7A"
+  ],
+  "attempts": [
+    {
+      "word": "4D",
+      "clue": "Character in the frothy Parisian fantasy series",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "EMILY",
+          "evidence_quote": "Au revoir, Emily in Paris – the frothy fantasy so comforting it left me in the foetal position",
+          "normalized": "EMILY"
+        }
+      ],
+      "rejections": [],
+      "guess": "EMILY",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3A",
+      "clue": "Band whose Daddy Cool hit features in the King musical number",
+      "pattern": "Length 6. Pattern: _ _ _ E _ _ . Known: letter 4 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Tobacco firm identified as a potential rival bidder to Imperial",
+      "pattern": "Length 6. Pattern: _ L _ _ _ _ . Known: letter 2 = L",
+      "candidates_tried": [
+        {
+          "answer": "ALTRIA",
+          "evidence_quote": "Imperial Brands has said it is likely to recommend the fifth takeover offer from its rivals Altria and Japan Tobacco, in a deal that values the cigarette maker at £30.2bn.",
+          "normalized": "ALTRIA"
+        }
+      ],
+      "rejections": [],
+      "guess": "ALTRIA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "National park targeting rainforest restoration in Devon",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ R . Known: letter 6 = R",
+      "candidates_tried": [
+        {
+          "answer": "EXMOOR",
+          "evidence_quote": "A wooded ravine in Exmoor national park could become a temperate rainforest under plans to plant 39,000 native trees and restore one of the rarest and most biodiverse habitats in the UK.",
+          "normalized": "EXMOOR"
+        }
+      ],
+      "rejections": [],
+      "guess": "EXMOOR",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Crime author who influenced Quentin Tarantino's character development",
+      "pattern": "Length 6. Pattern: _ _ _ _ E _ . Known: letter 5 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Figure facing fresh scrutiny from tax authorities",
+      "pattern": "Length 6. Pattern: _ _ _ A _ _ . Known: letter 4 = A",
+      "candidates_tried": [
+        {
+          "answer": "FARAGE",
+          "evidence_quote": "Nigel Farage has complained that tax authorities are “all over” him in comments to a US podcast that have renewed speculation about a possible investigation by HM Revenue and Customs.",
+          "normalized": "FARAGE"
+        }
+      ],
+      "rejections": [],
+      "guess": "FARAGE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Nickname for the West Brom side that Russell Hoult represented",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ESCAPE",
+          "evidence_quote": "Russell Hoult, goalkeeper and hero of West Brom’s ‘great escape’, dies aged 54",
+          "normalized": "ESCAPE"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "ESCAPE",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "City hosting the World Rapid and World Blitz chess tournaments",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ISTANBUL",
+          "evidence_quote": "Chess: Sick Carlsen faces World Rapid and World Blitz title tests in Istanbul",
+          "normalized": "ISTANBUL"
+        }
+      ],
+      "rejections": [],
+      "guess": "ISTANBUL",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

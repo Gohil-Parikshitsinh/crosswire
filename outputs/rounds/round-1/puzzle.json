@@ -2,126 +2,126 @@
   "puzzle_id": "round-1",
   "news_date": "2026-12-24",
   "grid": [
-    "C#SORATA#",
-    "L#####H##",
-    "AMAD##O#F",
-    "D##O##R#A",
-    "A#GLASNER",
-    "C##O##S#A",
-    "H##S####G",
-    "###S####E",
-    "IMPERIAL#"
+    "#AVENGERS",
+    "#L####M##",
+    "#T####I##",
+    "#RYAN#L#C",
+    "#I####Y#L",
+    "FARAGE##A",
+    "###L####U",
+    "###D####D",
+    "##DOLOSSE"
   ],
   "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "AVENGERS",
+      "clue": "Marvel superhero team criticized for a messy post-credits scene",
+      "topic": "entertainment",
+      "source": {
+        "title": "The Avengers: Doomsday post-credits farrago shows that Marvel is taking its fans for granted. Bad idea",
+        "url": "https://www.theguardian.com/film/2026/dec/24/avengers-doomsday-post-credits-marvel-taking-fans-granted",
+        "published_date": "2026-12-24"
+      }
+    },
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 1,
-      "answer": "CLADACH",
-      "clue": "Tenth-ranked 2026 folk record by Peaks (Scottish Gaelic term for a shoreline)",
-      "topic": "entertainment",
-      "source": {
-        "title": "The 10 best folk albums of 2026",
-        "url": "https://www.theguardian.com/music/2026/dec/24/the-10-best-folk-albums-of-2026",
-        "published_date": "2026-12-24"
-      }
-    },
-    {
-      "id": "2A",
-      "direction": "across",
-      "row": 1,
-      "col": 3,
-      "answer": "SORATA",
-      "clue": "Bolivian town located 92 miles north of La Paz (geography)",
+      "col": 2,
+      "answer": "ALTRIA",
+      "clue": "US tobacco giant linked to a takeover bid for Imperial Brands",
       "topic": "current_affairs",
       "source": {
-        "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
-        "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
+        "title": "Tobacco group Imperial Brands ‘minded to recommend’ fifth takeover offer from rivals",
+        "url": "https://www.theguardian.com/business/2026/dec/24/imperial-brands-takeover-offer-altria-japanese-tobacco-ftse",
         "published_date": "2026-12-24"
       }
     },
     {
-      "id": "3D",
+      "id": "2D",
       "direction": "down",
       "row": 1,
       "col": 7,
-      "answer": "THORNS",
-      "clue": "NWSL team departing Sophia Wilson after seven seasons (soccer)",
-      "topic": "sports",
+      "answer": "EMILY",
+      "clue": "Parisian fantasy character who says au revoir",
+      "topic": "entertainment",
       "source": {
-        "title": "USWNT star Sophia Wilson to leave Portland Thorns after seven NWSL seasons",
-        "url": "https://www.theguardian.com/football/2026/dec/23/sophia-wilson-portland-thorns-departure-nwsl-uswnt",
+        "title": "Au revoir, Emily in Paris – the frothy fantasy so comforting it left me in the foetal position ",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/24/au-revoir-emily-in-paris-ending-comfort-tv",
         "published_date": "2026-12-24"
       }
     },
     {
-      "id": "4A",
+      "id": "3A",
       "direction": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "AMAD",
-      "clue": "Runner-up for a 2026 Premier League supersub award",
+      "row": 4,
+      "col": 2,
+      "answer": "RYAN",
+      "clue": "Assistant coach who oversaw Norwich's four most recent fixtures",
       "topic": "sports",
       "source": {
-        "title": "Errant shooting, most fouls and supersubs: the alternative Premier League awards for 2026",
-        "url": "https://www.theguardian.com/football/2026/dec/24/alternative-premier-league-awards-2026-statistics",
+        "title": "Norwich appoint Tomasson until end of season after Clement’s cancer diagnosis",
+        "url": "https://www.theguardian.com/football/2026/dec/24/norwich-jon-dahl-tomasson-head-coach-philippe-clement-cancer",
         "published_date": "2026-12-24"
       }
     },
     {
-      "id": "5D",
+      "id": "4D",
       "direction": "down",
-      "row": 3,
-      "col": 4,
-      "answer": "DOLOSSE",
-      "clue": "Y-shaped concrete blocks used as coastal defenses (coastal protection)",
+      "row": 4,
+      "col": 9,
+      "answer": "CLAUDE",
+      "clue": "Anthropic chatbot flagged alongside ChatGPT in a mental health warning",
       "topic": "other",
       "source": {
-        "title": "How curious Y-shaped dolosse protect coastlines around the world",
-        "url": "https://www.theguardian.com/news/2026/dec/24/how-curious-y-shaped-dolosse-protect-coastlines-around-the-world",
+        "title": "Public warning needed as vulnerable people turn to AI chatbots, says Mind",
+        "url": "https://www.theguardian.com/society/2026/dec/24/httpsviewergutoolscoukpreviewsociety2026dec24public-warning-needed-as-vulnerable-people-turn-to-ai-chatbots-says-mind",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "FARAGE",
+      "clue": "Politician facing fresh speculation about a HMRC tax investigation",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Farage says tax authorities are ‘all over’ him, prompting fresh speculation about HMRC investigation",
+        "url": "https://www.theguardian.com/politics/2026/dec/23/nigel-farage-tax-authorities-hmrc-investigation-speculation",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "6D",
       "direction": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "FARAGE",
-      "clue": "Political leader receiving state-funded armed protection (surname)",
-      "topic": "current_affairs",
+      "row": 6,
+      "col": 4,
+      "answer": "ALDO",
+      "clue": "Chef who competed in the Christmas Eve games night special",
+      "topic": "entertainment",
       "source": {
-        "title": "Nigel Farage to be given taxpayer-funded armed security",
-        "url": "https://www.theguardian.com/politics/2026/dec/24/nigel-farage-tax-payer-funded-armed-security",
+        "title": "Christmas Eve TV: Miranda Hart’s games night is such fun",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/24/tv-tonight-celebrity-parlour-games-miranda-hart",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "GLASNER",
-      "clue": "Crystal Palace manager suggested as a potential Manchester United recruit",
-      "topic": "sports",
-      "source": {
-        "title": "Manchester United can look to rivals Forest for a sane recruitment strategy",
-        "url": "https://www.theguardian.com/football/2026/dec/24/manchester-united-nottingham-forest-premier-league-recruitment-strategy",
-        "published_date": "2026-12-24"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
       "row": 9,
-      "col": 1,
-      "answer": "IMPERIAL",
-      "clue": "Tobacco firm considering the fifth bid received from competitors (headline)",
-      "topic": "current_affairs",
+      "col": 3,
+      "answer": "DOLOSSE",
+      "clue": "Y-shaped concrete blocks protecting coastlines around the world",
+      "topic": "other",
       "source": {
-        "title": "Tobacco group Imperial Brands ‘minded to recommend’ fifth takeover offer from rivals",
-        "url": "https://www.theguardian.com/business/2026/dec/24/imperial-brands-takeover-offer-altria-japanese-tobacco-ftse",
+        "title": "How curious Y-shaped dolosse protect coastlines around the world",
+        "url": "https://www.theguardian.com/news/2026/dec/24/how-curious-y-shaped-dolosse-protect-coastlines-around-the-world",
         "published_date": "2026-12-24"
       }
     }
@@ -131,36 +131,36 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "4A",
+          "word": "3A",
           "guess": ""
-        },
-        {
-          "word": "2A",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": "THORNS"
-        },
-        {
-          "word": "7A",
-          "guess": "GLASNER"
         },
         {
           "word": "6D",
-          "guess": "FARAGE"
+          "guess": ""
         },
         {
-          "word": "5D",
-          "guess": "DOLOSSE"
+          "word": "2D",
+          "guess": "EMILY"
         },
         {
-          "word": "8A",
-          "guess": "IMPERIAL"
+          "word": "1A",
+          "guess": "AVENGERS"
         },
         {
           "word": "1D",
+          "guess": "ALTRIA"
+        },
+        {
+          "word": "5A",
+          "guess": "FARAGE"
+        },
+        {
+          "word": "4D",
           "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "DOLOSSE"
         }
       ],
       "gave_up": false,
@@ -170,58 +170,46 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4A",
-          "guess": ""
-        },
-        {
-          "word": "2A",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": "THORNS"
-        },
-        {
-          "word": "7A",
+          "word": "3A",
           "guess": ""
         },
         {
           "word": "6D",
-          "guess": "FARAGE"
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "EMILY"
+        },
+        {
+          "word": "1A",
+          "guess": "AVENGERS"
         },
         {
           "word": "1D",
-          "guess": "MULLACH"
+          "guess": "ALTRIA"
         },
         {
-          "word": "5D",
+          "word": "5A",
+          "guess": "FARAGE"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
           "guess": "DOLOSSE"
-        },
-        {
-          "word": "8A",
-          "guess": "IMPERIAL"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "4A",
-          "guess": ""
-        },
-        {
-          "word": "2A",
-          "guess": "SORATA"
-        },
-        {
-          "word": "3D",
-          "guess": "THORNS"
-        },
-        {
-          "word": "7A",
+          "word": "3A",
           "guess": ""
         },
         {
@@ -229,20 +217,32 @@
           "guess": ""
         },
         {
+          "word": "2D",
+          "guess": "EMILY"
+        },
+        {
+          "word": "1A",
+          "guess": "AVENGERS"
+        },
+        {
           "word": "1D",
+          "guess": "ALTRIA"
+        },
+        {
+          "word": "5A",
+          "guess": "FARAGE"
+        },
+        {
+          "word": "4D",
           "guess": ""
         },
         {
-          "word": "5D",
+          "word": "7A",
           "guess": "DOLOSSE"
-        },
-        {
-          "word": "8A",
-          "guess": "IMPERIAL"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 5
     }
   ]
 }

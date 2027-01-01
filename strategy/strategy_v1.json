@@ -1,14 +1,14 @@
 {
   "version": "v1",
   "composition": {
-    "headline": 5,
+    "headline": 4,
     "body_sports": 1,
     "body_entertainment": 1,
     "body_current_affairs": 1,
-    "stretch": 0
+    "stretch": 1
   },
   "clues": {
-    "directness": 5,
+    "directness": 4,
     "fill_in_blank_max": 2,
     "wordplay_max": 1,
     "context_hint": true
@@ -29,7 +29,7 @@
     "beam": 4
   },
   "lessons": [
-    "Round 1: 1D (body_entertainment) and 4A (body_sports) missed by their own domain fans, showing directness=4 allows clues to be too oblique for obscure body terms.",
-    "Round 1: 6D (headline) was missed by current_affairs_fan despite topic alignment, indicating headline clues also require unambiguous framing."
+    "Round 1 (3A, 6D): body_sports and body_entertainment clues/answers can still miss their own topic fans, so monitor whether this recurs before raising directness.",
+    "Round 1 (1D): body_current_affairs answers can be accessible enough for all personas to solve, helping keep everyone in the 5-6 band."
   ]
 }

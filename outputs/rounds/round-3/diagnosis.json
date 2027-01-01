@@ -2,26 +2,10 @@
   "words": [
     {
       "word_id": "1A",
-      "answer": "MOGZEE",
+      "answer": "SOLAIA",
       "group": "body_current_affairs",
       "topic": "current_affairs",
-      "clue": "Social media handle for 62-year-old influencer Morag Atkinson (beauty and fashion trends)",
-      "solved_by": [
-        "current_affairs_fan"
-      ],
-      "missed_by": [
-        "sports_fan",
-        "entertainment_fan"
-      ],
-      "never_reached_by": [],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "2D",
-      "answer": "ELBA",
-      "group": "headline",
-      "topic": "entertainment",
-      "clue": "Idris who shares a long-standing friendship with King Charles (entertainment)",
+      "clue": "Prestigious red wine label targeted in the Marchesi Antinori heist",
       "solved_by": [],
       "missed_by": [
         "sports_fan",
@@ -32,11 +16,42 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "3D",
-      "answer": "POPLAR",
+      "word_id": "1D",
+      "answer": "SOLANKE",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Spurs striker urged by his manager to show more belief",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "BOVARD",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Supporters' association head linking Lausanne and Man Utd",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3A",
+      "answer": "LUCY",
       "group": "body_entertainment",
       "topic": "entertainment",
-      "clue": "East London neighborhood home to the midwives and nuns of the hit TV drama (entertainment)",
+      "clue": "Punch, playing the daughter driving Felicity to the airport",
       "solved_by": [
         "entertainment_fan"
       ],
@@ -49,10 +64,10 @@
     },
     {
       "word_id": "4D",
-      "answer": "LULAMBA",
+      "answer": "JUMANJI",
       "group": "headline",
-      "topic": "sports",
-      "clue": "Racehorse that claimed an impressive victory at the King George (sports)",
+      "topic": "entertainment",
+      "clue": "Fantasy adventure franchise in this week's viewing guide",
       "solved_by": [
         "sports_fan",
         "entertainment_fan",
@@ -63,62 +78,49 @@
       "closed_book_solved_by": []
     },
     {
-      "word_id": "5D",
-      "answer": "KITZ",
-      "group": "body_sports",
+      "word_id": "5A",
+      "answer": "LULAMBA",
+      "group": "headline",
       "topic": "sports",
-      "clue": "Resort town in Austria that entered the King George as the betting favorite (sports)",
-      "solved_by": [],
-      "missed_by": [
+      "clue": "Racehorse that won the King George",
+      "solved_by": [
         "sports_fan",
         "entertainment_fan",
         "current_affairs_fan"
       ],
+      "missed_by": [],
       "never_reached_by": [],
       "closed_book_solved_by": []
     },
     {
       "word_id": "6A",
-      "answer": "JUMANJI",
+      "answer": "EVERTON",
       "group": "headline",
-      "topic": "entertainment",
-      "clue": "Classic board game-themed film featured in this week's entertainment guide",
+      "topic": "sports",
+      "clue": "Club whose fans added to the pressure on Moyes",
       "solved_by": [
-        "sports_fan",
+        "sports_fan"
+      ],
+      "missed_by": [
         "entertainment_fan",
         "current_affairs_fan"
       ],
-      "missed_by": [],
       "never_reached_by": [],
       "closed_book_solved_by": []
     },
     {
       "word_id": "7A",
-      "answer": "ALJAZEE",
+      "answer": "ELNINO",
       "group": "headline",
       "topic": "current_affairs",
-      "clue": "Broadcaster whose operations were recently banned by Pakistan (current affairs)",
-      "solved_by": [],
-      "missed_by": [
-        "sports_fan",
-        "entertainment_fan",
-        "current_affairs_fan"
-      ],
-      "never_reached_by": [],
-      "closed_book_solved_by": []
-    },
-    {
-      "word_id": "8A",
-      "answer": "TAIZ",
-      "group": "headline",
-      "topic": "current_affairs",
-      "clue": "Yemeni city where a drone strike recently hit a school (current affairs)",
+      "clue": "Powerful weather pattern nicknamed Godzilla",
       "solved_by": [
-        "sports_fan",
         "entertainment_fan",
         "current_affairs_fan"
       ],
-      "missed_by": [],
+      "missed_by": [
+        "sports_fan"
+      ],
       "never_reached_by": [],
       "closed_book_solved_by": []
     }
@@ -126,17 +128,9 @@
   "personas": {
     "sports_fan": {
       "persona": "sports_fan",
-      "gave_up": true,
-      "give_up_streak_words": [
-        "7A",
-        "1A",
-        "3D"
-      ],
-      "give_up_streak_groups": [
-        "body_current_affairs",
-        "body_entertainment",
-        "headline"
-      ],
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
       "missed_groups": [
         "body_current_affairs",
         "body_entertainment",
@@ -161,6 +155,7 @@
       "give_up_streak_words": [],
       "give_up_streak_groups": [],
       "missed_groups": [
+        "body_current_affairs",
         "body_entertainment",
         "body_sports",
         "headline"

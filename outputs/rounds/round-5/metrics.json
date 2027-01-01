@@ -3,21 +3,21 @@
   "personas": {
     "sports_fan": {
       "persona": "sports_fan",
-      "words_solved": 4,
-      "band_error": 1,
+      "words_solved": 6,
+      "band_error": 0,
       "gave_up": false,
       "attempts": 8,
-      "in_band": false,
+      "in_band": true,
       "solve_rate_by_group": {
-        "headline": 0.8,
+        "body_current_affairs": 0.0,
+        "headline": 1.0,
         "body_entertainment": 0.0,
-        "body_sports": 0.0,
-        "body_current_affairs": 0.0
+        "body_sports": 1.0
       },
       "solve_rate_by_topic": {
-        "sports": 0.5,
-        "current_affairs": 0.6666666666666666,
-        "entertainment": 0.0
+        "current_affairs": 0.75,
+        "entertainment": 0.0,
+        "sports": 1.0
       }
     },
     "entertainment_fan": {
@@ -28,34 +28,34 @@
       "attempts": 8,
       "in_band": true,
       "solve_rate_by_group": {
+        "body_current_affairs": 0.0,
         "headline": 0.8,
         "body_entertainment": 1.0,
-        "body_sports": 0.0,
-        "body_current_affairs": 0.0
+        "body_sports": 0.0
       },
       "solve_rate_by_topic": {
-        "sports": 0.5,
-        "current_affairs": 0.6666666666666666,
-        "entertainment": 1.0
+        "current_affairs": 0.5,
+        "entertainment": 1.0,
+        "sports": 0.6666666666666666
       }
     },
     "current_affairs_fan": {
       "persona": "current_affairs_fan",
-      "words_solved": 6,
-      "band_error": 0,
+      "words_solved": 4,
+      "band_error": 1,
       "gave_up": false,
       "attempts": 8,
-      "in_band": true,
+      "in_band": false,
       "solve_rate_by_group": {
-        "headline": 1.0,
+        "body_current_affairs": 1.0,
+        "headline": 0.6,
         "body_entertainment": 0.0,
-        "body_sports": 0.0,
-        "body_current_affairs": 1.0
+        "body_sports": 0.0
       },
       "solve_rate_by_topic": {
-        "sports": 0.75,
-        "current_affairs": 1.0,
-        "entertainment": 0.0
+        "current_affairs": 0.75,
+        "entertainment": 0.0,
+        "sports": 0.3333333333333333
       }
     }
   },

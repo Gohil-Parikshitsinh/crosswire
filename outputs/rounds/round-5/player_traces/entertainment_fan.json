@@ -3,102 +3,68 @@
   "puzzle_id": "round-5",
   "closed_book": false,
   "prompt_version": "52c89ebbe3d5",
-  "context_sha256": "8b79c307a3743790236e03df4b2bb8c024e09669375000bf4da82550c9ae454a",
-  "context_token_estimate": 11148,
+  "context_sha256": "31b7aeeee867458bf6903d77c57efbf2ea11a41f89c3275730dcc1a9a94c0750",
+  "context_token_estimate": 10239,
   "visible_body_words": 250,
   "triage_scores": {
     "1D": 0,
     "2A": 0,
-    "2D": 0,
-    "3A": 0,
+    "3D": 0,
     "4D": 0,
-    "5D": 0,
-    "6A": 0,
-    "7A": 0
+    "5A": 0,
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
   },
   "order": [
-    "2D",
+    "3D",
     "2A",
-    "3A",
     "4D",
-    "6A",
+    "5A",
     "1D",
-    "5D",
+    "6D",
+    "8A",
     "7A"
   ],
   "attempts": [
     {
-      "word": "2D",
-      "clue": "Darts player who reached the PDC World Championship last 16 in a milestone run.",
+      "word": "3D",
+      "clue": "Musical phenomenon that inspired Charli xcx to skip celebrity fanfare",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "LITT",
-          "evidence_quote": "Beau Greaves makes history as first woman to reach PDC World Championship last 16",
-          "normalized": "LITT"
+          "answer": "BRAT",
+          "evidence_quote": "Charli xcx (of Brat fame) ditches the celebrity fanfare in this very DIY, micro-budgeted film, wearing loose fits and barely any makeup as she wanders the streets of Warsaw unnoticed.",
+          "normalized": "BRAT"
         }
       ],
       "rejections": [],
-      "guess": "LITT",
-      "correct": false,
-      "streak_after": 1,
-      "llm_error": false
-    },
-    {
-      "word": "2A",
-      "clue": "Automotive designer of the iconic Mercedes-Benz 600",
-      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "BRACQ",
-          "evidence_quote": "Paul Bracq obituary",
-          "normalized": "BRACQ"
-        }
-      ],
-      "rejections": [],
-      "guess": "BRACQ",
+      "guess": "BRAT",
       "correct": true,
       "streak_after": 0,
       "llm_error": false
     },
     {
-      "word": "3A",
-      "clue": "Exeter rugby player who secured a festive victory over Saracens.",
-      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "word": "2A",
+      "clue": "Country where political newcomer Saicic was declared presidential winner",
+      "pattern": "Length 6. Pattern: _ _ _ B _ _ . Known: letter 4 = B",
       "candidates_tried": [
         {
-          "answer": "Slade",
-          "evidence_quote": "Slade delivers another Christmas hit for Exeter with tense win against Saracens",
-          "normalized": "SLADE"
+          "answer": "SERBIA",
+          "evidence_quote": "Political newcomer Saičić declares victory in Serbia’s presidential election",
+          "normalized": "SERBIA"
         }
       ],
       "rejections": [],
-      "guess": "SLADE",
+      "guess": "SERBIA",
       "correct": true,
       "streak_after": 0,
       "llm_error": false
     },
     {
       "word": "4D",
-      "clue": "Actor who played Captain Ross Poldark in the Cornish period drama.",
-      "pattern": "Length 5. Pattern: E _ _ _ _ . Known: letter 1 = E",
-      "candidates_tried": [
-        {
-          "answer": "ELLIS",
-          "evidence_quote": "The 18th-century period drama, set in Cornwall, begins with Captain Ross Poldark (played by Robin Ellis) returning from fighting the Americans in the War of Independence",
-          "normalized": "ELLIS"
-        }
-      ],
-      "rejections": [],
-      "guess": "ELLIS",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "6A",
-      "clue": "Queensland island located within the tropical cyclone warning zone.",
-      "pattern": "Length 6. Pattern: _ I _ _ _ _ . Known: letter 2 = I",
+      "clue": "Bowler whose opening delivery was struck by Aiden Markram",
+      "pattern": "Length 6. Pattern: A _ _ _ _ _ . Known: letter 1 = A",
       "candidates_tried": [],
       "rejections": [],
       "guess": "",
@@ -107,9 +73,65 @@
       "llm_error": false
     },
     {
+      "word": "5A",
+      "clue": "Tech firm linked to the Megaspeed chip-smuggling investigation",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ A . Known: letter 6 = A",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
       "word": "1D",
-      "clue": "Manchester United forward who helped defeat Nottingham Forest.",
-      "pattern": "Length 8. Pattern: _ _ S _ _ _ _ _ . Known: letter 3 = S",
+      "clue": "Restructuring firm unable to secure a viable offer for Poundstretcher",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Firm restarting its early access program for UK cancer patients",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Bayer",
+          "evidence_quote": "Bayer to resume scheme giving UK patients early access to cancer drugs",
+          "normalized": "BAYER"
+        }
+      ],
+      "rejections": [],
+      "guess": "BAYER",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Team that conceded a point to Crystal Palace after a Disasi equalizer",
+      "pattern": "Length 7. Pattern: _ R _ _ _ _ _ . Known: letter 2 = R",
+      "candidates_tried": [
+        {
+          "answer": "ARSENAL",
+          "evidence_quote": "Disasi rescues point for Crystal Palace against Arsenal after Havertz’s controversial opener",
+          "normalized": "ARSENAL"
+        }
+      ],
+      "rejections": [],
+      "guess": "ARSENAL",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Player who helped sink Nottingham Forest in a recent league victory",
+      "pattern": "Length 8. Pattern: _ A _ _ _ _ _ _ . Known: letter 2 = A",
       "candidates_tried": [
         {
           "answer": "RASHFORD",
@@ -119,34 +141,6 @@
       ],
       "rejections": [],
       "guess": "RASHFORD",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "5D",
-      "clue": "Premier League club where manager Drury previously held a position.",
-      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
-      "candidates_tried": [],
-      "rejections": [],
-      "guess": "",
-      "correct": false,
-      "streak_after": 1,
-      "llm_error": false
-    },
-    {
-      "word": "7A",
-      "clue": "Airline aiming to compete with Qantas and Virgin in the Australian market.",
-      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "VietJet",
-          "evidence_quote": "VietJet puts Qantas and Virgin on notice as it seeks to ‘shake up’ domestic flights in Australia",
-          "normalized": "VIETJET"
-        }
-      ],
-      "rejections": [],
-      "guess": "VIETJET",
       "correct": true,
       "streak_after": 0,
       "llm_error": false

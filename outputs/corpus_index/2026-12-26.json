@@ -1,35 +1,8 @@
 {
   "date": "2026-12-26",
-  "corpus_sha256": "f71e51619c33a8e53e579fc671e7c73f9c3c4d972a6b8654387c5e47a4e3b2d0",
-  "fetched_at": "2026-12-31T15:32:48.117468+00:00",
+  "corpus_sha256": "5d9922ee75b9c49f9164c9c7b6b7cffbbd00ce725f0e5e4ba48f6a1aecc97db1",
+  "fetched_at": "2027-01-01T10:31:30.013822+00:00",
   "articles": [
-    {
-      "id": "australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks",
-      "title": "Electrolux Australia suspends online payments after potential breach detected on five websites",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/25/supre-apologises-to-32000-online-shoppers-after-hackers-stole-credit-card-details-over-six-weeks",
-      "date": "2026-12-26",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 497
-    },
-    {
-      "id": "australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
-      "title": "Iran designates Australian navy as terrorist organisation in political retaliation ",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
-      "date": "2026-12-26",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 618
-    },
-    {
-      "id": "australia-news/2026/dec/26/more-wild-weather-on-way-for-australias-south-east-as-queensland-braces-for-cyclone",
-      "title": "More wild weather on way for Australia’s south-east as Queensland braces for cyclone ",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/26/more-wild-weather-on-way-for-australias-south-east-as-queensland-braces-for-cyclone",
-      "date": "2026-12-26",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 371
-    },
     {
       "id": "books/2026/dec/26/english-town-cirencester-two-new-romance-bookshops",
       "title": "‘We all need a bit more love in this world’: the English town home to two new romance bookshops",

@@ -41,6 +41,24 @@ COMPOSITION_BOUNDS: dict[str, tuple[int, int]] = {
 }
 
 
+BODY_GROUPS: tuple[str, ...] = ("body_sports", "body_entertainment", "body_current_affairs")
+
+
+def bounds_with_relaxed_floors(
+    relaxed_groups: list[str] | tuple[str, ...], bounds: dict[str, tuple[int, int]] = COMPOSITION_BOUNDS
+) -> dict[str, tuple[int, int]]:
+    """The bounds with the floor of each given BODY group dropped to 0 (soft
+    floor: used only for a puzzle whose pool has no candidate at all in that
+    group, even after the targeted extra-candidate call). Headline, stretch
+    and every other group's bounds are unchanged."""
+    out = dict(bounds)
+    for group in relaxed_groups:
+        if group not in BODY_GROUPS:
+            raise ValueError(f"only body-group floors can be relaxed, not {group!r}")
+        out[group] = (0, bounds[group][1])
+    return out
+
+
 def composition_within_bounds(
     composition: dict[str, int], bounds: dict[str, tuple[int, int]] = COMPOSITION_BOUNDS
 ) -> bool:

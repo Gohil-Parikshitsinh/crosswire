@@ -1,0 +1,37 @@
+{
+  "version": "v2",
+  "composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "clues": {
+    "directness": 5,
+    "fill_in_blank_max": 2,
+    "wordplay_max": 0,
+    "context_hint": true
+  },
+  "answers": {
+    "min_len": 4,
+    "max_len": 8,
+    "max_len8plus": 1,
+    "prefer_short_name_form": true
+  },
+  "candidates": {
+    "count": 22,
+    "min_per_topic": 4
+  },
+  "grid": {
+    "restarts": 500,
+    "time_budget_s": 10.0,
+    "beam": 4
+  },
+  "lessons": [
+    "Round 1 (3D): Body-topic words can be missed even by their target persona if clues lack maximum directness.",
+    "Round 1 (1A): Stretch words had a 0% solve rate across all three personas, confirming they act as near-universal misses.",
+    "Round 2 (2D): Even with maximum directness and context hints, a body-topic word can be missed by its own target persona if wordplay or answer obscurity obscures it.",
+    "Round 2 (1D): When daily news cannot supply enough headline candidates, composition falls back to stretch words like 1D that all personas miss."
+  ]
+}

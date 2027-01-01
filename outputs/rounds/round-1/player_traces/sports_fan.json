@@ -3,45 +3,56 @@
   "puzzle_id": "round-1",
   "closed_book": false,
   "prompt_version": "52c89ebbe3d5",
-  "context_sha256": "5a16887ef1418d153579ee142666471cf42af7aaaf5526baa079cd0dd35a7415",
-  "context_token_estimate": 15225,
+  "context_sha256": "f11643c7c96a71e7725cf6717d839b76f676eef6fc31852524af4922743b39d5",
+  "context_token_estimate": 14732,
   "visible_body_words": 250,
   "triage_scores": {
+    "1A": 0,
     "1D": 0,
-    "2A": 0,
-    "3D": 0,
-    "4A": 0,
-    "5D": 0,
+    "2D": 0,
+    "3A": 0,
+    "4D": 0,
+    "5A": 0,
     "6D": 0,
-    "7A": 0,
-    "8A": 0
+    "7A": 0
   },
   "order": [
-    "4A",
-    "2A",
-    "3D",
-    "7A",
+    "3A",
     "6D",
-    "5D",
-    "8A",
-    "1D"
+    "2D",
+    "1A",
+    "1D",
+    "5A",
+    "4D",
+    "7A"
   ],
   "attempts": [
     {
-      "word": "4A",
-      "clue": "Runner-up for a 2026 Premier League supersub award",
+      "word": "3A",
+      "clue": "Assistant coach who oversaw Norwich's four most recent fixtures",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [],
-      "rejections": [],
+      "candidates_tried": [
+        {
+          "answer": "Garry",
+          "evidence_quote": "Norwich have moved to bring in Tomasson in an interim capacity after the assistant coach Ryan Garry oversaw Norwich’s past four fixtures.",
+          "normalized": "GARRY"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "Garry",
+          "reason": "wrong_length"
+        }
+      ],
       "guess": "",
       "correct": false,
       "streak_after": 1,
       "llm_error": false
     },
     {
-      "word": "2A",
-      "clue": "Bolivian town located 92 miles north of La Paz (geography)",
-      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "word": "6D",
+      "clue": "Chef who competed in the Christmas Eve games night special",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
       "candidates_tried": [],
       "rejections": [],
       "guess": "",
@@ -50,47 +61,64 @@
       "llm_error": false
     },
     {
-      "word": "3D",
-      "clue": "NWSL team departing Sophia Wilson after seven seasons (soccer)",
-      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "word": "2D",
+      "clue": "Parisian fantasy character who says au revoir",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "THORNS",
-          "evidence_quote": "United States international forward Sophia Wilson will not return to the Portland Thorns for the 2027 National Women’s Soccer League season, the club said on Wednesday, ending a seven-season spell with the team.",
-          "normalized": "THORNS"
+          "answer": "EMILY",
+          "evidence_quote": "Au revoir, Emily in Paris – the frothy fantasy so comforting it left me in the foetal position",
+          "normalized": "EMILY"
         }
       ],
       "rejections": [],
-      "guess": "THORNS",
+      "guess": "EMILY",
       "correct": true,
       "streak_after": 0,
       "llm_error": false
     },
     {
-      "word": "7A",
-      "clue": "Crystal Palace manager suggested as a potential Manchester United recruit",
-      "pattern": "Length 7. Pattern: _ _ _ _ N _ _ . Known: letter 5 = N",
+      "word": "1A",
+      "clue": "Marvel superhero team criticized for a messy post-credits scene",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ E _ _ . Known: letter 6 = E",
       "candidates_tried": [
         {
-          "answer": "GLASNER",
-          "evidence_quote": "It shows Forest are agile and able to think outside the box, always looking for ways to improve. United, on the other hand, stuck with Michael Carrick after a lengthy search to find a long-term solution in the dugout. It was the safe option to back the former midfielder, who had done well as caretaker manager, even if there were always doubts about his ability to move United forward. A lack of ruthlessness was also",
-          "normalized": "GLASNER"
+          "answer": "AVENGERS",
+          "evidence_quote": "The Avengers: Doomsday post-credits farrago shows that Marvel is taking its fans for granted. Bad idea",
+          "normalized": "AVENGERS"
         }
       ],
       "rejections": [],
-      "guess": "GLASNER",
+      "guess": "AVENGERS",
       "correct": true,
       "streak_after": 0,
       "llm_error": false
     },
     {
-      "word": "6D",
-      "clue": "Political leader receiving state-funded armed protection (surname)",
-      "pattern": "Length 6. Pattern: _ _ R _ _ _ . Known: letter 3 = R",
+      "word": "1D",
+      "clue": "US tobacco giant linked to a takeover bid for Imperial Brands",
+      "pattern": "Length 6. Pattern: A _ _ _ _ _ . Known: letter 1 = A",
+      "candidates_tried": [
+        {
+          "answer": "ALTRIA",
+          "evidence_quote": "Tobacco group Imperial Brands ‘minded to recommend’ fifth takeover offer from rivals",
+          "normalized": "ALTRIA"
+        }
+      ],
+      "rejections": [],
+      "guess": "ALTRIA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Politician facing fresh speculation about a HMRC tax investigation",
+      "pattern": "Length 6. Pattern: _ A _ _ _ _ . Known: letter 2 = A",
       "candidates_tried": [
         {
           "answer": "FARAGE",
-          "evidence_quote": "Nigel Farage to be given taxpayer-funded armed security",
+          "evidence_quote": "Farage says tax authorities are ‘all over’ him, prompting fresh speculation about HMRC investigation",
           "normalized": "FARAGE"
         }
       ],
@@ -101,12 +129,23 @@
       "llm_error": false
     },
     {
-      "word": "5D",
-      "clue": "Y-shaped concrete blocks used as coastal defenses (coastal protection)",
-      "pattern": "Length 7. Pattern: _ _ L _ _ _ _ . Known: letter 3 = L",
+      "word": "4D",
+      "clue": "Anthropic chatbot flagged alongside ChatGPT in a mental health warning",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Y-shaped concrete blocks protecting coastlines around the world",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "DOLOSSE",
+          "answer": "dolosse",
           "evidence_quote": "How curious Y-shaped dolosse protect coastlines around the world",
           "normalized": "DOLOSSE"
         }
@@ -115,34 +154,6 @@
       "guess": "DOLOSSE",
       "correct": true,
       "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "8A",
-      "clue": "Tobacco firm considering the fifth bid received from competitors (headline)",
-      "pattern": "Length 8. Pattern: _ _ _ E _ _ _ _ . Known: letter 4 = E",
-      "candidates_tried": [
-        {
-          "answer": "IMPERIAL",
-          "evidence_quote": "Tobacco group Imperial Brands ‘minded to recommend’ fifth takeover offer from rivals",
-          "normalized": "IMPERIAL"
-        }
-      ],
-      "rejections": [],
-      "guess": "IMPERIAL",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "1D",
-      "clue": "Tenth-ranked 2026 folk record by Peaks (Scottish Gaelic term for a shoreline)",
-      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
-      "candidates_tried": [],
-      "rejections": [],
-      "guess": "",
-      "correct": false,
-      "streak_after": 1,
       "llm_error": false
     }
   ]

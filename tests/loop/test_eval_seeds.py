@@ -70,7 +70,8 @@ def test_eval_runs_every_seed_and_reports_per_seed_and_mean(tmp_path):
     assert f"eval-v3-s1-{HELDOUT_DATES[-1].isoformat()}" in ids
 
     assert summary["latest_strategy_version"] == "v3"
-    assert summary["seeds"] == 2
+    assert summary["seeds"] == [1, 2]
+    assert summary["complete"] is True
     seed1, seed2 = summary["per_seed"]
     assert (seed1["seed"], seed1["mean_E_v0"], seed1["mean_E_latest"], seed1["mean_E_diff"]) == (1, 4, 2, -2)
     assert seed1["sign_count"] == {"latest_improved": 3, "latest_worse": 0, "tied": 0}
@@ -91,7 +92,7 @@ def test_eval_default_is_one_seed(tmp_path):
     summary = eval_mod.run_eval(
         allow_not_ended=True, strategy_dir=_strategy_dir(tmp_path), eval_dir=tmp_path / "eval", play_one=fake,
     )
-    assert summary["seeds"] == 1
+    assert summary["seeds"] == [1]
     assert {c[2] for c in fake.calls} == {1}
     assert len(fake.calls) == len(HELDOUT_DATES) * 2
 
@@ -100,3 +101,89 @@ def test_eval_rejects_zero_seeds(tmp_path):
     with pytest.raises(ValueError):
         eval_mod.run_eval(allow_not_ended=True, strategy_dir=_strategy_dir(tmp_path), seeds=0,
                           eval_dir=tmp_path / "eval", play_one=FakePlayOne())
+
+
+# --- subsets of held-out days, merged into one combined table ---------------
+
+
+def test_eval_subset_runs_only_those_days_and_merges_into_one_table(tmp_path):
+    strategy_dir = _strategy_dir(tmp_path)
+    eval_dir = tmp_path / "eval"
+    d1, d2, d3 = HELDOUT_DATES
+
+    saturday = FakePlayOne()
+    first = eval_mod.run_eval(
+        allow_not_ended=True, strategy_dir=strategy_dir, seeds=2, eval_dir=eval_dir,
+        play_one=saturday, dates=[d1, d2],
+    )
+    assert {c[1] for c in saturday.calls} == {d1.isoformat(), d2.isoformat()}
+    assert first["complete"] is False
+    assert f"{d3.isoformat()}/s1" in first["missing"]
+    assert "INCOMPLETE" in (eval_dir / "eval_table.md").read_text(encoding="utf-8")
+
+    sunday = FakePlayOne()
+    combined = eval_mod.run_eval(
+        allow_not_ended=True, strategy_dir=strategy_dir, seeds=2, eval_dir=eval_dir,
+        play_one=sunday, dates=[d3],
+    )
+    assert {c[1] for c in sunday.calls} == {d3.isoformat()}  # earlier days are not re-run
+    assert combined["complete"] is True
+    assert combined["dates_covered"] == [d.isoformat() for d in HELDOUT_DATES]
+    assert len(combined["rows"]) == 2 * 3
+    assert [(r["news_date"], r["seed"]) for r in combined["rows"]] == [
+        (d.isoformat(), s) for d in HELDOUT_DATES for s in (1, 2)
+    ]
+    # Same numbers as one all-days run (see the test above).
+    assert combined["per_seed"][0]["mean_E_diff"] == -2
+    assert combined["per_seed"][1]["mean_E_diff"] == 2
+    assert combined["sign_count"] == {"latest_improved": 3, "latest_worse": 3, "tied": 0}
+
+    table = (eval_dir / "eval_table.md").read_text(encoding="utf-8")
+    assert "Coverage: complete" in table
+    for d in HELDOUT_DATES:
+        assert f"| {d.isoformat()} | 1 |" in table
+
+
+def test_eval_rerun_of_a_day_replaces_its_rows(tmp_path):
+    strategy_dir = _strategy_dir(tmp_path)
+    eval_dir = tmp_path / "eval"
+    eval_mod.run_eval(allow_not_ended=True, strategy_dir=strategy_dir, eval_dir=eval_dir,
+                      play_one=FakePlayOne(), dates=[HELDOUT_DATES[0]])
+    again = eval_mod.run_eval(allow_not_ended=True, strategy_dir=strategy_dir, eval_dir=eval_dir,
+                              play_one=FakePlayOne(), dates=[HELDOUT_DATES[0]])
+    assert len(again["rows"]) == 1
+
+
+def test_eval_refuses_to_merge_rows_from_a_different_latest_strategy(tmp_path):
+    strategy_dir = _strategy_dir(tmp_path)
+    eval_dir = tmp_path / "eval"
+    eval_mod.run_eval(allow_not_ended=True, strategy_dir=strategy_dir, eval_dir=eval_dir,
+                      play_one=FakePlayOne(), dates=[HELDOUT_DATES[0]])
+    newer = json.loads((strategy_dir / "strategy_v3.json").read_text(encoding="utf-8"))
+    newer["version"] = "v4"
+    (strategy_dir / "strategy_v4.json").write_text(json.dumps(newer), encoding="utf-8")
+    with pytest.raises(ValueError, match="one strategy"):
+        eval_mod.run_eval(allow_not_ended=True, strategy_dir=strategy_dir, eval_dir=eval_dir,
+                          play_one=FakePlayOne(), dates=[HELDOUT_DATES[1]])
+
+
+def test_eval_rejects_non_heldout_and_duplicate_dates(tmp_path):
+    from datetime import date
+
+    strategy_dir = _strategy_dir(tmp_path)
+    for bad in ([date(2026, 12, 30)], [date(2026, 12, 28)], [HELDOUT_DATES[0], HELDOUT_DATES[0]], []):
+        with pytest.raises(ValueError):
+            eval_mod.run_eval(allow_not_ended=True, strategy_dir=strategy_dir, eval_dir=tmp_path / "eval",
+                              play_one=FakePlayOne(), dates=bad)
+
+
+def test_eval_still_refuses_a_day_whose_ist_day_has_not_ended(tmp_path, monkeypatch):
+    monkeypatch.setattr(eval_mod, "ist_day_has_ended", lambda d: d != HELDOUT_DATES[2])
+    strategy_dir = _strategy_dir(tmp_path)
+    with pytest.raises(ValueError, match="has not ended"):
+        eval_mod.run_eval(strategy_dir=strategy_dir, eval_dir=tmp_path / "eval",
+                          play_one=FakePlayOne(), dates=[HELDOUT_DATES[2]])
+    # ...but the days that have ended run fine on their own.
+    summary = eval_mod.run_eval(strategy_dir=strategy_dir, eval_dir=tmp_path / "eval",
+                                play_one=FakePlayOne(), dates=list(HELDOUT_DATES[:2]))
+    assert summary["dates_covered"] == [d.isoformat() for d in HELDOUT_DATES[:2]]

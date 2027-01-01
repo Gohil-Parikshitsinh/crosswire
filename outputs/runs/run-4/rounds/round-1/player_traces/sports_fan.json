@@ -1,0 +1,160 @@
+{
+  "persona": "sports_fan",
+  "puzzle_id": "round-1",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "f11643c7c96a71e7725cf6717d839b76f676eef6fc31852524af4922743b39d5",
+  "context_token_estimate": 14732,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3A": 0,
+    "3D": 0,
+    "4D": 0,
+    "5D": 0,
+    "6A": 0,
+    "7A": 0
+  },
+  "order": [
+    "4D",
+    "3A",
+    "6A",
+    "2D",
+    "5D",
+    "1A",
+    "3D",
+    "7A"
+  ],
+  "attempts": [
+    {
+      "word": "4D",
+      "clue": "Character in the frothy Parisian fantasy series",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "EMILY",
+          "evidence_quote": "Au revoir, Emily in Paris – the frothy fantasy so comforting it left me in the foetal position",
+          "normalized": "EMILY"
+        }
+      ],
+      "rejections": [],
+      "guess": "EMILY",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3A",
+      "clue": "Band whose Daddy Cool hit features in the King musical number",
+      "pattern": "Length 6. Pattern: _ _ _ E _ _ . Known: letter 4 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Tobacco firm identified as a potential rival bidder to Imperial",
+      "pattern": "Length 6. Pattern: _ L _ _ _ _ . Known: letter 2 = L",
+      "candidates_tried": [
+        {
+          "answer": "ALTRIA",
+          "evidence_quote": "Tobacco group Imperial Brands ‘minded to recommend’ fifth takeover offer from rivals",
+          "normalized": "ALTRIA"
+        }
+      ],
+      "rejections": [],
+      "guess": "ALTRIA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "National park targeting rainforest restoration in Devon",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ R . Known: letter 6 = R",
+      "candidates_tried": [
+        {
+          "answer": "EXMOOR",
+          "evidence_quote": "Charity plans to restore Devon rainforest ‘where wildlife doesn’t just survive but thrives’",
+          "normalized": "EXMOOR"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "EXMOOR",
+          "reason": "ungrounded"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Figure facing fresh scrutiny from tax authorities",
+      "pattern": "Length 6. Pattern: _ _ _ A _ _ . Known: letter 4 = A",
+      "candidates_tried": [
+        {
+          "answer": "FARAGE",
+          "evidence_quote": "Farage says tax authorities are ‘all over’ him, prompting fresh speculation about HMRC investigation",
+          "normalized": "FARAGE"
+        }
+      ],
+      "rejections": [],
+      "guess": "FARAGE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Crime author who influenced Quentin Tarantino's character development",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Nickname for the West Brom side that Russell Hoult represented",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ESCAPES",
+          "evidence_quote": "Russell Hoult, the former West Brom and Derby goalkeeper, has died at the age of 54.",
+          "normalized": "ESCAPES"
+        }
+      ],
+      "rejections": [],
+      "guess": "ESCAPES",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "City hosting the World Rapid and World Blitz chess tournaments",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ISTANBUL",
+          "evidence_quote": "Chess: Sick Carlsen faces World Rapid and World Blitz title tests in Istanbul",
+          "normalized": "ISTANBUL"
+        }
+      ],
+      "rejections": [],
+      "guess": "ISTANBUL",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

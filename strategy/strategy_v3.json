@@ -29,7 +29,7 @@
     "beam": 4
   },
   "lessons": [
-    "Round 3: Headline words 2D and 7A missed by all personas, showing that wordplay allowance can cause universal misses even on high-visibility headline items.",
-    "Round 3: 5D (body_sports) was missed by sports_fan, confirming body words need purely literal definitions or fill-in-the-blank formats to avoid domain misses."
+    "Round 3 (1A, 1D): body_current_affairs and body_sports words can still be missed by their own topic fans, pushing scores below 5.",
+    "Round 3 (6A, 7A): headline answers are not always solved universally and can miss out-of-topic personas when clues are not straightforward."
   ]
 }

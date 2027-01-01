@@ -3,157 +3,168 @@
   "puzzle_id": "round-4",
   "closed_book": false,
   "prompt_version": "52c89ebbe3d5",
-  "context_sha256": "e95999c26bdc2bc39c3286f9801e8087a68be84cc65806dd3871bc6f5b4681e3",
-  "context_token_estimate": 26745,
+  "context_sha256": "4307687a3883e67162fa191a40d41918e6832cc840a574c19fc309ed2d6cec6c",
+  "context_token_estimate": 23623,
   "visible_body_words": 250,
   "triage_scores": {
-    "1D": 0,
-    "2A": 0,
+    "1A": 0,
     "2D": 0,
     "3D": 0,
     "4A": 0,
     "5D": 0,
-    "6A": 0,
-    "7A": 0
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
   },
   "order": [
-    "6A",
-    "3D",
-    "2A",
-    "5D",
     "2D",
-    "4A",
+    "8A",
+    "6D",
     "7A",
-    "1D"
+    "5D",
+    "4A",
+    "3D",
+    "1A"
   ],
   "attempts": [
     {
-      "word": "6A",
-      "clue": "Operator aiming to run a full timetable despite Sunday travel warnings (rail)",
+      "word": "2D",
+      "clue": "Pet dog planned to join Downing Street",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "LNER",
-          "evidence_quote": "London North Eastern Railway (LNER) is planning to run a full timetable, but expects its services to be “exceptionally busy” with “significantly more customers on board than originally anticipated”.",
-          "normalized": "LNER"
-        }
-      ],
-      "rejections": [],
-      "guess": "LNER",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "3D",
-      "clue": "Holiday shopping day that saw a near 10% decline in UK footfall",
-      "pattern": "Length 6. Pattern: _ _ _ _ N _ . Known: letter 5 = N",
-      "candidates_tried": [
-        {
-          "answer": "BOXING",
-          "evidence_quote": "Boxing Day shopper numbers down almost 10% in UK compared with 2025",
-          "normalized": "BOXING"
-        }
-      ],
-      "rejections": [],
-      "guess": "BOXING",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "2A",
-      "clue": "Nigerian leader nicknamed 'T-Pain' who is pursuing another term (politics)",
-      "pattern": "Length 6. Pattern: _ _ _ _ B _ . Known: letter 5 = B",
-      "candidates_tried": [
-        {
-          "answer": "TINUBU",
-          "evidence_quote": "Economic hardship bites as Nigeria’s president ‘T-Pain’ seeks re-election",
-          "normalized": "TINUBU"
-        }
-      ],
-      "rejections": [],
-      "guess": "TINUBU",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "5D",
-      "clue": "Official whose proposal regarding dogs at 10 Downing Street caused a stir",
-      "pattern": "Length 7. Pattern: _ _ R _ _ _ _ . Known: letter 3 = R",
-      "candidates_tried": [
-        {
-          "answer": "BURNHAM",
+          "answer": "LARRY",
           "evidence_quote": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
-          "normalized": "BURNHAM"
+          "normalized": "LARRY"
         }
       ],
-      "rejections": [],
-      "guess": "BURNHAM",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
-      "word": "2D",
-      "clue": "Band whose obscure track was played by Iva Davies of Icehouse (music)",
-      "pattern": "Length 8. Pattern: T _ _ _ _ _ _ _ . Known: letter 1 = T",
-      "candidates_tried": [],
-      "rejections": [],
+      "rejections": [
+        {
+          "answer": "LARRY",
+          "reason": "wrong_length"
+        }
+      ],
       "guess": "",
       "correct": false,
       "streak_after": 1,
       "llm_error": false
     },
     {
-      "word": "4A",
-      "clue": "Television comedy series credited to Philippa Dunne alongside Motherland",
-      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "word": "8A",
+      "clue": "City player who secured a win at Newcastle",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "AMANDALAND",
-          "evidence_quote": "Philippa Dunne looks back: ‘Anne in Motherland is me at 13, trying to fit in’",
-          "normalized": "AMANDALAND"
+          "answer": "Doku",
+          "evidence_quote": "Doku earns Manchester City win at Newcastle after another Donnarumma howler",
+          "normalized": "DOKU"
+        }
+      ],
+      "rejections": [],
+      "guess": "DOKU",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Dickens novel featured in an anniversary exhibition (5)",
+      "pattern": "Length 5. Pattern: _ _ _ _ K . Known: letter 5 = K",
+      "candidates_tried": [
+        {
+          "answer": "BLEAK",
+          "evidence_quote": "Charles Dickens’ Bleak House decoded in new exhibition to mark 175th anniversary",
+          "normalized": "BLEAK"
+        }
+      ],
+      "rejections": [],
+      "guess": "BLEAK",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "English football division where Pep Guardiola manages a revolution",
+      "pattern": "Length 7. Pattern: _ _ E _ _ _ _ . Known: letter 3 = E",
+      "candidates_tried": [
+        {
+          "answer": "PREMIER",
+          "evidence_quote": "Premier League is tighter than ever but Guardiola’s perpetual revolution is missed",
+          "normalized": "PREMIER"
+        }
+      ],
+      "rejections": [],
+      "guess": "PREMIER",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "German manufacturer chosen to expand the train fleet",
+      "pattern": "Length 7. Pattern: _ _ _ _ E _ _ . Known: letter 5 = E",
+      "candidates_tried": [
+        {
+          "answer": "SIEMENS",
+          "evidence_quote": "The first trains in Eurostar’s depot were French-built, but in 2010 there was a change of tack. Gareth Williams, Eurostar’s general secretary, still remembers the “small thermonuclear diplomatic explosion” when the SNCF-owned train operator picked the German manufacturer Siemens to expand its fleet.",
+          "normalized": "SIEMENS"
+        }
+      ],
+      "rejections": [],
+      "guess": "SIEMENS",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "Train operator planning a partnership with Virgin",
+      "pattern": "Length 8. Pattern: _ _ _ _ S _ _ _ . Known: letter 5 = S",
+      "candidates_tried": [
+        {
+          "answer": "EUROSTAR",
+          "evidence_quote": "Fast track: Eurostar gears up for new future with rival Virgin",
+          "normalized": "EUROSTAR"
+        }
+      ],
+      "rejections": [],
+      "guess": "EUROSTAR",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Newcastle winger who chipped Donnarumma to equalise",
+      "pattern": "Length 6. Pattern: _ _ R _ _ _ . Known: letter 3 = R",
+      "candidates_tried": [
+        {
+          "answer": "DOKU",
+          "evidence_quote": "Doku earns Manchester City win at Newcastle after another Donnarumma howler",
+          "normalized": "DOKU"
         }
       ],
       "rejections": [
         {
-          "answer": "AMANDALAND",
+          "answer": "DOKU",
           "reason": "wrong_length"
         }
       ],
       "guess": "",
       "correct": false,
-      "streak_after": 2,
+      "streak_after": 1,
       "llm_error": false
     },
     {
-      "word": "7A",
-      "clue": "Drink consumed in three cruisers by a teenager before a party began",
+      "word": "1A",
+      "clue": "TV writer and performer behind The Pursuit of Unhappiness",
       "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
       "candidates_tried": [],
       "rejections": [],
       "guess": "",
       "correct": false,
-      "streak_after": 3,
-      "llm_error": false
-    },
-    {
-      "word": "1D",
-      "clue": "Character played by David Suchet in a critical holiday episode review",
-      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "LUDWIG",
-          "evidence_quote": "Ludwig Christmas special review – not even David Suchet can save this weak, will-this-do festive aside",
-          "normalized": "LUDWIG"
-        }
-      ],
-      "rejections": [],
-      "guess": "LUDWIG",
-      "correct": true,
-      "streak_after": 0,
+      "streak_after": 2,
       "llm_error": false
     }
   ]

@@ -1,0 +1,442 @@
+{
+  "puzzle_id": "round-1",
+  "strategy_version": "v0",
+  "news_date": "2026-12-24",
+  "candidates_extracted": 20,
+  "candidates_accepted": 12,
+  "rejections": [
+    {
+      "answer": "DAVINCI",
+      "article_id": "artanddesign/2026/dec/24/the-best-art-photography-and-architecture-of-2026",
+      "evidence_quote": "greater than Leonardo da Vinci",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "EXXON",
+      "article_id": "business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
+      "evidence_quote": "ExxonMobil, the largest western oil company",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "CAMBRIDGE",
+      "article_id": "education/2026/dec/23/2026-university-of-cambridge-chris-smith-jason-arday-wyn-evans",
+      "evidence_quote": "the University of Cambridge",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "CARMEL",
+      "article_id": "us-news/2026/dec/24/clint-eastwood-carmel-california-mayor",
+      "evidence_quote": "The quaint California enclave where Clint Eastwood served as mayor",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "KANE",
+      "article_id": "football/2026/dec/24/harry-kane-gamble-best-world-bayern-munich-england",
+      "evidence_quote": "Harry Kane is the Guardian’s best male footballer in the world.",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "ZELENSKY",
+      "article_id": "science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+      "evidence_quote": "the Ukrainian president, Volodymyr Zelenskyy",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "STARLIN",
+      "article_id": "science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+      "evidence_quote": "SpaceX said it slowed Starlink in Ukraine",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "SANTAR",
+      "article_id": "business/2026/dec/24/santa-rally-ftse-100-stock-markets",
+      "evidence_quote": "a Santa rally",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "HOKUSAI",
+      "article_id": "artanddesign/2026/dec/24/the-best-art-photography-and-architecture-of-2026",
+      "evidence_quote": "Hokusai: Thirty-Six Views of Mount Fuji",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "LEONARD",
+      "article_id": "books/2026/dec/24/the-adventures-of-cliff-booth-by-quentin-tarantino-review-spot-the-differences-from-the-film",
+      "evidence_quote": "and Elmore Leonard",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "FINCHER",
+      "article_id": "books/2026/dec/24/the-adventures-of-cliff-booth-by-quentin-tarantino-review-spot-the-differences-from-the-film",
+      "evidence_quote": "directed by David Fincher",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "CHEVRON",
+      "article_id": "business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
+      "evidence_quote": "Its US rivals Chevron and ConocoPhillips",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "EXXON",
+      "article_id": "business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
+      "evidence_quote": "ExxonMobil, the largest western oil company",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "TOKVSIG",
+      "article_id": "education/2026/dec/23/2026-university-of-cambridge-chris-smith-jason-arday-wyn-evans",
+      "evidence_quote": "the broadcaster Sandi Toksvig",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "NAMIBIA",
+      "article_id": "film/2026/dec/24/king-review-shah-rukh-khan-glorious-dadsploitation-suhana-khan",
+      "evidence_quote": "we head to Japan and Namibia",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "DETROIT",
+      "article_id": "film/2026/dec/24/shah-rukh-khan-mania-king-bollywood-movie-india",
+      "evidence_quote": "as far afield as Detroit and Dubai",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "KERALA",
+      "article_id": "film/2026/dec/24/shah-rukh-khan-mania-king-bollywood-movie-india",
+      "evidence_quote": "From Mumbai to the Malabar Coast",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "ADEELE",
+      "article_id": "uk-news/2026/dec/24/mars-tapes-manchester-uk-music-cassette-shop",
+      "evidence_quote": "music videos from artists such as Idles and Adele.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "PUNJAB",
+      "article_id": "film/2026/dec/24/shah-rukh-khan-mania-king-bollywood-movie-india",
+      "evidence_quote": "village halls of rural Punjab",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "BOMBAY",
+      "article_id": "film/2026/dec/24/shah-rukh-khan-mania-king-bollywood-movie-india",
+      "evidence_quote": "after Bombay was for decades the centre of the pan-Indian film industry",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "PANDORA",
+      "article_id": "tv-and-radio/2026/dec/24/au-revoir-emily-in-paris-ending-comfort-tv",
+      "evidence_quote": "The Mamma Mia! films are heavily referenced in these episodes",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "AMAZON",
+      "article_id": "tv-and-radio/2026/dec/24/emily-in-paris-review-netflix",
+      "evidence_quote": "And yet, over five seasons, this Lily Collins vehicle has leaned into its outlandish qualities",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "SAMSUNG",
+      "article_id": "games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia",
+      "evidence_quote": "Every train, tram, bus, and plane is live.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "MCDONALD",
+      "article_id": "lifeandstyle/2026/dec/24/working-christmas-waiting-tables-holidays",
+      "evidence_quote": "Instead of seeing my own family year after year, I’ve been part of thousands of family celebrations.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "VOLVO",
+      "article_id": "games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia",
+      "evidence_quote": "Every train, tram, bus, and plane is live.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "SONY",
+      "article_id": "film/2026/dec/24/avengers-doomsday-post-credits-marvel-taking-fans-granted-bad-idea",
+      "evidence_quote": "Disney’s new Infinity Vision branding (more on which later).",
+      "reason": "unknown_article_id"
+    },
+    {
+      "answer": "AUDI",
+      "article_id": "games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia",
+      "evidence_quote": "you can play as an animal, car, helicopter, plane or balloon.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "BARBIE",
+      "article_id": "lifeandstyle/2026/dec/24/the-gift-that-changed-me-the-2ft-dinosaur-that-gave-me-confidence-on-my-first-day-at-school",
+      "evidence_quote": "My plastic brachiosaurus must have been an icon of 90s kids’ consumerism",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "TIKTOK",
+      "article_id": "world/2026/dec/24/thursday-briefing-how-much-of-2026-do-you-remember-try-our-quiz",
+      "evidence_quote": "c) People playing TikToks out loud on trains",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "ROLEX",
+      "article_id": "uk-news/2026/dec/23/al-carns-thieves-steal-military-medals-burglary-dorset",
+      "evidence_quote": "Thieves have stolen all the military medals and commemorative watches",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "CHANEL",
+      "article_id": "tv-and-radio/2026/dec/24/au-revoir-emily-in-paris-ending-comfort-tv",
+      "evidence_quote": "a city of endless parties, high glamour",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "EPSON",
+      "article_id": "uk-news/2026/dec/24/mars-tapes-manchester-uk-music-cassette-shop",
+      "evidence_quote": "business is booming. Mars Tapes opened in 2019",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "ADIDAS",
+      "article_id": "football/2026/dec/24/the-100-best-male-footballers-2026-what-we-learned-from-the-data",
+      "evidence_quote": "Harry Kane is the Guardian’s best male footballer in the world.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "GUCCI",
+      "article_id": "tv-and-radio/2026/dec/24/au-revoir-emily-in-paris-ending-comfort-tv",
+      "evidence_quote": "high glamour, and handsome if untrustworthy men",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "SUBWAY",
+      "article_id": "lifeandstyle/2026/dec/24/working-christmas-waiting-tables-holidays",
+      "evidence_quote": "I like seeing which families dress up and which are comfortable going out for a nice meal",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "LENOVO",
+      "article_id": "technology/2026/dec/24/ai-bots-threaten-public-access-to-uk-cultural-archives",
+      "evidence_quote": "Cultural heritage institutions – including museums, galleries and archives",
+      "reason": "unknown_article_id"
+    },
+    {
+      "answer": "SKYPE",
+      "article_id": "science/2026/dec/23/spacex-starlink-ukraine-drone-use",
+      "evidence_quote": "SpaceX said it imposed speed limits on Ukraine’s access to Starlink satellite internet",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "INTEL",
+      "article_id": "us-news/2026/dec/24/first-thing-us-china-trade-truce-extended-ai-chip-tension-nvidia",
+      "evidence_quote": "Congress passed a bill aimed at blocking Beijing’s access to highly sensitive US-manufactured artificial intelligence technology",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "CIGNA",
+      "article_id": "us-news/2026/dec/23/democrats-eisenkot-letter",
+      "evidence_quote": "Many have died of preventable causes while waiting for evacuation authorization.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "PUMA",
+      "article_id": "football/2026/dec/24/the-100-best-male-footballers-2026-what-we-learned-from-the-data",
+      "evidence_quote": "Harry Kane is the Guardian’s best male footballer in the world.",
+      "reason": "answer_not_in_quote"
+    }
+  ],
+  "selection_rung": "relaxed_composition",
+  "target_composition": {
+    "headline": 4,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 1
+  },
+  "realized_composition": {
+    "headline": 3,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 2,
+    "stretch": 1
+  },
+  "composition_bounds": {
+    "headline": [
+      3,
+      5
+    ],
+    "body_sports": [
+      1,
+      8
+    ],
+    "body_entertainment": [
+      1,
+      8
+    ],
+    "body_current_affairs": [
+      1,
+      8
+    ],
+    "stretch": [
+      0,
+      1
+    ]
+  },
+  "placed_words": [
+    {
+      "id": "1A",
+      "answer": "BUNKER",
+      "group": "stretch",
+      "topic": "other"
+    },
+    {
+      "id": "2D",
+      "answer": "EXMOOR",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "3A",
+      "answer": "BONEYM",
+      "group": "body_entertainment",
+      "topic": "entertainment"
+    },
+    {
+      "id": "3D",
+      "answer": "BAGGIES",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
+      "id": "4D",
+      "answer": "EMILY",
+      "group": "headline",
+      "topic": "entertainment"
+    },
+    {
+      "id": "5D",
+      "answer": "FARAGE",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "6A",
+      "answer": "ALTRIA",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "7A",
+      "answer": "ISTANBUL",
+      "group": "headline",
+      "topic": "sports"
+    }
+  ],
+  "judge_results": {
+    "1A": {
+      "word_id": "1A",
+      "supported": true,
+      "unique_fit": false,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": false,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 2,
+      "passed": false
+    },
+    "2D": {
+      "word_id": "2D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "3D": {
+      "word_id": "3D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "4A": {
+      "word_id": "4A",
+      "supported": true,
+      "unique_fit": false,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
+    },
+    "4D": {
+      "word_id": "4D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": false,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
+    },
+    "5D": {
+      "word_id": "5D",
+      "supported": true,
+      "unique_fit": false,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
+    },
+    "6A": {
+      "word_id": "6A",
+      "supported": true,
+      "unique_fit": false,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
+    },
+    "7A": {
+      "word_id": "7A",
+      "supported": true,
+      "unique_fit": false,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
+    }
+  },
+  "excluded_after_judge": [
+    "4D"
+  ],
+  "llm_calls": {
+    "creator_bulk": 11,
+    "creator_polish": 1,
+    "judge": 1
+  }
+}

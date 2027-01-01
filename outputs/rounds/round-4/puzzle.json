@@ -2,42 +2,28 @@
   "puzzle_id": "round-4",
   "news_date": "2026-12-27",
   "grid": [
-    "L#TINUBU#",
-    "U#Y###O##",
-    "DERRY#X#B",
-    "W#A###I#U",
-    "I#N##LNER",
-    "G#N###G#N",
-    "#VODKA##H",
-    "##S#####A",
-    "########M"
+    "LARRY###M",
+    "#X######U",
+    "#EUROSTAR",
+    "#L###I##P",
+    "##B##E##H",
+    "##L##M##Y",
+    "PREMIER##",
+    "##A##N###",
+    "DOKU#S###"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
-      "row": 1,
-      "col": 1,
-      "answer": "LUDWIG",
-      "clue": "Character played by David Suchet in a critical holiday episode review",
-      "topic": "entertainment",
-      "source": {
-        "title": "Ludwig Christmas special review – not even David Suchet can save this weak, will-this-do festive aside",
-        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/26/ludwig-christmas-special-review-not-even-david-suchet-can-save-it",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "2A",
+      "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 3,
-      "answer": "TINUBU",
-      "clue": "Nigerian leader nicknamed 'T-Pain' who is pursuing another term (politics)",
-      "topic": "current_affairs",
+      "col": 1,
+      "answer": "LARRY",
+      "clue": "TV writer and performer behind The Pursuit of Unhappiness",
+      "topic": "entertainment",
       "source": {
-        "title": "Economic hardship bites as Nigeria’s president ‘T-Pain’ seeks re-election",
-        "url": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu",
+        "title": "‘The ick to end all icks!’ It’s the TV letdowns of the year",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/27/tv-letdowns-flops-2026",
         "published_date": "2026-12-27"
       }
     },
@@ -45,51 +31,9 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 3,
-      "answer": "TYRANNOS",
-      "clue": "Band whose obscure track was played by Iva Davies of Icehouse (music)",
-      "topic": "entertainment",
-      "source": {
-        "title": "Iva Davies from Icehouse: ‘It was extraordinary after 30-odd years to meet Robert from Poland!’",
-        "url": "https://www.theguardian.com/culture/2026/dec/27/iva-davies-from-icehouse-meets-fan-robert-from-poland",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 1,
-      "col": 7,
-      "answer": "BOXING",
-      "clue": "Holiday shopping day that saw a near 10% decline in UK footfall",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Boxing Day shopper numbers down almost 10% in UK compared with 2025",
-        "url": "https://www.theguardian.com/business/2026/dec/27/fewer-shoppers-uk-high-streets-boxing-day-budgets-weather",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "4A",
-      "direction": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "DERRY",
-      "clue": "Television comedy series credited to Philippa Dunne alongside Motherland",
-      "topic": "other",
-      "source": {
-        "title": "Philippa Dunne looks back: ‘Anne in Motherland is me at 13, trying to fit in’",
-        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/27/philippa-dunne-actor-writer-looks-back-anne-motherland-amandaland",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "BURNHAM",
-      "clue": "Official whose proposal regarding dogs at 10 Downing Street caused a stir",
+      "col": 2,
+      "answer": "AXEL",
+      "clue": "Pet dog planned to join Downing Street",
       "topic": "other",
       "source": {
         "title": "Cat-astrophe at No 10? Burnham’s pet dog plan gives staff paws for thought",
@@ -98,16 +42,58 @@
       }
     },
     {
-      "id": "6A",
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "MURPHY",
+      "clue": "Newcastle winger who chipped Donnarumma to equalise",
+      "topic": "sports",
+      "source": {
+        "title": "Doku earns Manchester City win at Newcastle after another Donnarumma howler",
+        "url": "https://www.theguardian.com/football/2026/dec/26/newcastle-manchester-city-premier-league-match-report",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
       "direction": "across",
-      "row": 5,
-      "col": 6,
-      "answer": "LNER",
-      "clue": "Operator aiming to run a full timetable despite Sunday travel warnings (rail)",
+      "row": 3,
+      "col": 2,
+      "answer": "EUROSTAR",
+      "clue": "Train operator planning a partnership with Virgin",
       "topic": "current_affairs",
       "source": {
-        "title": "Rail passengers urged to avoid Sunday travel across northern England and to Scotland",
-        "url": "https://www.theguardian.com/uk-news/2026/dec/27/rail-passengers-avoid-travel-northern-england-scotland",
+        "title": "Fast track: Eurostar gears up for new future with rival Virgin",
+        "url": "https://www.theguardian.com/business/2026/dec/27/eurostar-virgin-share-london-depot",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "SIEMENS",
+      "clue": "German manufacturer chosen to expand the train fleet",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Fast track: Eurostar gears up for new future with rival Virgin",
+        "url": "https://www.theguardian.com/business/2026/dec/27/eurostar-virgin-share-london-depot",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "BLEAK",
+      "clue": "Dickens novel featured in an anniversary exhibition (5)",
+      "topic": "entertainment",
+      "source": {
+        "title": "Charles Dickens’ Bleak House decoded in new exhibition to mark 175th anniversary",
+        "url": "https://www.theguardian.com/artanddesign/2026/dec/27/charles-dickens-bleak-house-exhibition-175th-anniversary",
         "published_date": "2026-12-27"
       }
     },
@@ -115,13 +101,27 @@
       "id": "7A",
       "direction": "across",
       "row": 7,
-      "col": 2,
-      "answer": "VODKA",
-      "clue": "Drink consumed in three cruisers by a teenager before a party began",
-      "topic": "other",
+      "col": 1,
+      "answer": "PREMIER",
+      "clue": "English football division where Pep Guardiola manages a revolution",
+      "topic": "sports",
       "source": {
-        "title": "The party that went wrong: I was 16, my parents were away – and drinking was only my first mistake",
-        "url": "https://www.theguardian.com/lifeandstyle/2026/dec/27/the-party-that-went-wrong-i-was-16-my-parents-were-away-and-drinking-was-only-my-first-mistake",
+        "title": "Premier League is tighter than ever but Guardiola’s perpetual revolution is missed",
+        "url": "https://www.theguardian.com/football/2026/dec/26/premier-league-tighter-than-ever-pep-guardiola-football",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "DOKU",
+      "clue": "City player who secured a win at Newcastle",
+      "topic": "sports",
+      "source": {
+        "title": "Doku earns Manchester City win at Newcastle after another Donnarumma howler",
+        "url": "https://www.theguardian.com/football/2026/dec/26/newcastle-manchester-city-premier-league-match-report",
         "published_date": "2026-12-27"
       }
     }
@@ -131,78 +131,114 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "6A",
+          "word": "2D",
           "guess": ""
         },
         {
-          "word": "4A",
-          "guess": ""
+          "word": "8A",
+          "guess": "DOKU"
+        },
+        {
+          "word": "6D",
+          "guess": "BLEAK"
         },
         {
           "word": "7A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "5D",
           "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "MURPHY"
+        },
+        {
+          "word": "4A",
+          "guess": "EUROSTAR"
         }
       ],
-      "gave_up": true,
-      "words_solved": 0
+      "gave_up": false,
+      "words_solved": 5
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "6A",
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "DOKU"
+        },
+        {
+          "word": "6D",
+          "guess": "BLEAK"
+        },
+        {
+          "word": "7A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "LARRY"
+        },
+        {
+          "word": "3D",
           "guess": ""
         },
         {
           "word": "4A",
-          "guess": ""
-        },
-        {
-          "word": "7A",
-          "guess": ""
-        },
-        {
-          "word": "1D",
-          "guess": "SUCHET"
+          "guess": "EUROSTAR"
         }
       ],
-      "gave_up": true,
-      "words_solved": 0
+      "gave_up": false,
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "6A",
-          "guess": "LNER"
-        },
-        {
-          "word": "3D",
-          "guess": "BOXING"
-        },
-        {
-          "word": "2A",
-          "guess": "TINUBU"
-        },
-        {
-          "word": "5D",
-          "guess": "BURNHAM"
-        },
-        {
           "word": "2D",
           "guess": ""
         },
         {
-          "word": "4A",
-          "guess": ""
+          "word": "8A",
+          "guess": "DOKU"
+        },
+        {
+          "word": "6D",
+          "guess": "BLEAK"
         },
         {
           "word": "7A",
+          "guess": "PREMIER"
+        },
+        {
+          "word": "5D",
+          "guess": "SIEMENS"
+        },
+        {
+          "word": "4A",
+          "guess": "EUROSTAR"
+        },
+        {
+          "word": "3D",
           "guess": ""
         },
         {
-          "word": "1D",
-          "guess": "LUDWIG"
+          "word": "1A",
+          "guess": ""
         }
       ],
       "gave_up": false,

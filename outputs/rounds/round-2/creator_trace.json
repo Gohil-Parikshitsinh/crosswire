@@ -2,144 +2,239 @@
   "puzzle_id": "round-2",
   "strategy_version": "v1",
   "news_date": "2026-12-25",
-  "candidates_extracted": 22,
-  "candidates_accepted": 15,
+  "candidates_extracted": 20,
+  "candidates_accepted": 6,
   "rejections": [
     {
-      "answer": "SALESHARKS",
-      "article_id": "sport/2026/dec/25/rugby-union-prem-sale-gloucester-alex-sanderson",
-      "evidence_quote": "few places quite as jovial as Sale Sharks right now",
-      "reason": "length_out_of_bounds"
+      "answer": "WHAM",
+      "article_id": "music/2026/dec/25/wham-last-christmas-uk-christmas-no-1",
+      "evidence_quote": "Wham! have secured this year’s UK Christmas No 1 with their festive classic Last Christmas",
+      "reason": "unpleasant_source"
     },
     {
-      "answer": "CHARLOT",
-      "article_id": "uk-news/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity",
-      "evidence_quote": "The king has said artificial intelligence has the potential for “tremendous good and also for great harm” in his Christmas address",
-      "reason": "answer_not_in_quote"
-    },
-    {
-      "answer": "KURRIMINE",
-      "article_id": "australia-news/2026/dec/26/my-summer-happy-place-queensland-house-up-north",
-      "evidence_quote": "everyone else as Kurrimine Beach",
-      "reason": "length_out_of_bounds"
-    },
-    {
-      "answer": "RAMSEY",
-      "article_id": "football/2026/dec/25/aaron-ramsey-bristol-city-top-target-manager-oxford",
-      "evidence_quote": "Bristol City have held talks with Aaron Ramsey",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "HEDGES",
-      "article_id": "environment/2026/dec/25/hedgelaying-course-ancient-craft-conservation",
-      "evidence_quote": "There are about 35 different styles of hedgelaying",
-      "reason": "answer_not_in_quote"
-    },
-    {
-      "answer": "STARLITE",
+      "answer": "NASA",
       "article_id": "science/2026/dec/25/nasa-2027-plans",
-      "evidence_quote": "un-crewed return to flight of Boeing’s Starliner capsule",
-      "reason": "answer_not_in_quote"
-    },
-    {
-      "answer": "STURGEON",
-      "article_id": "tv-and-radio/2026/dec/25/best-tv-shows-christmas-streaming",
-      "evidence_quote": "a group of girls plagued by visions with a hint of the demonic",
-      "reason": "answer_not_in_quote"
+      "evidence_quote": "these are biggest highlights – and challenges – for Nasa and its private partners in 2027",
+      "reason": "unpleasant_source"
     },
     {
       "answer": "MOG",
       "article_id": "tv-and-radio/2026/dec/25/christmas-day-tv-richard-curtis-new-romcom",
-      "evidence_quote": "Poor Mog hides in the attic after being told off for doing a poo in Mr Thomas’s chair.",
+      "evidence_quote": "Mog’s Bad Thing 7.40pm, Channel 4 A charming 30 minutes spent in the company of Judith Kerr’s beautifully animated tabby cat.",
       "reason": "length_out_of_bounds"
     },
     {
-      "answer": "GEMINI",
-      "article_id": "science/2026/dec/24/doctors-ai-abandon-medical-advice-patients",
-      "evidence_quote": "Across 360 conversations with versions of GPT, Gemini and Claude",
+      "answer": "ABAZA",
+      "article_id": "world/2026/dec/25/russia-brown-bear-attacks-rise",
+      "evidence_quote": "the threat to this Siberian town comes not from Ukrainian forces, but from a rather more familiar adversary: the brown bear.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "NEPAL",
+      "article_id": "world/2026/dec/25/nepal-flood-survivors-depair-slow-progress",
+      "evidence_quote": "The floods that struck Nepal in late August were one of the deadliest natural disasters ever to hit the small Himalayan country",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "EDINBURGH",
+      "article_id": "politics/2026/dec/25/replacing-the-house-of-lords-has-to-be-done-the-right-way",
+      "evidence_quote": "MPs are constantly required to write to, meet, broadcast to and generally make themselves visible to their constituents",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "SZOBOSZL",
+      "article_id": "football/2026/dec/25/dominik-szoboszlai-liverpool-andoni-iraola-position-tactics-midfield",
+      "evidence_quote": "Andoni Iraola has said Dominik Szoboszlai’s return to right-back is no reflection on his performances",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "STAY",
+      "article_id": "tv-and-radio/2026/dec/25/best-tv-shows-christmas-streaming",
+      "evidence_quote": "The Body does feel as if Netflix got the flipchart out and asked how it could cook up the most attention-grabbing teen drama",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "HMRC",
+      "article_id": "politics/2026/dec/25/hmrc-overdue-tax-vat-paye",
+      "evidence_quote": "HM Revenue and Customs to collect income tax and national insurance from employees’ salaries.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "EPA",
+      "article_id": "environment/2026/dec/25/great-lakes-algae-drones",
+      "evidence_quote": "Fifteen waterways within the Great Lakes watershed currently fall into the Environmental Protection Agency’s areas of concern",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "DWP",
+      "article_id": "politics/2026/dec/25/gus-o-donnell-whitehall-civil-service-ai",
+      "evidence_quote": "Several government services have been hit by AI attacks, including most recently an attempt to breach the defences of the Department and Work and Pensions",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "AI",
+      "article_id": "politics/2026/dec/25/kings-christmas-address-warns-against-letting-white-heat-of-ai-eclipse-light-of-humanity",
+      "evidence_quote": "The king has said artificial intelligence has the potential for “tremendous good and also for great harm”",
+      "reason": "unknown_article_id"
+    },
+    {
+      "answer": "VAT",
+      "article_id": "politics/2026/dec/25/hmrc-overdue-tax-vat-paye",
+      "evidence_quote": "The figure includes overdue corporation tax, VAT and pay as you earn",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "TRUCE",
+      "article_id": "world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
+      "evidence_quote": "the trio of two-day truces – which are scheduled to be observed during Christmas, new year and the Russian Orthodox Christmas",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "VILLAS",
+      "article_id": "football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend",
+      "evidence_quote": "Recent recruits excelling for Villa and Leeds",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "CHELSEA",
+      "article_id": "football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend",
+      "evidence_quote": "Nicolas Jackson did not score against Chelsea on Monday",
       "reason": "article_already_used"
     },
     {
-      "answer": "SALFORD",
-      "article_id": "sport/2026/dec/25/rugby-union-prem-sale-gloucester-alex-sanderson",
-      "evidence_quote": "If you are looking for some Christmas cheer across the Prem this festive period then there are few places quite as jovial as Sale Sharks right now",
+      "answer": "EVERTON",
+      "article_id": "football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend",
+      "evidence_quote": "when lambasting the forward during Everton’s defeat at Nottingham Forest",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "KLIPSCH",
+      "article_id": "tv-and-radio/2026/dec/25/best-tv-shows-christmas-streaming",
+      "evidence_quote": "the 00s soundtrack – Goodies by Ciara, Kylie Minogue’s Confide in Me, Daddy Yankee’s",
       "reason": "answer_not_in_quote"
     },
     {
-      "answer": "STRANGE",
-      "article_id": "lifeandstyle/2026/dec/25/christmas-day-1906-charity-hotpots-distributed-manchester-liverpool",
-      "evidence_quote": "The Liverpool hotpots The Liverpool Christmas Hotpot Committee created a record this year in distributing yesterday over 8,000 large hotpots",
+      "answer": "CADDIS",
+      "article_id": "environment/2026/dec/25/great-lakes-algae-drones",
+      "evidence_quote": "Kendall Byrd and his colleagues at startup Caddis Technologies, have developed an autonomous drone",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "MUBI",
+      "article_id": "tv-and-radio/2026/dec/25/the-seven-best-films-to-watch-on-tv-this-week",
+      "evidence_quote": "Out now, Mubi",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "GLOS",
+      "article_id": "sport/2026/dec/25/rugby-union-prem-sale-gloucester-alex-sanderson",
+      "evidence_quote": "starting with Saturday’s home clash with Gloucester that could ignite their top-four chances.",
       "reason": "answer_not_in_quote"
     }
   ],
-  "selection_rung": "targeted_extraction",
+  "selection_rung": "relaxed_composition",
   "target_composition": {
-    "headline": 5,
+    "headline": 4,
     "body_sports": 1,
     "body_entertainment": 1,
     "body_current_affairs": 1,
-    "stretch": 0
+    "stretch": 1
   },
   "realized_composition": {
-    "headline": 5,
+    "headline": 3,
     "body_sports": 1,
-    "body_entertainment": 1,
-    "body_current_affairs": 1,
+    "body_entertainment": 2,
+    "body_current_affairs": 2,
     "stretch": 0
   },
+  "composition_bounds": {
+    "headline": [
+      3,
+      5
+    ],
+    "body_sports": [
+      1,
+      8
+    ],
+    "body_entertainment": [
+      1,
+      8
+    ],
+    "body_current_affairs": [
+      1,
+      8
+    ],
+    "stretch": [
+      0,
+      1
+    ]
+  },
+  "floor_relaxed": [],
   "placed_words": [
     {
       "id": "1A",
-      "answer": "BUMBA",
+      "answer": "PUTIN",
       "group": "body_current_affairs",
       "topic": "current_affairs"
     },
     {
-      "id": "2D",
-      "answer": "MONA",
-      "group": "body_entertainment",
-      "topic": "other"
-    },
-    {
-      "id": "3D",
-      "answer": "DRONES",
+      "id": "1D",
+      "answer": "PANDA",
       "group": "headline",
       "topic": "current_affairs"
     },
     {
-      "id": "4D",
+      "id": "2D",
+      "answer": "CORNWALL",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "3D",
       "answer": "HEGSETH",
       "group": "headline",
       "topic": "current_affairs"
     },
     {
-      "id": "5A",
-      "answer": "CLARE",
-      "group": "headline",
-      "topic": "entertainment"
-    },
-    {
-      "id": "6D",
-      "answer": "STAYUP",
+      "id": "4A",
+      "answer": "LEEDS",
       "group": "body_sports",
       "topic": "sports"
     },
     {
-      "id": "7A",
-      "answer": "ZELENSKY",
-      "group": "headline",
-      "topic": "current_affairs"
+      "id": "5D",
+      "answer": "BJORK",
+      "group": "body_entertainment",
+      "topic": "entertainment"
     },
     {
-      "id": "8A",
-      "answer": "WHAM",
-      "group": "headline",
+      "id": "6A",
+      "answer": "EUPHORIA",
+      "group": "body_entertainment",
       "topic": "entertainment"
+    },
+    {
+      "id": "7A",
+      "answer": "SHARKS",
+      "group": "headline",
+      "topic": "sports"
     }
   ],
   "judge_results": {
     "1A": {
       "word_id": "1A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "1D": {
+      "word_id": "1D",
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
@@ -174,8 +269,8 @@
       "fairness": 5,
       "passed": true
     },
-    "4D": {
-      "word_id": "4D",
+    "4A": {
+      "word_id": "4A",
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
@@ -186,8 +281,8 @@
       "fairness": 5,
       "passed": true
     },
-    "5A": {
-      "word_id": "5A",
+    "5D": {
+      "word_id": "5D",
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
@@ -198,8 +293,8 @@
       "fairness": 5,
       "passed": true
     },
-    "6D": {
-      "word_id": "6D",
+    "6A": {
+      "word_id": "6A",
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
@@ -212,18 +307,6 @@
     },
     "7A": {
       "word_id": "7A",
-      "supported": true,
-      "unique_fit": true,
-      "leaks_answer": false,
-      "breakfast_ok": true,
-      "news_specific": true,
-      "all_claims_supported": true,
-      "solvable_from_title": true,
-      "fairness": 5,
-      "passed": true
-    },
-    "8A": {
-      "word_id": "8A",
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,

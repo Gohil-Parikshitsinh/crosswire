@@ -29,7 +29,7 @@
     "beam": 4
   },
   "lessons": [
-    "Round 1: 1D (body_entertainment) and 4A (body_sports) missed by their own domain fans, showing directness=4 allows clues to be too oblique for obscure body terms.",
-    "Round 1: 6D (headline) was missed by current_affairs_fan despite topic alignment, indicating headline clues also require unambiguous framing."
+    "Round 2 (1D): headline answers can still be missed by all three personas when the clue is not direct enough.",
+    "Round 2 (1A): body_current_affairs answers can miss current_affairs_fan while being solved by another fan, contributing to under-solving."
   ]
 }

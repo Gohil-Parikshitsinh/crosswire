@@ -29,8 +29,8 @@
     "beam": 4
   },
   "lessons": [
-    "Round 4: Fallback stretch words (4A, 7A) placed early in the clue order trigger immediate 3- and 4-miss give-up streaks, blocking sports_fan and entertainment_fan from reaching headline words.",
-    "Round 4: Headline clue 1D missed by entertainment_fan confirms that clues.directness 4 still allows ambiguity on high-visibility items and must be at 5.",
-    "Round 5: Missing 2D (headline/sports) and 5D (body_sports) left sports_fan at 4/8 despite attempting all 8 clues, showing clue phrasing or wordplay can still break own-topic and headline items at directness=5."
+    "Round 3 (6A, 7A): headline answers are not always solved universally and can miss out-of-topic personas when clues are not straightforward.",
+    "Round 4 (1A, 3D, 5D): Topic fans consistently solve their respective body clues under wordplay=0 and directness=4 without giving up.",
+    "Round 5 (2A, 5A, 7A): Headline answers are still not universally solved at wordplay_max=0 and directness=4, with individual personas missing up to two headlines."
   ]
 }

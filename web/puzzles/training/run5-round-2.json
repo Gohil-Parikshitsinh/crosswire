@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-2",
+  "news_date": "2026-12-25",
+  "grid": [
+    "###PUTIN#",
+    "###A####C",
+    "#H#N####O",
+    "LEEDS#B#R",
+    "#G#A##J#N",
+    "#S####O#W",
+    "#EUPHORIA",
+    "#T####K#L",
+    "SHARKS##L"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "PUTIN",
+      "clue": "President who claimed no truce requests came from Ukraine",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+        "url": "https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "PANDA",
+      "clue": "Rare albino bear seen surviving to maturity in China",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Rare all-white panda in China makes ‘amazing’ survival into adulthood",
+        "url": "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "CORNWALL",
+      "clue": "Region where holiday swims were cut over RNLI safety rules",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Several UK festive swims cancelled over new water safety guidelines",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/24/several-uk-festive-swims-cancelled-over-new-water-safety-guidelines",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "HEGSETH",
+      "clue": "Official reportedly backing Defense Department aid for ICE removals",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Hegseth reportedly approves Pentagon support for ICE deportation flights",
+        "url": "https://www.theguardian.com/us-news/2026/dec/24/hegseth-pentagon-support-for-ice-deportation-flights",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "LEEDS",
+      "clue": "English football club whose recent recruits are playing well",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League: 10 things to look out for this weekend",
+        "url": "https://www.theguardian.com/football/2026/dec/24/premier-league-10-things-to-look-out-for-this-weekend",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "BJORK",
+      "clue": "Musical artist featured on Strictly Come Dancing's holiday playlist",
+      "topic": "entertainment",
+      "source": {
+        "title": "Strictly Come Dancing Christmas Special 2026 – join in the cha-cha-chat",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/strictly-come-dancing-christmas-special-2026-join-in-the-cha-cha-chat",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "EUPHORIA",
+      "clue": "Hit drama series cited as a comparison for binge-worthy TV",
+      "topic": "entertainment",
+      "source": {
+        "title": "The 12 streams of Christmas – it’s the best TV shows to binge this break ",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/25/best-tv-shows-christmas-streaming",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SHARKS",
+      "clue": "Northern rugby team whose coach is happy with their fightback",
+      "topic": "sports",
+      "source": {
+        "title": "‘We don’t mind being underdogs up north’: Alex Sanderson smiling again as Sale Sharks bite back",
+        "url": "https://www.theguardian.com/sport/2026/dec/25/rugby-union-prem-sale-gloucester-alex-sanderson",
+        "published_date": "2026-12-25"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "LEEDS"
+        },
+        {
+          "word": "3D",
+          "guess": "HEGSETH"
+        },
+        {
+          "word": "7A",
+          "guess": "SHARKS"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PUTIN"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "BJORK"
+        },
+        {
+          "word": "6A",
+          "guess": "EUPHORIA"
+        },
+        {
+          "word": "3D",
+          "guess": "HEGSETH"
+        },
+        {
+          "word": "7A",
+          "guess": "SHARKS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "SHARKS"
+        },
+        {
+          "word": "3D",
+          "guess": "HEGSETH"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "CORNWALL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

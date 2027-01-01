@@ -3,62 +3,118 @@
   "puzzle_id": "round-2",
   "closed_book": false,
   "prompt_version": "52c89ebbe3d5",
-  "context_sha256": "973157c7cf4c2198cf5cc364c7133356c103baccfbc24a313c93d132b6f54a28",
-  "context_token_estimate": 8803,
+  "context_sha256": "d2fc4fb11fac1843c14bbea6083257757433b6670bacb326af0f2efe1ccf3c2b",
+  "context_token_estimate": 8407,
   "visible_body_words": 250,
   "triage_scores": {
     "1A": 0,
+    "1D": 0,
     "2D": 0,
     "3D": 0,
-    "4D": 0,
-    "5A": 0,
-    "6D": 0,
-    "7A": 0,
-    "8A": 0
+    "4A": 0,
+    "5D": 0,
+    "6A": 0,
+    "7A": 0
   },
   "order": [
-    "2D",
-    "8A",
-    "4D",
-    "5A",
-    "7A",
     "1A",
+    "1D",
+    "4A",
+    "5D",
+    "6A",
     "3D",
-    "6D"
+    "7A",
+    "2D"
   ],
   "attempts": [
     {
-      "word": "2D",
-      "clue": "Sister accused of talking to plants in a personal story about a music box",
-      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [],
+      "word": "1A",
+      "clue": "President who claimed no truce requests came from Ukraine",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "PUTIN",
+          "evidence_quote": "Ukraine war briefing: Christmas ceasefire a ‘breath of fresh air’ say soldiers on the frontline",
+          "normalized": "PUTIN"
+        }
+      ],
       "rejections": [],
+      "guess": "PUTIN",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Rare albino bear seen surviving to maturity in China",
+      "pattern": "Length 5. Pattern: P _ _ _ _ . Known: letter 1 = P",
+      "candidates_tried": [
+        {
+          "answer": "PANDA",
+          "evidence_quote": "Rare all-white giant panda in China makes ‘amazing’ survival into adulthood",
+          "normalized": "PANDA"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "PANDA",
+          "reason": "ungrounded"
+        }
+      ],
       "guess": "",
       "correct": false,
       "streak_after": 1,
       "llm_error": false
     },
     {
-      "word": "8A",
-      "clue": "Band whose hit topped the holiday charts for the third time",
-      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "word": "4A",
+      "clue": "English football club whose recent recruits are playing well",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Musical artist featured on Strictly Come Dancing's holiday playlist",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "WHAM",
-          "evidence_quote": "Wham! have secured this year’s UK Christmas No 1 with their festive classic Last Christmas, coinciding with the 10th anniversary of George Michael’s death.",
-          "normalized": "WHAM"
+          "answer": "BJÖRK",
+          "evidence_quote": "There’s no Mariah Carey on the playlist but we will hear blasts of Michael Bublé, Stevie Wonder, Shakin’ Stevens, Björk and Kylie.",
+          "normalized": "BJORK"
         }
       ],
       "rejections": [],
-      "guess": "WHAM",
+      "guess": "BJORK",
       "correct": true,
       "streak_after": 0,
       "llm_error": false
     },
     {
-      "word": "4D",
-      "clue": "Official who reportedly authorized military aid for immigration enforcement air travel",
-      "pattern": "Length 7. Pattern: _ _ _ _ _ _ H . Known: letter 7 = H",
+      "word": "6A",
+      "clue": "Hit drama series cited as a comparison for binge-worthy TV",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ R _ _ . Known: letter 6 = R",
+      "candidates_tried": [
+        {
+          "answer": "EUPHORIA",
+          "evidence_quote": "It has been compared to everything from Cruel Intentions to Euphoria, Spring Breakers to Yellowjackets ...",
+          "normalized": "EUPHORIA"
+        }
+      ],
+      "rejections": [],
+      "guess": "EUPHORIA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Official reportedly backing Defense Department aid for ICE removals",
+      "pattern": "Length 7. Pattern: _ _ _ _ E _ _ . Known: letter 5 = E",
       "candidates_tried": [
         {
           "answer": "HEGSETH",
@@ -73,92 +129,36 @@
       "llm_error": false
     },
     {
-      "word": "5A",
-      "clue": "Presenter named the new face of Desert Island Discs",
-      "pattern": "Length 5. Pattern: _ _ _ _ E . Known: letter 5 = E",
-      "candidates_tried": [
-        {
-          "answer": "CLARE",
-          "evidence_quote": "Clare Balding will give a new lease of life to Desert Island Discs",
-          "normalized": "CLARE"
-        }
-      ],
-      "rejections": [],
-      "guess": "CLARE",
-      "correct": true,
-      "streak_after": 0,
-      "llm_error": false
-    },
-    {
       "word": "7A",
-      "clue": "Leader who advocated extending the halt to fighting between Russia and Ukraine",
-      "pattern": "Length 8. Pattern: _ _ _ E _ _ _ _ . Known: letter 4 = E",
+      "clue": "Northern rugby team whose coach is happy with their fightback",
+      "pattern": "Length 6. Pattern: _ H _ _ _ _ . Known: letter 2 = H",
       "candidates_tried": [
         {
-          "answer": "ZELENSKYY",
-          "evidence_quote": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
-          "normalized": "ZELENSKYY"
-        }
-      ],
-      "rejections": [
-        {
-          "answer": "ZELENSKYY",
-          "reason": "wrong_length"
-        }
-      ],
-      "guess": "",
-      "correct": false,
-      "streak_after": 1,
-      "llm_error": false
-    },
-    {
-      "word": "1A",
-      "clue": "Part of the name of a Bowie-themed Brazilian carnival bloc",
-      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "BOWIE",
-          "evidence_quote": "Queen, Bowie and the Beatles: British invasion sweeps Brazil’s carnival groups",
-          "normalized": "BOWIE"
+          "answer": "SHARKS",
+          "evidence_quote": "‘We don’t mind being underdogs up north’: Alex Sanderson smiling again as Sale Sharks bite back",
+          "normalized": "SHARKS"
         }
       ],
       "rejections": [],
-      "guess": "BOWIE",
-      "correct": false,
-      "streak_after": 2,
-      "llm_error": false
-    },
-    {
-      "word": "3D",
-      "clue": "Floating devices using ultraviolet light to remove lake algae",
-      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "DRONES",
-          "evidence_quote": "Floating drones use UV light to clear US lakes of dangerous algae",
-          "normalized": "DRONES"
-        }
-      ],
-      "rejections": [],
-      "guess": "DRONES",
+      "guess": "SHARKS",
       "correct": true,
       "streak_after": 0,
       "llm_error": false
     },
     {
-      "word": "6D",
-      "clue": "What Manchester United aim to do to avoid relegation from the top division",
-      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "word": "2D",
+      "clue": "Region where holiday swims were cut over RNLI safety rules",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ A _ _ . Known: letter 6 = A",
       "candidates_tried": [
         {
-          "answer": "SURVIVE",
-          "evidence_quote": "Manchester United are in a tough spot in battle against drop – but history shows it is not over yet",
-          "normalized": "SURVIVE"
+          "answer": "BRITAIN",
+          "evidence_quote": "Several UK festive swims cancelled over new water safety guidelines",
+          "normalized": "BRITAIN"
         }
       ],
       "rejections": [
         {
-          "answer": "SURVIVE",
+          "answer": "BRITAIN",
           "reason": "wrong_length"
         }
       ],

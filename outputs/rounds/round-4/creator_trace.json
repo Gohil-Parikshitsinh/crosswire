@@ -3,313 +3,145 @@
   "strategy_version": "v3",
   "news_date": "2026-12-27",
   "candidates_extracted": 22,
-  "candidates_accepted": 14,
+  "candidates_accepted": 7,
   "rejections": [
     {
-      "answer": "TCHAI",
-      "article_id": "world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
-      "evidence_quote": "concert by the French-Congolese rapper Tiakola",
+      "answer": "MAJOR",
+      "article_id": "artanddesign/2026/dec/27/theodore-major-revival-wigan-forgotten-english-master",
+      "evidence_quote": "WANTED: Paintings by Theodore Major.",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "WIGAN",
+      "article_id": "artanddesign/2026/dec/27/theodore-major-revival-wigan-forgotten-english-master",
+      "evidence_quote": "Obsessed with his birthplace of Wigan, Lancashire",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "KING",
+      "article_id": "film/2026/dec/27/scene-cut-bollywood-shah-rukh-khan-king-protests-hindu-nationalists",
+      "evidence_quote": "starring the Indian cinema idol Shah Rukh Khan... action film King",
       "reason": "quote_not_verbatim"
     },
     {
-      "answer": "EISENKOT",
-      "article_id": "world/2026/dec/27/protest-eisenkot-government-israel-violent",
-      "evidence_quote": "Israel’s new prime minister, Gadi Eisenkot, has pledged firm action",
-      "reason": "quote_not_verbatim"
-    },
-    {
-      "answer": "BEIRUT",
-      "article_id": "world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
-      "evidence_quote": "The Israeli military killed Hezbollah’s military commander south of Beirut",
-      "reason": "quote_not_verbatim"
-    },
-    {
-      "answer": "KERALA",
-      "article_id": "world/2026/dec/27/kerala-nun-fight-for-justice-catholic-bishop",
-      "evidence_quote": "a nun from Kerala, became the first woman in the Indian Catholic church to file a rape case",
+      "answer": "VIRGIN",
+      "article_id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
+      "evidence_quote": "Eurostar gears up for new future with rival Virgin",
       "reason": "article_already_used"
+    },
+    {
+      "answer": "SIEMENS",
+      "article_id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
+      "evidence_quote": "Eurostar... picked the German manufacturer Siemens to expand its fleet.",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "VODAFONE",
+      "article_id": "business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack",
+      "evidence_quote": "Vodafone becoming the latest to suffer an attack on its customer records systems.",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "OASIS",
+      "article_id": "lifeandstyle/2026/dec/27/nostalgia-is-in-but-constantly-hankering-for-the-past-has-made-me-miserable",
+      "evidence_quote": "the Jam had a new generation of teenagers zipping themselves into mod parkas",
+      "reason": "answer_not_in_quote"
     },
     {
       "answer": "COPTHIRTY",
       "article_id": "environment/2026/nov/26/cop31-ends-in-disarray-what-went-wrong-and-what-happens-next",
-      "evidence_quote": "By the time the gavel finally came down on Cop31",
-      "reason": "answer_not_in_quote"
-    },
-    {
-      "answer": "LIMIT",
-      "article_id": "uk-news/2026/dec/27/police-chiefs-england-wales-call-for-powers-seize-licences-drug-drivers-roadside",
-      "evidence_quote": "The introduction of routine drug testing is part of Operation Limit",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "RAMAGEDD",
-      "article_id": "technology/2026/dec/27/best-gadgets-2026-apple-macbook-neo-oura-ring-5",
-      "evidence_quote": "AI datacentre expansion causing RAMageddon",
+      "evidence_quote": "The blame game for its failure had already begun... end yet to a UN climate conference of the parties",
       "reason": "quote_not_verbatim"
     },
     {
-      "answer": "OZONE",
-      "article_id": "lifeandstyle/2026/dec/27/inside-one-of-australias-busiest-pools-we-have-1-3-million-people-come-through-the-door",
-      "evidence_quote": "The whole place is suffused with the smell of chlorine.",
-      "reason": "unknown_article_id"
+      "answer": "ARSENAL",
+      "article_id": "football/2026/dec/26/mikel-arteta-crystal-palace-arsenal-premier-league",
+      "evidence_quote": "Mikel Arteta aims to entertain but Arsenal need total control",
+      "reason": "quote_not_verbatim"
     },
     {
-      "answer": "ENCORE",
-      "article_id": "tv-and-radio/2026/dec/27/tv-letdowns-flops-2026",
-      "evidence_quote": "However, he certainly didn’t earn this lap of honour in a war zone.",
+      "answer": "GLOUCESTER",
+      "article_id": "sport/2026/dec/26/sale-gloucester-prem-rugby-union-match-report",
+      "evidence_quote": "Gloucester roar into Prem top four",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "BAVARIA",
+      "article_id": "world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah",
+      "evidence_quote": "Lebanon’s eastern Bekaa region",
       "reason": "answer_not_in_quote"
     },
     {
-      "answer": "TYRANT",
-      "article_id": "world/2026/dec/27/protest-eisenkot-government-israel-violent",
-      "evidence_quote": "accusing ministers led by Eisenkot, a former chief of staff of Israel’s military, of seeking to install a “Soviet-style” dictatorial regime.",
-      "reason": "answer_not_in_quote"
+      "answer": "LUDWIG",
+      "article_id": "tv-and-radio/2026/dec/26/ludwig-christmas-special-review-not-even-david-suchet-can-save-it",
+      "evidence_quote": "comedy drama Ludwig",
+      "reason": "quote_not_verbatim"
     },
     {
-      "answer": "BODIES",
+      "answer": "MUMFORD",
       "article_id": "lifeandstyle/2026/dec/27/philippa-dunne-actor-writer-looks-back-anne-motherland-amandaland",
-      "evidence_quote": "Her other television credits include Derry Girls, This Is Going to Hurt, Bodies and Inside No 9.",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "SIEMENS",
-      "article_id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
-      "evidence_quote": "picked the German manufacturer Siemens",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "TRENITA",
-      "article_id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
-      "evidence_quote": "the Italian state-owned rail operator Trenitalia",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "ALPHONSE",
-      "article_id": "food/2026/dec/27/top-chefs-predictions",
-      "evidence_quote": "Sohla El-Waylly",
+      "evidence_quote": "she has played Anne Flynn in Motherland",
       "reason": "answer_not_in_quote"
     },
     {
-      "answer": "BOLAN",
-      "article_id": "culture/2026/dec/27/iva-davies-from-icehouse-meets-fan-robert-from-poland",
-      "evidence_quote": "it had a Marc Bolan line",
-      "reason": "article_already_used"
+      "answer": "DORITOS",
+      "article_id": "food/2026/dec/27/how-snacks-are-attempting-a-healthy-makeover-with-a-protein-injection",
+      "evidence_quote": "food and beverage giant PepsiCo launched a new product... Doritos Protein",
+      "reason": "quote_not_verbatim"
     },
     {
-      "answer": "MICHAEL",
-      "article_id": "lifeandstyle/2026/dec/27/the-party-that-went-wrong-it-started-at-11am-and-no-one-wanted-to-be-there-welcome-to-hell",
-      "evidence_quote": "I definitely saw Michael Douglas",
-      "reason": "article_already_used"
+      "answer": "TORNADO",
+      "article_id": "society/2026/dec/27/david-v-goliath-mother-fights-for-safer-buildings-after-sons-fatal-balcony-fall",
+      "evidence_quote": "It genuinely felt like a tornado ripped through my body",
+      "reason": "unpleasant_source"
     },
     {
-      "answer": "RMT",
-      "article_id": "uk-news/2026/dec/27/rail-passengers-avoid-travel-northern-england-scotland",
-      "evidence_quote": "as members of the RMT union strike",
+      "answer": "SAINSBURY",
+      "article_id": "business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack",
+      "evidence_quote": "There has been a growing wave of cyber-attacks on large businesses and UK government departments, including the supermarket Sainsbury’s",
       "reason": "length_out_of_bounds"
     },
     {
-      "answer": "CAA",
-      "article_id": "world/2026/dec/27/uk-air-traffic-control-nats-bosscalls-to-quit-martin-rolfe-caa",
-      "evidence_quote": "The Civil Aviation Authority (CAA) has been tasked with reviewing",
-      "reason": "length_out_of_bounds"
+      "answer": "RYANAIR",
+      "article_id": "business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack",
+      "evidence_quote": "There has been a growing wave of cyber-attacks on large businesses and UK government departments, including the supermarket Sainsbury’s, the airlines Ryanair, Wizz Air and Jet2",
+      "reason": "unpleasant_source"
     },
     {
-      "answer": "SWANWICK",
-      "article_id": "world/2026/dec/27/uk-air-traffic-control-nats-bosscalls-to-quit-martin-rolfe-caa",
-      "evidence_quote": "in the main Swanwick control centre",
-      "reason": "article_already_used"
+      "answer": "WIZZ",
+      "article_id": "business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack",
+      "evidence_quote": "There has been a growing wave of cyber-attacks on large businesses and UK government departments, including the supermarket Sainsbury’s, the airlines Ryanair, Wizz Air and Jet2",
+      "reason": "unpleasant_source"
     },
     {
-      "answer": "EUROCLEAR",
-      "article_id": "world/2026/dec/27/andy-burnham-raise-efforts-to-hand-frozen-russian-assets-to-kyiv",
-      "evidence_quote": "failed because of the legal risks to Euroclear",
-      "reason": "length_out_of_bounds"
-    },
-    {
-      "answer": "KOTTI",
-      "article_id": "world/2026/dec/27/kerala-nun-fight-for-justice-catholic-bishop",
-      "evidence_quote": "afternoon heat of Kottayam.",
+      "answer": "JETTWO",
+      "article_id": "business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack",
+      "evidence_quote": "There has been a growing wave of cyber-attacks on large businesses and UK government departments, including the supermarket Sainsbury’s, the airlines Ryanair, Wizz Air and Jet2",
       "reason": "answer_not_in_quote"
     },
     {
-      "answer": "SIEMENS",
-      "article_id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
-      "evidence_quote": "picked the German manufacturer Siemens",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "TRENITA",
-      "article_id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
-      "evidence_quote": "the Italian state-owned rail operator Trenitalia",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "ALPHONSE",
-      "article_id": "food/2026/dec/27/top-chefs-predictions",
-      "evidence_quote": "Sohla El-Waylly",
-      "reason": "answer_not_in_quote"
-    },
-    {
-      "answer": "BOLAN",
-      "article_id": "culture/2026/dec/27/iva-davies-from-icehouse-meets-fan-robert-from-poland",
-      "evidence_quote": "it had a Marc Bolan line",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "MICHAEL",
-      "article_id": "lifeandstyle/2026/dec/27/the-party-that-went-wrong-it-started-at-11am-and-no-one-wanted-to-be-there-welcome-to-hell",
-      "evidence_quote": "I definitely saw Michael Douglas",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "RMT",
-      "article_id": "uk-news/2026/dec/27/rail-passengers-avoid-travel-northern-england-scotland",
-      "evidence_quote": "as members of the RMT union strike",
+      "answer": "JOE",
+      "article_id": "football/2026/dec/26/hull-liverpool-premier-league-match-report",
+      "evidence_quote": "There was heavy controversy over Egan’s goal, scored when Joe Gomez was off the field.",
       "reason": "length_out_of_bounds"
     },
     {
-      "answer": "CAA",
-      "article_id": "world/2026/dec/27/uk-air-traffic-control-nats-bosscalls-to-quit-martin-rolfe-caa",
-      "evidence_quote": "The Civil Aviation Authority (CAA) has been tasked with reviewing",
-      "reason": "length_out_of_bounds"
+      "answer": "PALMER",
+      "article_id": "football/2026/dec/27/coventry-chelsea-premier-league-match-report",
+      "evidence_quote": "João Pedro’s first goal stemmed from a slick team move: a line‑splitting pass by Josh Acheampong and a perfectly weighted one by Cole Palmer to Malo Gusto",
+      "reason": "unpleasant_source"
     },
     {
-      "answer": "SWANWICK",
-      "article_id": "world/2026/dec/27/uk-air-traffic-control-nats-bosscalls-to-quit-martin-rolfe-caa",
-      "evidence_quote": "in the main Swanwick control centre",
-      "reason": "article_already_used"
+      "answer": "GUSTO",
+      "article_id": "football/2026/dec/27/coventry-chelsea-premier-league-match-report",
+      "evidence_quote": "João Pedro’s first goal stemmed from a slick team move: a line‑splitting pass by Josh Acheampong and a perfectly weighted one by Cole Palmer to Malo Gusto",
+      "reason": "unpleasant_source"
     },
     {
-      "answer": "EUROCLEAR",
-      "article_id": "world/2026/dec/27/andy-burnham-raise-efforts-to-hand-frozen-russian-assets-to-kyiv",
-      "evidence_quote": "failed because of the legal risks to Euroclear",
-      "reason": "length_out_of_bounds"
-    },
-    {
-      "answer": "KOTTI",
-      "article_id": "world/2026/dec/27/kerala-nun-fight-for-justice-catholic-bishop",
-      "evidence_quote": "afternoon heat of Kottayam.",
-      "reason": "answer_not_in_quote"
-    },
-    {
-      "answer": "SIEMENS",
-      "article_id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
-      "evidence_quote": "picked the German manufacturer Siemens",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "TRENITA",
-      "article_id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
-      "evidence_quote": "the Italian state-owned rail operator Trenitalia",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "ALPHONSE",
-      "article_id": "food/2026/dec/27/top-chefs-predictions",
-      "evidence_quote": "Sohla El-Waylly",
-      "reason": "answer_not_in_quote"
-    },
-    {
-      "answer": "BOLAN",
-      "article_id": "culture/2026/dec/27/iva-davies-from-icehouse-meets-fan-robert-from-poland",
-      "evidence_quote": "it had a Marc Bolan line",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "MICHAEL",
-      "article_id": "lifeandstyle/2026/dec/27/the-party-that-went-wrong-it-started-at-11am-and-no-one-wanted-to-be-there-welcome-to-hell",
-      "evidence_quote": "I definitely saw Michael Douglas",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "RMT",
-      "article_id": "uk-news/2026/dec/27/rail-passengers-avoid-travel-northern-england-scotland",
-      "evidence_quote": "as members of the RMT union strike",
-      "reason": "length_out_of_bounds"
-    },
-    {
-      "answer": "CAA",
-      "article_id": "world/2026/dec/27/uk-air-traffic-control-nats-bosscalls-to-quit-martin-rolfe-caa",
-      "evidence_quote": "The Civil Aviation Authority (CAA) has been tasked with reviewing",
-      "reason": "length_out_of_bounds"
-    },
-    {
-      "answer": "SWANWICK",
-      "article_id": "world/2026/dec/27/uk-air-traffic-control-nats-bosscalls-to-quit-martin-rolfe-caa",
-      "evidence_quote": "in the main Swanwick control centre",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "EUROCLEAR",
-      "article_id": "world/2026/dec/27/andy-burnham-raise-efforts-to-hand-frozen-russian-assets-to-kyiv",
-      "evidence_quote": "failed because of the legal risks to Euroclear",
-      "reason": "length_out_of_bounds"
-    },
-    {
-      "answer": "KOTTI",
-      "article_id": "world/2026/dec/27/kerala-nun-fight-for-justice-catholic-bishop",
-      "evidence_quote": "afternoon heat of Kottayam.",
-      "reason": "answer_not_in_quote"
-    },
-    {
-      "answer": "SIEMENS",
-      "article_id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
-      "evidence_quote": "picked the German manufacturer Siemens",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "TRENITA",
-      "article_id": "business/2026/dec/27/eurostar-virgin-share-london-depot",
-      "evidence_quote": "the Italian state-owned rail operator Trenitalia",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "ALPHONSE",
-      "article_id": "food/2026/dec/27/top-chefs-predictions",
-      "evidence_quote": "Sohla El-Waylly",
-      "reason": "answer_not_in_quote"
-    },
-    {
-      "answer": "BOLAN",
-      "article_id": "culture/2026/dec/27/iva-davies-from-icehouse-meets-fan-robert-from-poland",
-      "evidence_quote": "it had a Marc Bolan line",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "MICHAEL",
-      "article_id": "lifeandstyle/2026/dec/27/the-party-that-went-wrong-it-started-at-11am-and-no-one-wanted-to-be-there-welcome-to-hell",
-      "evidence_quote": "I definitely saw Michael Douglas",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "RMT",
-      "article_id": "uk-news/2026/dec/27/rail-passengers-avoid-travel-northern-england-scotland",
-      "evidence_quote": "as members of the RMT union strike",
-      "reason": "length_out_of_bounds"
-    },
-    {
-      "answer": "CAA",
-      "article_id": "world/2026/dec/27/uk-air-traffic-control-nats-bosscalls-to-quit-martin-rolfe-caa",
-      "evidence_quote": "The Civil Aviation Authority (CAA) has been tasked with reviewing",
-      "reason": "length_out_of_bounds"
-    },
-    {
-      "answer": "SWANWICK",
-      "article_id": "world/2026/dec/27/uk-air-traffic-control-nats-bosscalls-to-quit-martin-rolfe-caa",
-      "evidence_quote": "in the main Swanwick control centre",
-      "reason": "article_already_used"
-    },
-    {
-      "answer": "EUROCLEAR",
-      "article_id": "world/2026/dec/27/andy-burnham-raise-efforts-to-hand-frozen-russian-assets-to-kyiv",
-      "evidence_quote": "failed because of the legal risks to Euroclear",
-      "reason": "length_out_of_bounds"
-    },
-    {
-      "answer": "KOTTI",
-      "article_id": "world/2026/dec/27/kerala-nun-fight-for-justice-catholic-bishop",
-      "evidence_quote": "afternoon heat of Kottayam.",
-      "reason": "answer_not_in_quote"
+      "answer": "ALONSO",
+      "article_id": "football/2026/dec/27/coventry-chelsea-premier-league-match-report",
+      "evidence_quote": "A couple of minutes after scoring his third of the game, the No 9 was grounded by a knee injury and required medical treatment before heading down the tunnel after a brief word with his manager, Xabi Alonso.",
+      "reason": "unpleasant_source"
     }
   ],
   "selection_rung": "relaxed_composition",
@@ -321,74 +153,97 @@
     "stretch": 0
   },
   "realized_composition": {
-    "headline": 3,
+    "headline": 4,
     "body_sports": 1,
     "body_entertainment": 1,
     "body_current_affairs": 1,
-    "stretch": 2
+    "stretch": 1
   },
+  "composition_bounds": {
+    "headline": [
+      3,
+      5
+    ],
+    "body_sports": [
+      1,
+      8
+    ],
+    "body_entertainment": [
+      1,
+      8
+    ],
+    "body_current_affairs": [
+      1,
+      8
+    ],
+    "stretch": [
+      0,
+      1
+    ]
+  },
+  "floor_relaxed": [],
   "placed_words": [
     {
-      "id": "1D",
-      "answer": "LUDWIG",
-      "group": "headline",
-      "topic": "entertainment"
-    },
-    {
-      "id": "2A",
-      "answer": "TINUBU",
-      "group": "body_current_affairs",
-      "topic": "current_affairs"
-    },
-    {
-      "id": "2D",
-      "answer": "TYRANNOS",
+      "id": "1A",
+      "answer": "LARRY",
       "group": "body_entertainment",
       "topic": "entertainment"
     },
     {
+      "id": "2D",
+      "answer": "AXEL",
+      "group": "stretch",
+      "topic": "other"
+    },
+    {
       "id": "3D",
-      "answer": "BOXING",
-      "group": "headline",
-      "topic": "current_affairs"
+      "answer": "MURPHY",
+      "group": "body_sports",
+      "topic": "sports"
     },
     {
       "id": "4A",
-      "answer": "DERRY",
-      "group": "stretch",
-      "topic": "other"
-    },
-    {
-      "id": "5D",
-      "answer": "BURNHAM",
+      "answer": "EUROSTAR",
       "group": "headline",
-      "topic": "other"
-    },
-    {
-      "id": "6A",
-      "answer": "LNER",
-      "group": "body_sports",
       "topic": "current_affairs"
     },
     {
+      "id": "5D",
+      "answer": "SIEMENS",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "6D",
+      "answer": "BLEAK",
+      "group": "headline",
+      "topic": "entertainment"
+    },
+    {
       "id": "7A",
-      "answer": "VODKA",
-      "group": "stretch",
-      "topic": "other"
+      "answer": "PREMIER",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "8A",
+      "answer": "DOKU",
+      "group": "headline",
+      "topic": "sports"
     }
   ],
   "judge_results": {
-    "1D": {
-      "word_id": "1D",
+    "1A": {
+      "word_id": "1A",
       "supported": true,
-      "unique_fit": true,
+      "unique_fit": false,
       "leaks_answer": false,
-      "breakfast_ok": true,
+      "breakfast_ok": false,
       "news_specific": true,
       "all_claims_supported": true,
       "solvable_from_title": true,
-      "fairness": 5,
-      "passed": true
+      "fairness": 2,
+      "passed": false
     },
     "2D": {
       "word_id": "2D",
@@ -402,8 +257,8 @@
       "fairness": 5,
       "passed": true
     },
-    "3A": {
-      "word_id": "3A",
+    "3D": {
+      "word_id": "3D",
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
@@ -414,8 +269,8 @@
       "fairness": 5,
       "passed": true
     },
-    "4D": {
-      "word_id": "4D",
+    "4A": {
+      "word_id": "4A",
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
@@ -426,8 +281,8 @@
       "fairness": 5,
       "passed": true
     },
-    "5A": {
-      "word_id": "5A",
+    "5D": {
+      "word_id": "5D",
       "supported": true,
       "unique_fit": true,
       "leaks_answer": false,
@@ -440,21 +295,21 @@
     },
     "6D": {
       "word_id": "6D",
-      "supported": false,
-      "unique_fit": false,
+      "supported": true,
+      "unique_fit": true,
       "leaks_answer": true,
       "breakfast_ok": true,
       "news_specific": true,
-      "all_claims_supported": false,
-      "solvable_from_title": false,
-      "fairness": 1,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 3,
       "passed": false
     },
     "7A": {
       "word_id": "7A",
       "supported": true,
-      "unique_fit": false,
-      "leaks_answer": false,
+      "unique_fit": true,
+      "leaks_answer": true,
       "breakfast_ok": true,
       "news_specific": true,
       "all_claims_supported": true,
@@ -475,11 +330,9 @@
       "passed": true
     }
   },
-  "excluded_after_judge": [
-    "7A"
-  ],
+  "excluded_after_judge": [],
   "llm_calls": {
-    "creator_bulk": 18,
+    "creator_bulk": 6,
     "creator_polish": 1,
     "judge": 1
   }

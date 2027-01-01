@@ -3,98 +3,76 @@
   "puzzle_id": "round-3",
   "closed_book": false,
   "prompt_version": "52c89ebbe3d5",
-  "context_sha256": "dc7778ebcf276605c33ef18546cebb43d7be7d9b72c29ec1146c3e89f169ffca",
-  "context_token_estimate": 8658,
+  "context_sha256": "65badbfe563366582eac7dd33645def06b8c21b15e703d2b1dd4fd53969073ab",
+  "context_token_estimate": 8470,
   "visible_body_words": 250,
   "triage_scores": {
     "1A": 0,
+    "1D": 0,
     "2D": 0,
-    "3D": 0,
+    "3A": 0,
     "4D": 0,
-    "5D": 0,
+    "5A": 0,
     "6A": 0,
-    "7A": 0,
-    "8A": 0
+    "7A": 0
   },
   "order": [
-    "2D",
-    "5D",
-    "8A",
-    "4D",
-    "6A",
-    "7A",
+    "3A",
     "1A",
-    "3D"
+    "2D",
+    "5A",
+    "4D",
+    "7A",
+    "6A",
+    "1D"
   ],
   "attempts": [
     {
-      "word": "2D",
-      "clue": "Idris who shares a long-standing friendship with King Charles (entertainment)",
+      "word": "3A",
+      "clue": "Punch, playing the daughter driving Felicity to the airport",
       "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "Idris",
-          "evidence_quote": "The Trust review – longtime friends Idris Elba and King Charles have brilliant chemistry",
-          "normalized": "IDRIS"
-        }
-      ],
-      "rejections": [
-        {
-          "answer": "Idris",
-          "reason": "wrong_length"
-        }
-      ],
+      "candidates_tried": [],
+      "rejections": [],
       "guess": "",
       "correct": false,
       "streak_after": 1,
       "llm_error": false
     },
     {
-      "word": "5D",
-      "clue": "Resort town in Austria that entered the King George as the betting favorite (sports)",
-      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
-      "candidates_tried": [
-        {
-          "answer": "Kitzbuhel",
-          "evidence_quote": "Kitzbuhel, the favourite for the race until late money arrived for Lulamba, was fourth.",
-          "normalized": "KITZBUHEL"
-        }
-      ],
-      "rejections": [
-        {
-          "answer": "Kitzbuhel",
-          "reason": "wrong_length"
-        }
-      ],
+      "word": "1A",
+      "clue": "Prestigious red wine label targeted in the Marchesi Antinori heist",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
       "guess": "",
       "correct": false,
       "streak_after": 2,
       "llm_error": false
     },
     {
-      "word": "8A",
-      "clue": "Yemeni city where a drone strike recently hit a school (current affairs)",
-      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "word": "2D",
+      "clue": "Supporters' association head linking Lausanne and Man Utd",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
       "candidates_tried": [
         {
-          "answer": "Taiz",
-          "evidence_quote": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
-          "normalized": "TAIZ"
+          "answer": "BOVARD",
+          "evidence_quote": "“The resemblance with what Manchester United are going through is quite significant, unfortunately,” says Laurent Bovard, of the Club des Fidèles supporters’ association in Lausanne.",
+          "normalized": "BOVARD"
         }
       ],
       "rejections": [],
-      "guess": "TAIZ",
+      "guess": "BOVARD",
       "correct": true,
       "streak_after": 0,
       "llm_error": false
     },
     {
-      "word": "4D",
-      "clue": "Racehorse that claimed an impressive victory at the King George (sports)",
+      "word": "5A",
+      "clue": "Racehorse that won the King George",
       "pattern": "Length 7. Pattern: _ _ _ _ _ _ A . Known: letter 7 = A",
       "candidates_tried": [
         {
-          "answer": "Lulamba",
+          "answer": "LULAMBA",
           "evidence_quote": "Lulamba makes serious Gold Cup statement with outstanding King George win",
           "normalized": "LULAMBA"
         }
@@ -106,9 +84,9 @@
       "llm_error": false
     },
     {
-      "word": "6A",
-      "clue": "Classic board game-themed film featured in this week's entertainment guide",
-      "pattern": "Length 7. Pattern: _ U _ _ _ _ _ . Known: letter 2 = U",
+      "word": "4D",
+      "clue": "Fantasy adventure franchise in this week's viewing guide",
+      "pattern": "Length 7. Pattern: _ _ M _ _ _ _ . Known: letter 3 = M",
       "candidates_tried": [
         {
           "answer": "JUMANJI",
@@ -124,19 +102,19 @@
     },
     {
       "word": "7A",
-      "clue": "Broadcaster whose operations were recently banned by Pakistan (current affairs)",
-      "pattern": "Length 7. Pattern: _ _ _ A _ _ _ . Known: letter 4 = A",
+      "clue": "Powerful weather pattern nicknamed Godzilla",
+      "pattern": "Length 6. Pattern: _ _ _ I _ _ . Known: letter 4 = I",
       "candidates_tried": [
         {
-          "answer": "AL JAZEERA",
-          "evidence_quote": "Pakistan bans Al Jazeera from operating in country in move that ‘undermines press freedom’",
-          "normalized": "ALJAZEERA"
+          "answer": "EL NINO",
+          "evidence_quote": "Effects of ‘Godzilla’ El Ni$oo could revive US interest in climate crisis, experts say",
+          "normalized": "ELNINO"
         }
       ],
       "rejections": [
         {
-          "answer": "AL JAZEERA",
-          "reason": "wrong_length"
+          "answer": "EL NINO",
+          "reason": "ungrounded"
         }
       ],
       "guess": "",
@@ -145,25 +123,42 @@
       "llm_error": false
     },
     {
-      "word": "1A",
-      "clue": "Social media handle for 62-year-old influencer Morag Atkinson (beauty and fashion trends)",
-      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
-      "candidates_tried": [],
+      "word": "6A",
+      "clue": "Club whose fans added to the pressure on Moyes",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ N . Known: letter 7 = N",
+      "candidates_tried": [
+        {
+          "answer": "EVERTON",
+          "evidence_quote": "David Moyes might have expected chants of “sacked in the morning” from unforgiving Sunderland fans, having overseen their club’s relegation from the Premier League in 2017. He would not have expected some Everton supporters to join in, but that was the grim reality as the Scot’s 600th game in charge of the club ended in a hugely damaging defeat.",
+          "normalized": "EVERTON"
+        }
+      ],
       "rejections": [],
-      "guess": "",
-      "correct": false,
-      "streak_after": 2,
+      "guess": "EVERTON",
+      "correct": true,
+      "streak_after": 0,
       "llm_error": false
     },
     {
-      "word": "3D",
-      "clue": "East London neighborhood home to the midwives and nuns of the hit TV drama (entertainment)",
-      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
-      "candidates_tried": [],
-      "rejections": [],
+      "word": "1D",
+      "clue": "Spurs striker urged by his manager to show more belief",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ E . Known: letter 7 = E",
+      "candidates_tried": [
+        {
+          "answer": "SOLANKE",
+          "evidence_quote": "Dominic Solanke is selfless up front, but his manager wants the goal-shy striker to show more belief.",
+          "normalized": "SOLANKE"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "SOLANKE",
+          "reason": "ungrounded"
+        }
+      ],
       "guess": "",
       "correct": false,
-      "streak_after": 3,
+      "streak_after": 1,
       "llm_error": false
     }
   ]
