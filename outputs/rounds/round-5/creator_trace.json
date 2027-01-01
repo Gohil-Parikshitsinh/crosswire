@@ -1,0 +1,291 @@
+{
+  "puzzle_id": "round-5",
+  "strategy_version": "v4",
+  "news_date": "2026-12-28",
+  "candidates_extracted": 20,
+  "candidates_accepted": 10,
+  "rejections": [
+    {
+      "answer": "KORIKO",
+      "article_id": "film/2026/dec/28/kikis-delivery-service-hayao-miyazaki-feelgood-movie",
+      "evidence_quote": "the 13-year-old who embarks on a quest to figure out her speciality as she moves to the coastal town of Koriko",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "VIETJET",
+      "article_id": "business/2026/dec/28/vietjet-australia-qantas-virgin-on-notice-domestic-flights",
+      "evidence_quote": "VietJet puts Qantas and Virgin on notice as it seeks to shake up domestic flights in Australia",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "LEICESTER",
+      "article_id": "business/2026/dec/28/poundstretcher-nears-administration-thousands-of-jobs-at-risk",
+      "evidence_quote": "The retail chain had 300 stores, a distribution centre in Leicester",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "DOWMAN",
+      "article_id": "football/2026/dec/27/max-dowman-arsenal-crystal-palace-premier-league",
+      "evidence_quote": "The 16-year-old could not beat Dean Henderson in a one-against-one.",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "OLDTRAFFORD",
+      "article_id": "football/2026/dec/27/freedom-and-desire-pochettino-instills-new-belief-in-manchester-united-attack",
+      "evidence_quote": "When the pitchside announcer declares Old Trafford as the Theatre of Dreams",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "CUBA",
+      "article_id": "world/2026/dec/28/us-launches-precision-strike-against-cuba-trump-says",
+      "evidence_quote": "Donald Trump has said the US military launched a precision strike on Cuba",
+      "reason": "unknown_article_id"
+    },
+    {
+      "answer": "LULA",
+      "article_id": "world/2026/dec/28/brazil-leftwing-latin-america-denounce-trump-cuba-attack",
+      "evidence_quote": "Lula’s chief foreign policy adviser, Celso Amorim, told the Guardian",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "SAICIC",
+      "article_id": "world/2026/dec/27/serbias-saicic-set-to-win-presidential-election-exit-polls-suggest",
+      "evidence_quote": "Radomir Saičić, a chemistry professor and political newcomer, has declared victory",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "STRATFORD",
+      "article_id": "uk-news/2026/dec/27/man-charged-racially-aggravated-criminal-damage-east-london-mosque-stratford",
+      "evidence_quote": "Worshippers had been praying inside the Hasanah Centre in Stratford",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "BITCOIN",
+      "article_id": "technology/nils-pratley-on-finance/2026/dec/28/was-2026-the-year-that-bitcoin-ran-out-of-hype",
+      "evidence_quote": "Was 2026 the year that bitcoin ran out of hype?",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "BRYSON",
+      "article_id": "sport/2026/dec/28/marcus-trescothick-england-david-bedingham-south-africa-second-test-day-three-cricket",
+      "evidence_quote": "David Bedingham certainly achieved that, scoring 182 to cement not only his side’s advantage but his own place in the team",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "PICKFORD",
+      "article_id": "football/2026/dec/28/marcus-rashford-manchester-united-redemption-arc",
+      "evidence_quote": "The run was that of a striker and the finish matched as Marcus Rashford latched on to an Amad Diallo pass before beating Everton’s Jordan Pickford.",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "DURHAM",
+      "article_id": "sport/2026/dec/28/south-africa-england-second-test-day-three-match-report-cricket",
+      "evidence_quote": "Bedingham was picked, in part, because of his familiarity with England’s bowlers, accumulated across six summers and more than 100 County Championship innings for Durham",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "BARCELONA",
+      "article_id": "football/2026/dec/28/goals-of-the-year-2026-mazy-dribbles-world-cup-wonders-and-a-75-yard-golazo",
+      "evidence_quote": "A reminder of what Marcus Rashford looks like in full flight as the forward sets off from inside his own half and takes care of the rest himself in Barcelona’s 2-0 win over Getafe.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "HENDERSON",
+      "article_id": "football/2026/dec/27/crystal-palace-arsenal-premier-league-match-report",
+      "evidence_quote": "The 16-year-old could not beat Dean Henderson in a one-against-one.",
+      "reason": "length_out_of_bounds"
+    }
+  ],
+  "selection_rung": "targeted_extraction",
+  "target_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "realized_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "composition_bounds": {
+    "headline": [
+      3,
+      5
+    ],
+    "body_sports": [
+      1,
+      8
+    ],
+    "body_entertainment": [
+      1,
+      8
+    ],
+    "body_current_affairs": [
+      1,
+      8
+    ],
+    "stretch": [
+      0,
+      1
+    ]
+  },
+  "floor_relaxed": [],
+  "placed_words": [
+    {
+      "id": "1D",
+      "answer": "TENEO",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "2A",
+      "answer": "SERBIA",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "3D",
+      "answer": "BRAT",
+      "group": "body_entertainment",
+      "topic": "entertainment"
+    },
+    {
+      "id": "4D",
+      "answer": "ARCHER",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
+      "id": "5A",
+      "answer": "NVIDIA",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "6D",
+      "answer": "BAYER",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "7A",
+      "answer": "RASHFORD",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "8A",
+      "answer": "ARSENAL",
+      "group": "headline",
+      "topic": "sports"
+    }
+  ],
+  "judge_results": {
+    "1D": {
+      "word_id": "1D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "2A": {
+      "word_id": "2A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "3D": {
+      "word_id": "3D",
+      "supported": false,
+      "unique_fit": false,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": false,
+      "all_claims_supported": false,
+      "solvable_from_title": true,
+      "fairness": 2,
+      "passed": false
+    },
+    "4D": {
+      "word_id": "4D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "5A": {
+      "word_id": "5A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "6D": {
+      "word_id": "6D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "7A": {
+      "word_id": "7A",
+      "supported": true,
+      "unique_fit": false,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 3,
+      "passed": false
+    },
+    "8A": {
+      "word_id": "8A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    }
+  },
+  "excluded_after_judge": [],
+  "llm_calls": {
+    "creator_bulk": 5,
+    "creator_polish": 1,
+    "judge": 1
+  }
+}

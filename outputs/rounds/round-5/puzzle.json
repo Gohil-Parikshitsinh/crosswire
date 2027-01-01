@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-5",
+  "news_date": "2026-12-28",
+  "grid": [
+    "T#SERBIA#",
+    "E####R#R#",
+    "NVIDIA#C#",
+    "E####T#H#",
+    "O#B####E#",
+    "#RASHFORD",
+    "##Y######",
+    "##E######",
+    "#ARSENAL#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "TENEO",
+      "clue": "Restructuring firm unable to secure a viable offer for Poundstretcher",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Poundstretcher nears administration, putting thousands of jobs at risk",
+        "url": "https://www.theguardian.com/business/2026/dec/28/poundstretcher-nears-administration-thousands-of-jobs-at-risk",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "SERBIA",
+      "clue": "Country where political newcomer Saicic was declared presidential winner",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Political newcomer Saičić declares victory in Serbia’s presidential election",
+        "url": "https://www.theguardian.com/world/2026/dec/27/serbias-saicic-set-to-win-presidential-election-exit-polls-suggest",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "BRAT",
+      "clue": "Musical phenomenon that inspired Charli xcx to skip celebrity fanfare",
+      "topic": "entertainment",
+      "source": {
+        "title": "The best films of 2026 … you might not have seen",
+        "url": "https://www.theguardian.com/culture/2026/dec/28/best-films-2026-you-might-not-have-seen",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "ARCHER",
+      "clue": "Bowler whose opening delivery was struck by Aiden Markram",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa apologise after Aiden Markram’s bat hits fan in ‘freakish accident’",
+        "url": "https://www.theguardian.com/sport/2026/dec/27/south-africa-apologise-aiden-markram-bat-hits-england-fan-second-test-day-two-cricket",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "NVIDIA",
+      "clue": "Tech firm linked to the Megaspeed chip-smuggling investigation",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
+        "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "BAYER",
+      "clue": "Firm restarting its early access program for UK cancer patients",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Bayer to resume scheme giving UK patients early access to cancer drugs ",
+        "url": "https://www.theguardian.com/business/2026/dec/28/bayer-early-uk-access-cancer-drugs-vat-lifted-pharma",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "RASHFORD",
+      "clue": "Player who helped sink Nottingham Forest in a recent league victory",
+      "topic": "sports",
+      "source": {
+        "title": "Manchester United off bottom after Tielemans and Rashford floor Nottingham Forest",
+        "url": "https://www.theguardian.com/football/2026/dec/27/manchester-united-nottingham-forest-premier-league-match-report",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "ARSENAL",
+      "clue": "Team that conceded a point to Crystal Palace after a Disasi equalizer",
+      "topic": "sports",
+      "source": {
+        "title": "Disasi rescues point for Crystal Palace against Arsenal after Havertz’s controversial opener",
+        "url": "https://www.theguardian.com/football/2026/dec/27/crystal-palace-arsenal-premier-league-match-report",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "BAYER"
+        },
+        {
+          "word": "8A",
+          "guess": "ARSENAL"
+        },
+        {
+          "word": "7A",
+          "guess": "RASHFORD"
+        },
+        {
+          "word": "4D",
+          "guess": "ARCHER"
+        },
+        {
+          "word": "2A",
+          "guess": "SERBIA"
+        },
+        {
+          "word": "5A",
+          "guess": "NVIDIA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "BRAT"
+        },
+        {
+          "word": "2A",
+          "guess": "SERBIA"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "BAYER"
+        },
+        {
+          "word": "8A",
+          "guess": "ARSENAL"
+        },
+        {
+          "word": "7A",
+          "guess": "RASHFORD"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": "TENEO"
+        },
+        {
+          "word": "5A",
+          "guess": "NVIDIA"
+        },
+        {
+          "word": "6D",
+          "guess": "BAYER"
+        },
+        {
+          "word": "8A",
+          "guess": "ARSENAL"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

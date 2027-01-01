@@ -1,0 +1,149 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "round-5",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "31b7aeeee867458bf6903d77c57efbf2ea11a41f89c3275730dcc1a9a94c0750",
+  "context_token_estimate": 10239,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1D": 0,
+    "2A": 0,
+    "3D": 0,
+    "4D": 0,
+    "5A": 0,
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "3D",
+    "2A",
+    "4D",
+    "5A",
+    "1D",
+    "6D",
+    "8A",
+    "7A"
+  ],
+  "attempts": [
+    {
+      "word": "3D",
+      "clue": "Musical phenomenon that inspired Charli xcx to skip celebrity fanfare",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "BRAT",
+          "evidence_quote": "Charli xcx (of Brat fame) ditches the celebrity fanfare in this very DIY, micro-budgeted film, wearing loose fits and barely any makeup as she wanders the streets of Warsaw unnoticed.",
+          "normalized": "BRAT"
+        }
+      ],
+      "rejections": [],
+      "guess": "BRAT",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "2A",
+      "clue": "Country where political newcomer Saicic was declared presidential winner",
+      "pattern": "Length 6. Pattern: _ _ _ B _ _ . Known: letter 4 = B",
+      "candidates_tried": [
+        {
+          "answer": "SERBIA",
+          "evidence_quote": "Political newcomer Saičić declares victory in Serbia’s presidential election",
+          "normalized": "SERBIA"
+        }
+      ],
+      "rejections": [],
+      "guess": "SERBIA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Bowler whose opening delivery was struck by Aiden Markram",
+      "pattern": "Length 6. Pattern: A _ _ _ _ _ . Known: letter 1 = A",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Tech firm linked to the Megaspeed chip-smuggling investigation",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ A . Known: letter 6 = A",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Restructuring firm unable to secure a viable offer for Poundstretcher",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Firm restarting its early access program for UK cancer patients",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Bayer",
+          "evidence_quote": "Bayer to resume scheme giving UK patients early access to cancer drugs",
+          "normalized": "BAYER"
+        }
+      ],
+      "rejections": [],
+      "guess": "BAYER",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Team that conceded a point to Crystal Palace after a Disasi equalizer",
+      "pattern": "Length 7. Pattern: _ R _ _ _ _ _ . Known: letter 2 = R",
+      "candidates_tried": [
+        {
+          "answer": "ARSENAL",
+          "evidence_quote": "Disasi rescues point for Crystal Palace against Arsenal after Havertz’s controversial opener",
+          "normalized": "ARSENAL"
+        }
+      ],
+      "rejections": [],
+      "guess": "ARSENAL",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Player who helped sink Nottingham Forest in a recent league victory",
+      "pattern": "Length 8. Pattern: _ A _ _ _ _ _ _ . Known: letter 2 = A",
+      "candidates_tried": [
+        {
+          "answer": "RASHFORD",
+          "evidence_quote": "Manchester United off bottom after Tielemans and Rashford floor Nottingham Forest",
+          "normalized": "RASHFORD"
+        }
+      ],
+      "rejections": [],
+      "guess": "RASHFORD",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

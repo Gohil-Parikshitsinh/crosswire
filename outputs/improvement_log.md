@@ -8,6 +8,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | 2 | 2026-12-25 | 3 | 5 | 3 | 4 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 2, 'body_entertainment': 2, 'body_sports': 1, 'headline': 3, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
 | 3 | 2026-12-26 | 4 | 4 | 3 | 4 | 0/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 2, 'headline': 4, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.wordplay_max(llm)->0 |
 | 4 | 2026-12-27 | 5 | 5 | 5 | 0 | 3/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} |
+| 5 | 2026-12-28 | 6 | 5 | 4 | 1 | 2/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
 
 ## Per-round notes
 
@@ -48,3 +49,13 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
   - knob `composition.move` (allocator) -> `None`: applied -- model-based allocation from pooled per-group solve-rate history
 - lessons added: ['Round 4 (4A, 6D, 7A, 8A): Headline answers achieve universal solve rates across all personas when wordplay is eliminated and directness is high.', 'Round 4 (1A, 3D, 5D): Topic fans consistently solve their respective body clues under wordplay=0 and directness=4 without giving up.']
 - lessons removed: ['Round 3 (1A, 1D): body_current_affairs and body_sports words can still be missed by their own topic fans, pushing scores below 5.']
+- next round outcome: {'band_error_sum': 1, 'improved': False, 'personas_in_band': 2, 'round': 5, 'signed_bias': -0.5}
+
+### Round 5 (2026-12-28)
+- strategy: v4 -> v5
+- allocator: composition {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}, expected_solves {'current_affairs_fan': 4.738636363636363, 'entertainment_fan': 5.340909090909091, 'sports_fan': 5.318181818181818} (no further move)
+- reflection diagnosis: No persona gave up or left words unreached; all three topic fans solved their own body clue (1D, 3D, 4D) and missed out-of-topic body clues as expected. The only miss below target was current_affairs_fan solving 4 words instead of 5-6 because they missed two headline clues (2A and 7A) that both sports_fan and entertainment_fan solved, while entertainment_fan also missed headline 5A. With expected solves for current_affairs_fan at 4.74 and wordplay already at 0, slightly increasing clue directness can lift headline solve consistency without changing composition.
+  - knob `composition.move` (allocator) -> `None`: applied -- model-based allocation from pooled per-group solve-rate history
+  - knob `clues.directness` (llm) -> `5`: applied -- current_affairs_fan missed headline clues 2A and 7A (both solved by the other two personas) and entertainment_fan missed 5A, leaving current_affairs_fan at 4 solves despite wordplay_max=0.
+- lessons added: ['Round 5 (2A, 5A, 7A): Headline answers are still not universally solved at wordplay_max=0 and directness=4, with individual personas missing up to two headlines.']
+- lessons removed: ['Round 4 (4A, 6D, 7A, 8A): Headline answers achieve universal solve rates across all personas when wordplay is eliminated and directness is high.']

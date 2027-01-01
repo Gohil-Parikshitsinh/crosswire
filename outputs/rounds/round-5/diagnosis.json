@@ -1,0 +1,164 @@
+{
+  "words": [
+    {
+      "word_id": "1D",
+      "answer": "TENEO",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Restructuring firm unable to secure a viable offer for Poundstretcher",
+      "solved_by": [
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2A",
+      "answer": "SERBIA",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Country where political newcomer Saicic was declared presidential winner",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3D",
+      "answer": "BRAT",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "Musical phenomenon that inspired Charli xcx to skip celebrity fanfare",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4D",
+      "answer": "ARCHER",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Bowler whose opening delivery was struck by Aiden Markram",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5A",
+      "answer": "NVIDIA",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Tech firm linked to the Megaspeed chip-smuggling investigation",
+      "solved_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6D",
+      "answer": "BAYER",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Firm restarting its early access program for UK cancer patients",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "RASHFORD",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Player who helped sink Nottingham Forest in a recent league victory",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "8A",
+      "answer": "ARSENAL",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Team that conceded a point to Crystal Palace after a Disasi equalizer",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    }
+  ],
+  "personas": {
+    "sports_fan": {
+      "persona": "sports_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment"
+      ]
+    },
+    "entertainment_fan": {
+      "persona": "entertainment_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "current_affairs_fan": {
+      "persona": "current_affairs_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_entertainment",
+        "body_sports",
+        "headline"
+      ]
+    }
+  }
+}

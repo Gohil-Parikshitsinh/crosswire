@@ -1,0 +1,36 @@
+{
+  "version": "v5",
+  "composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "clues": {
+    "directness": 5,
+    "fill_in_blank_max": 2,
+    "wordplay_max": 0,
+    "context_hint": true
+  },
+  "answers": {
+    "min_len": 4,
+    "max_len": 8,
+    "max_len8plus": 1,
+    "prefer_short_name_form": true
+  },
+  "candidates": {
+    "count": 22,
+    "min_per_topic": 4
+  },
+  "grid": {
+    "restarts": 500,
+    "time_budget_s": 10.0,
+    "beam": 4
+  },
+  "lessons": [
+    "Round 3 (6A, 7A): headline answers are not always solved universally and can miss out-of-topic personas when clues are not straightforward.",
+    "Round 4 (1A, 3D, 5D): Topic fans consistently solve their respective body clues under wordplay=0 and directness=4 without giving up.",
+    "Round 5 (2A, 5A, 7A): Headline answers are still not universally solved at wordplay_max=0 and directness=4, with individual personas missing up to two headlines."
+  ]
+}
