@@ -147,6 +147,7 @@ class FakeRunRound:
                 [{"seed": s, "error": f"no in-bounds grid (seed {s})"} for s in CREATOR_SEEDS],
             )
         next_strategy = current_strategy.model_copy(update={"version": f"v{round_num}"})
+        train_mod.save_strategy(next_strategy, train_mod.STRATEGY_DIR)  # as the real round does
         e = 2 * round_num
         log_mod.append_entry({
             "round": round_num, "news_date": news_date.isoformat(), "status": "ok",

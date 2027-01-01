@@ -7,7 +7,7 @@ import pytest
 from engine.creator.errors import CreatorError
 from engine.creator.grounding import GroundedCandidate
 from engine.creator.select import _feasible_compositions, select_words
-from engine.creator.strategy import GROUP_KEYS, Composition, composition_within_bounds
+from engine.creator.strategy import GROUP_KEYS, Composition, bounds_with_relaxed_floors, composition_within_bounds
 
 from conftest import WORDS
 
@@ -33,7 +33,8 @@ FULL_POOL = [_candidate(answer) for answer in WORDS]
 
 
 def test_composition_is_respected_in_the_placed_words(strategy):
-    solve_result, pool, rung, realized = select_words(FULL_POOL, strategy, seed=1)
+    solve_result, pool, rung, realized, floor_relaxed = select_words(FULL_POOL, strategy, seed=1)
+    assert floor_relaxed == []
     assert rung == "exact"
     assert realized == strategy.composition.as_dict()
     placed_answers = {p.answer for p in solve_result.placements}
@@ -57,9 +58,10 @@ def test_targeted_extraction_rung_used_when_pool_is_short(fast_strategy):
     # The merged-back pool is the full known-good 8-word set again, so the
     # final attempt (against the strategy's real composition) succeeds even
     # with a tiny search budget.
-    solve_result, pool, rung, realized = select_words(
+    solve_result, pool, rung, realized, floor_relaxed = select_words(
         short_pool, fast_strategy, seed=1, more_candidates_fn=more_candidates
     )
+    assert floor_relaxed == []
     assert rung == "targeted_extraction"
     assert realized == fast_strategy.composition.as_dict()
     assert len(solve_result.placements) == 8
@@ -82,8 +84,9 @@ def test_relaxed_composition_rung_stays_within_bounds_when_stretch_is_empty(fast
     # INSIDE the bounds (headline 5, stretch 0) is what the relaxed rung uses.
     pool = [dataclasses.replace(c, group="headline") if c.answer == "MERGER" else c for c in FULL_POOL]
 
-    solve_result, final_pool, rung, realized = select_words(pool, fast_strategy, seed=1)
+    solve_result, final_pool, rung, realized, floor_relaxed = select_words(pool, fast_strategy, seed=1)
     assert rung == "relaxed_composition"
+    assert floor_relaxed == []  # stretch has no floor to relax; no body group is empty
     assert realized == {
         "headline": 5, "body_sports": 1, "body_entertainment": 1, "body_current_affairs": 1, "stretch": 0,
     }
@@ -108,9 +111,13 @@ def test_empty_body_group_fails_cleanly_instead_of_breaking_its_floor(fast_strat
         asked_for.extend(missing_groups)
         return []
 
-    with pytest.raises(CreatorError, match="within the composition bounds"):
+    # body_current_affairs' floor does relax (the group is empty even after
+    # the targeted call), but the only placeable grid still needs headline
+    # 6 > 5, and headline is never relaxed -- so this still fails cleanly.
+    with pytest.raises(CreatorError, match="within the composition bounds") as info:
         select_words(pool, fast_strategy, seed=1, more_candidates_fn=more_candidates)
     assert "body_current_affairs" in asked_for  # (stretch is short of its target too)
+    assert "floor_relaxed ['body_current_affairs']" in str(info.value)
 
 
 def test_round4_case_two_stretch_words_is_never_placed(fast_strategy):
@@ -151,3 +158,52 @@ def test_feasible_compositions_never_leave_the_bounds():
         assert 3 <= c["headline"] <= 5
         assert c["stretch"] <= 1
         assert min(c["body_sports"], c["body_entertainment"], c["body_current_affairs"]) >= 1
+
+
+# --- soft body floors --------------------------------------------------------
+
+
+def test_empty_body_group_after_targeted_call_relaxes_only_that_floor(fast_strategy):
+    # MEDAL relabelled "headline": body_sports has no candidate at all. The
+    # targeted call is asked for it and returns nothing, so body_sports'
+    # floor drops to 0 for this puzzle: headline 5 (cap), the other body
+    # groups 1 each (floors kept), stretch 1.
+    pool = [dataclasses.replace(c, group="headline") if c.answer == "MEDAL" else c for c in FULL_POOL]
+    asked_for: list[str] = []
+
+    def more_candidates(missing_groups: list[str]) -> list[GroundedCandidate]:
+        asked_for.extend(missing_groups)
+        return []
+
+    solve_result, _pool, rung, realized, floor_relaxed = select_words(
+        pool, fast_strategy, seed=1, more_candidates_fn=more_candidates
+    )
+    assert "body_sports" in asked_for
+    assert floor_relaxed == ["body_sports"]
+    assert rung == "relaxed_composition"
+    assert realized == {
+        "headline": 5, "body_sports": 0, "body_entertainment": 1, "body_current_affairs": 1, "stretch": 1,
+    }
+    assert not composition_within_bounds(realized)
+    assert composition_within_bounds(realized, bounds_with_relaxed_floors(["body_sports"]))
+    assert len(solve_result.placements) == 8
+
+
+def test_targeted_call_that_finds_the_missing_body_word_means_no_floor_relaxed(fast_strategy):
+    short_pool = [c for c in FULL_POOL if c.answer != "MEDAL"]
+
+    def more_candidates(missing_groups: list[str]) -> list[GroundedCandidate]:
+        return [_candidate("MEDAL")] if "body_sports" in missing_groups else []
+
+    *_rest, realized, floor_relaxed = select_words(short_pool, fast_strategy, seed=1, more_candidates_fn=more_candidates)
+    assert floor_relaxed == []
+    assert realized == fast_strategy.composition.as_dict()
+
+
+def test_only_body_floors_can_be_relaxed():
+    relaxed = bounds_with_relaxed_floors(["body_sports", "body_entertainment"])
+    assert relaxed["body_sports"] == (0, 8) and relaxed["body_entertainment"] == (0, 8)
+    assert relaxed["headline"] == (3, 5) and relaxed["stretch"] == (0, 1)
+    assert relaxed["body_current_affairs"] == (1, 8)
+    with pytest.raises(ValueError):
+        bounds_with_relaxed_floors(["headline"])

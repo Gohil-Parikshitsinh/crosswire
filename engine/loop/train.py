@@ -64,7 +64,10 @@ class RoundCreatorFailed(Exception):
 CREATOR_FAILED_FILE = "creator_failed.json"
 
 
-def load_all_strategies(strategy_dir: Path = STRATEGY_DIR) -> dict[str, Strategy]:
+def load_all_strategies(strategy_dir: Path | None = None) -> dict[str, Strategy]:
+    # STRATEGY_DIR is looked up at call time (not bound at import), so
+    # replay's and tests' redirection of train.STRATEGY_DIR takes effect.
+    strategy_dir = strategy_dir or STRATEGY_DIR
     out: dict[str, Strategy] = {}
     for path in sorted(strategy_dir.glob("strategy_v*.json")):
         strat = Strategy.model_validate(json.loads(path.read_text(encoding="utf-8")))
@@ -282,6 +285,9 @@ def run_round(
         closed_book_metrics={"leakage": metrics.closed_book_leakage},
     )
     log_entry["status"] = "ok"
+    log_entry["floor_relaxed"] = list(trace.floor_relaxed)
+    for group in trace.floor_relaxed:
+        print(f"round {round_num}: floor_relaxed: {group} (no candidate in that group even after the targeted call)")
     log_entry["creator_seed"] = outcome.creator_seed
     log_entry["creator_failed_attempts"] = outcome.failed_attempts
     log_mod.append_entry(log_entry)

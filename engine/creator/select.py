@@ -15,7 +15,15 @@ from engine.grid.solver import Candidate, SolveResult, solve_grid
 
 from .errors import CreatorError
 from .grounding import GroundedCandidate
-from .strategy import COMPOSITION_BOUNDS, GROUP_KEYS, TARGET_WORDS, Strategy, composition_within_bounds
+from .strategy import (
+    BODY_GROUPS,
+    COMPOSITION_BOUNDS,
+    GROUP_KEYS,
+    TARGET_WORDS,
+    Strategy,
+    bounds_with_relaxed_floors,
+    composition_within_bounds,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -103,7 +111,11 @@ def _feasible_compositions(
 
 
 def _search_nearby_compositions(
-    pool: list[GroundedCandidate], strategy: Strategy, seed: int, target: dict[str, int]
+    pool: list[GroundedCandidate],
+    strategy: Strategy,
+    seed: int,
+    target: dict[str, int],
+    bounds: dict[str, tuple[int, int]] = COMPOSITION_BOUNDS,
 ) -> tuple[SolveResult, dict[str, int]] | None:
     """Tries feasible compositions nearest the target first (by total
     deviation), skipping the exact target (already tried by earlier
@@ -111,7 +123,7 @@ def _search_nearby_compositions(
     make this run unboundedly long."""
     available = _group_counts(pool)
     attempts = 0
-    for composition in _feasible_compositions(target, available):
+    for composition in _feasible_compositions(target, available, bounds=bounds):
         if composition == target:
             continue
         attempts += 1
@@ -131,15 +143,23 @@ def select_words(
     strategy: Strategy,
     seed: int,
     more_candidates_fn: Callable[[list[str]], list[GroundedCandidate]] | None = None,
-) -> tuple[SolveResult, list[GroundedCandidate], str, dict[str, int]]:
+) -> tuple[SolveResult, list[GroundedCandidate], str, dict[str, int], list[str]]:
     """Run solve_grid against the strategy's exact composition, walking the
     fallback ladder (more restarts -> one targeted creator_bulk call for
-    the short groups -> search every composition WITHIN COMPOSITION_BOUNDS
-    the enriched pool can actually support, nearest the target first ->
-    CreatorError) until one of them succeeds. Returns (solve_result, final
-    candidate pool used, the rung name that succeeded, the realized
-    composition -- which equals the target's unless a later rung had to
-    relax it, and is always inside the bounds)."""
+    the short groups -> search every composition WITHIN the bounds the
+    enriched pool can actually support, nearest the target first ->
+    CreatorError) until one of them succeeds.
+
+    Soft body floors: if a body group (body_sports / body_entertainment /
+    body_current_affairs) is still EMPTY after the targeted call, that
+    group's floor drops to 0 for this puzzle only -- headline, stretch and
+    every other bound still hold. CreatorError only if no valid 8-word grid
+    exists even then.
+
+    Returns (solve_result, final candidate pool used, the rung name that
+    succeeded, the realized composition -- equal to the target unless a
+    later rung relaxed it, always inside the (possibly floor-relaxed)
+    bounds -- and floor_relaxed, the body groups whose floor was dropped)."""
     target = strategy.composition.as_dict()
     if not composition_within_bounds(target):
         raise CreatorError(f"target composition {target} is outside the hard bounds {COMPOSITION_BOUNDS}")
@@ -151,14 +171,14 @@ def select_words(
     if not _group_shortfalls(pool, target):
         result = _attempt(pool, exact_limits, strategy, seed)
         if result is not None:
-            return result, pool, "exact", target
+            return result, pool, "exact", target, []
 
         result = _attempt(
             pool, exact_limits, strategy, seed,
             restarts=strategy.grid.restarts * 2, time_budget=strategy.grid.time_budget_s * 1.5,
         )
         if result is not None:
-            return result, pool, "more_restarts", target
+            return result, pool, "more_restarts", target, []
 
     working_pool = pool
     if more_candidates_fn is not None:
@@ -169,15 +189,23 @@ def select_words(
 
         result = _attempt(working_pool, exact_limits, strategy, seed)
         if result is not None:
-            return result, working_pool, "targeted_extraction", target
+            return result, working_pool, "targeted_extraction", target, []
 
-    nearby = _search_nearby_compositions(working_pool, strategy, seed, target)
+    counts = _group_counts(working_pool)
+    floor_relaxed = [g for g in BODY_GROUPS if counts.get(g, 0) == 0 and COMPOSITION_BOUNDS[g][0] > 0]
+    bounds = bounds_with_relaxed_floors(floor_relaxed)
+    for group in floor_relaxed:
+        logger.warning("floor_relaxed: %s (no candidate in this group even after the targeted call)", group)
+
+    nearby = _search_nearby_compositions(working_pool, strategy, seed, target, bounds=bounds)
     if nearby is not None:
         result, realized = nearby
         logger.warning("composition relaxed within bounds: target %s -> realized %s", target, realized)
-        return result, working_pool, "relaxed_composition", realized
+        return result, working_pool, "relaxed_composition", realized, floor_relaxed
 
     raise CreatorError(
         "could not assemble a valid 8-word grid within the composition bounds "
-        f"(target {target}, pool by group {_group_counts(working_pool)}, bounds {COMPOSITION_BOUNDS})"
+        f"(target {target}, pool by group {counts}, bounds {bounds}"
+        + (f", floor_relaxed {floor_relaxed}" if floor_relaxed else "")
+        + ")"
     )

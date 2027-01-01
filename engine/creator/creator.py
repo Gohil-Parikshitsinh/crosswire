@@ -22,7 +22,13 @@ from .grounding import GroundedCandidate, ground_candidates
 from .judge import judge_puzzle, recheck_clue_locally
 from .prompts import get_prompt_version
 from .select import select_words
-from .strategy import COMPOSITION_BOUNDS, Strategy, composition_within_bounds, load_strategy
+from .strategy import (
+    COMPOSITION_BOUNDS,
+    Strategy,
+    bounds_with_relaxed_floors,
+    composition_within_bounds,
+    load_strategy,
+)
 
 MAX_CLUE_REBUILD_ATTEMPTS = 5
 
@@ -47,6 +53,7 @@ class CreatorTrace:
     composition_bounds: dict[str, list[int]] = field(
         default_factory=lambda: {g: list(b) for g, b in COMPOSITION_BOUNDS.items()}
     )
+    floor_relaxed: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
@@ -60,6 +67,7 @@ class CreatorTrace:
             "target_composition": self.target_composition,
             "realized_composition": self.realized_composition,
             "composition_bounds": self.composition_bounds,
+            "floor_relaxed": self.floor_relaxed,
             "placed_words": self.placed_words,
             "judge_results": self.judge_results,
             "excluded_after_judge": self.excluded_after_judge,
@@ -123,6 +131,7 @@ def _draft_structurally_valid_clues(
     corpus: DayCorpus,
     more_candidates_fn: Callable,
     call_counts: dict,
+    floor_relaxed_out: list[str],
 ) -> tuple[dict[str, str], SolveResult, list[dict], list[GroundedCandidate], str, dict[str, int]]:
     """build_valid_clues' own retry budget can still return a clue that
     violates a structural rule (e.g. leaks its own answer) if the model
@@ -144,9 +153,10 @@ def _draft_structurally_valid_clues(
 
         failing_answers = {w["answer"] for w in words_meta if w["id"] in failing_ids}
         reduced_pool = [c for c in final_pool if c.answer not in failing_answers]
-        solve_result, final_pool, rung, realized_composition = select_words(
+        solve_result, final_pool, rung, realized_composition, floor_relaxed = select_words(
             reduced_pool, strategy, seed, more_candidates_fn=more_candidates_fn
         )
+        floor_relaxed_out[:] = floor_relaxed
         words_meta = _build_words_meta(solve_result, final_pool, corpus)
     raise AssertionError("unreachable")
 
@@ -190,14 +200,17 @@ def create_puzzle(
         rejections.extend(extra_rejections)
         return extra_pool
 
-    solve_result, final_pool, rung, realized_composition = select_words(
+    solve_result, final_pool, rung, realized_composition, floor_relaxed = select_words(
         pool, strategy, seed, more_candidates_fn=_more_candidates
     )
+    # floor_relaxed always describes the LATEST selection (clue rebuilds and
+    # post-judge reselection may select again).
+    floor_relaxed = list(floor_relaxed)
     words_meta = _build_words_meta(solve_result, final_pool, corpus)
 
     clue_map, solve_result, words_meta, final_pool, rung, realized_composition = _draft_structurally_valid_clues(
         solve_result, words_meta, final_pool, rung, realized_composition, strategy, llm, seed, prompt_version,
-        corpus, _more_candidates, call_counts,
+        corpus, _more_candidates, call_counts, floor_relaxed,
     )
 
     clue_map, _polish_result = polish_clues(words_meta, clue_map, strategy, llm, seed, prompt_version)
@@ -221,9 +234,10 @@ def create_puzzle(
     if excluded_ids:
         excluded_answers = {w["answer"] for w in words_meta if w["id"] in excluded_ids}
         reduced_pool = [c for c in final_pool if c.answer not in excluded_answers]
-        solve_result, final_pool, rung, realized_composition = select_words(
+        solve_result, final_pool, rung, realized_composition, reselect_relaxed = select_words(
             reduced_pool, strategy, seed, more_candidates_fn=_more_candidates
         )
+        floor_relaxed[:] = reselect_relaxed
         words_meta = _build_words_meta(solve_result, final_pool, corpus)
         # The judge may be called at most once per puzzle: the replacement
         # words get a fresh clue draft (its own retry budget, including
@@ -231,15 +245,16 @@ def create_puzzle(
         # judge pass and no second polish pass.
         clue_map, solve_result, words_meta, final_pool, rung, realized_composition = _draft_structurally_valid_clues(
             solve_result, words_meta, final_pool, rung, realized_composition, strategy, llm, seed, prompt_version,
-            corpus, _more_candidates, call_counts,
+            corpus, _more_candidates, call_counts, floor_relaxed,
         )
 
     # select_words never places a grid outside the bounds; this guards the
     # invariant at the one point every path (initial selection, clue
     # rebuilds, post-judge reselection) converges on.
-    if not composition_within_bounds(realized_composition):
+    final_bounds = bounds_with_relaxed_floors(floor_relaxed)
+    if not composition_within_bounds(realized_composition, final_bounds):
         raise CreatorError(
-            f"realized composition {realized_composition} is outside the bounds {COMPOSITION_BOUNDS}"
+            f"realized composition {realized_composition} is outside the bounds {final_bounds}"
         )
 
     word_objs = [
@@ -267,6 +282,7 @@ def create_puzzle(
         judge_results={wid: v.to_dict() for wid, v in verdicts.items()},
         excluded_after_judge=excluded_ids,
         llm_calls=call_counts,
+        floor_relaxed=list(floor_relaxed),
     )
     _save_trace(trace, traces_dir if traces_dir is not None else DEFAULT_TRACES_DIR)
     return puzzle, trace

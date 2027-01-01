@@ -20,7 +20,7 @@ from engine.creator.creator import create_puzzle
 from engine.creator.errors import CreatorError
 from engine.creator.strategy import Strategy
 from engine.loop.creator_retry import CREATOR_SEEDS, CreatorRetriesExhausted, create_with_seed_retries
-from engine.loop.train import STRATEGY_DIR, load_all_strategies
+from engine.loop.train import load_all_strategies
 from engine.news import corpus as corpus_mod
 from engine.news.config import HELDOUT_DATES, ist_day_has_ended, is_heldout
 from engine.news.fetch_guardian import GuardianClient
@@ -52,7 +52,7 @@ def _version_num(strategy: Strategy) -> int:
     return int(strategy.version.lstrip("v") or 0)
 
 
-def latest_strategy(strategy_dir: Path = STRATEGY_DIR) -> Strategy:
+def latest_strategy(strategy_dir: Path | None = None) -> Strategy:
     versions = load_all_strategies(strategy_dir)
     if not versions:
         raise RuntimeError("no trained strategy found on disk -- run `python run.py train` first")

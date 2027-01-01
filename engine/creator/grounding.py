@@ -13,6 +13,7 @@ from engine.player.context import VISIBLE_BODY_WORDS
 from engine.player.normalize import normalize_answer, normalize_loose
 
 from .extract import GENERIC_ANSWER_TYPE, RawCandidate
+from .words import contains_whole_word, word_tokens  # noqa: F401  (re-exported)
 
 # Small stoplist of common words that make poor crossword answers even when
 # they are technically grounded in an article.
@@ -25,43 +26,35 @@ STOPLIST = {
     "NEW", "NOW", "OUT", "GET", "CAN", "YOU", "HIS", "HER", "ITS",
 }
 
-# A word token: a run of letters (any script; accents are folded away by
-# normalize_answer), optionally joined by inner apostrophes ("O'Brien").
-# Hyphens, spaces, digits and all other punctuation are token boundaries.
-_TOKEN_RE = re.compile(r"[^\W\d_]+(?:['\u2019][^\W\d_]+)*")
-_POSSESSIVE_RE = re.compile(r"['\u2019][sS]$")
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
 
 
-def word_tokens(text: str) -> list[str]:
-    """The text's words, each normalized to A-Z (possessive 's dropped, so
-    "Rashford's" -> RASHFORD), in order."""
-    tokens: list[str] = []
-    for match in _TOKEN_RE.finditer(text or ""):
-        norm = normalize_answer(_POSSESSIVE_RE.sub("", match.group(0)))
-        if norm:
-            tokens.append(norm)
-    return tokens
+# Breakfast test, in code: an article whose title, trail text or first
+# UNPLEASANT_SCAN_WORDS body words mention violence or disaster can never be
+# the SOURCE of an answer (it stays in every persona's context -- news is
+# news -- and still counts for visibility; it just can't supply a word or
+# a clue). Whole-word matches of these terms and their plain -s/-es plurals.
+UNPLEASANT_TERMS: tuple[str, ...] = (
+    "killed", "dead", "death", "died", "drone", "strike", "attack", "bomb", "shooting", "murder",
+    "war", "missile", "injured", "crash", "terror", "victims", "hostage", "stabbing", "flood",
+    "earthquake", "cyclone",
+)
+UNPLEASANT_SCAN_WORDS = 100
+_UNPLEASANT_TOKENS: frozenset[str] = frozenset(
+    form for term in UNPLEASANT_TERMS for form in (term.upper(), term.upper() + "S", term.upper() + "ES")
+)
 
 
-def contains_whole_word(norm_answer: str, text: str) -> bool:
-    """True iff the normalized answer equals one complete word of the text,
-    or a run of consecutive complete words joined together (a multi-word
-    name: "Al Jazeera" -> ALJAZEERA). A fragment of a word never matches:
-    ALJAZEE is not in "Al Jazeera", TYRANNOS is not in "Tyrannosaurus",
-    ZELENSKY is not in "Zelenskyy", LNER is not in "vulnerable"."""
-    if not norm_answer:
-        return False
-    tokens = word_tokens(text)
-    for start in range(len(tokens)):
-        joined = ""
-        for token in tokens[start:]:
-            joined += token
-            if joined == norm_answer:
-                return True
-            if len(joined) >= len(norm_answer) or not norm_answer.startswith(joined):
-                break
-    return False
+def unpleasant_terms_in(article: Article) -> list[str]:
+    """The violence/disaster terms found in the article's title, trail text
+    or first UNPLEASANT_SCAN_WORDS body words (empty means it may be a source)."""
+    body_start = " ".join(article.body.split()[:UNPLEASANT_SCAN_WORDS])
+    tokens = word_tokens(f"{article.title} {article.trail_text} {body_start}")
+    return sorted({t for t in tokens if t in _UNPLEASANT_TOKENS})
+
+
+def is_unpleasant_source(article: Article) -> bool:
+    return bool(unpleasant_terms_in(article))
 
 
 # Visibility classes are checked in this order: a headline match always
@@ -127,16 +120,29 @@ def classify_visibility(
     return None
 
 
-def _title_source(norm_answer: str, proposed: Article, corpus: DayCorpus, news_date: str) -> Article | None:
+def _first_source(proposed: Article, corpus: DayCorpus, news_date: str, qualifies) -> tuple[Article | None, bool]:
+    """The proposed article if it qualifies and passes the breakfast test,
+    else the first same-day article (by id) that does. Returns (article,
+    blocked): blocked is True when some qualifying article existed but every
+    one failed the breakfast test."""
+    blocked = False
+    for article in [proposed] + sorted(corpus.articles, key=lambda a: a.id):
+        if article is not proposed and article.published_date_ist.isoformat() != news_date:
+            continue
+        if not qualifies(article):
+            continue
+        if is_unpleasant_source(article):
+            blocked = True
+            continue
+        return article, False
+    return None, blocked
+
+
+def _title_source(norm_answer: str, proposed: Article, corpus: DayCorpus, news_date: str) -> tuple[Article | None, bool]:
     """The article a headline word must be sourced from: the proposed one
     if its own title contains the answer, else the first same-day article
-    (by id) whose title does."""
-    if contains_whole_word(norm_answer, proposed.title):
-        return proposed
-    for article in sorted(corpus.articles, key=lambda a: a.id):
-        if article.published_date_ist.isoformat() == news_date and contains_whole_word(norm_answer, article.title):
-            return article
-    return None
+    (by id) whose title does -- never one failing the breakfast test."""
+    return _first_source(proposed, corpus, news_date, lambda a: contains_whole_word(norm_answer, a.title))
 
 
 def _group_topic(group: str) -> str:
@@ -151,11 +157,12 @@ def _body_source(
     corpus: DayCorpus,
     news_date: str,
     visible_body_words: int,
-) -> Article | None:
+) -> tuple[Article | None, bool]:
     """The article a body_<topic> (or stretch) word must be sourced from: one
     whose topic is <topic> ("other" for stretch) and whose VISIBLE body
     contains the answer as a whole word -- the proposed article if it
-    qualifies, else the first same-day article (by id) that does."""
+    qualifies, else the first same-day article (by id) that does; never one
+    failing the breakfast test."""
     topic = _group_topic(group)
 
     def qualifies(article: Article) -> bool:
@@ -163,12 +170,7 @@ def _body_source(
             norm_answer, _body_window(article, visible_body_words)
         )
 
-    if qualifies(proposed):
-        return proposed
-    for article in sorted(corpus.articles, key=lambda a: a.id):
-        if article.published_date_ist.isoformat() == news_date and qualifies(article):
-            return article
-    return None
+    return _first_source(proposed, corpus, news_date, qualifies)
 
 
 def _evidence_sentence(norm_answer: str, article: Article, visible_body_words: int) -> str:
@@ -234,9 +236,9 @@ def _check_candidate(
         # title. Its source must be an article whose TITLE contains the
         # answer, and its evidence (all its clue may use) is that title,
         # never a body sentence from some other article.
-        title_article = _title_source(norm_answer, article, corpus, news_date)
+        title_article, blocked = _title_source(norm_answer, article, corpus, news_date)
         if title_article is None:
-            return None, "headline_title_source_missing"
+            return None, "unpleasant_source" if blocked else "headline_title_source_missing"
         article = title_article
         evidence_quote = article.title
     else:
@@ -245,9 +247,9 @@ def _check_candidate(
         # text the right fan actually reads. If the proposed article isn't
         # one, re-source to the article that is, and take the evidence from
         # that article's own visible body.
-        body_article = _body_source(norm_answer, group, article, corpus, news_date, visible_body_words)
+        body_article, blocked = _body_source(norm_answer, group, article, corpus, news_date, visible_body_words)
         if body_article is None:
-            return None, "topic_source_missing"
+            return None, "unpleasant_source" if blocked else "topic_source_missing"
         if body_article.id != article.id:
             evidence_quote = _evidence_sentence(norm_answer, body_article, visible_body_words)
         article = body_article

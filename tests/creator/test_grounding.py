@@ -439,3 +439,80 @@ def test_every_grounded_body_and_stretch_word_matches_its_articles_topic(synthet
             assert cand.article_topic == cand.group.removeprefix("body_")
         elif cand.group == "stretch":
             assert cand.article_topic == "other"
+
+
+# --- Breakfast-test source filter (run 4 round 3: TAIZ) ----------------------
+
+TAIZ_TITLE = "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz"
+
+
+def _taiz_article():
+    return make_article("ca-taiz", TAIZ_TITLE, "The school was hit overnight, local officials said.", "current_affairs")
+
+
+def test_taiz_cannot_be_sourced_from_the_drone_strike_article():
+    corpus = _corpus(_taiz_article())
+    raw = RawCandidate(
+        answer="TAIZ", display_form="Taiz", article_id="ca-taiz", evidence_quote=TAIZ_TITLE,
+        why_newsworthy="n/a", answer_type="place",
+    )
+    accepted, rejections = _ground([raw], corpus)
+    assert accepted == []
+    assert rejections[0]["reason"] == "unpleasant_source"
+    # The article stays in the news: it still decides visibility.
+    assert classify_visibility("TAIZ", corpus) == "headline"
+
+
+def test_answer_in_a_blocked_and_a_pleasant_title_is_resourced_to_the_pleasant_one():
+    pleasant = make_article(
+        "ent-taiz", "Taiz coffee growers win a fair-trade award", "The cooperative celebrated.", "entertainment",
+    )
+    corpus = _corpus(_taiz_article(), pleasant)
+    raw = RawCandidate(
+        answer="TAIZ", display_form="Taiz", article_id="ca-taiz", evidence_quote=TAIZ_TITLE,
+        why_newsworthy="n/a", answer_type="place",
+    )
+    accepted, rejections = _ground([raw], corpus)
+    assert rejections == []
+    assert accepted[0].article_id == "ent-taiz"
+    assert accepted[0].evidence_quote == pleasant.title
+
+
+def test_body_word_from_a_blocked_article_is_resourced_to_a_pleasant_same_topic_article():
+    blocked_body = "Rangers fans were injured in a crush outside Ibrox before kick-off."
+    blocked = make_article("sports-a", "Old Firm derby marred by delays", blocked_body, "sports")
+    pleasant = make_article(
+        "sports-b", "Title race tightens after derby", "The atmosphere at Ibrox was electric all afternoon.", "sports",
+    )
+    corpus = _corpus(blocked, pleasant)
+    raw = RawCandidate(
+        answer="IBROX", display_form="Ibrox", article_id="sports-a", evidence_quote=blocked_body,
+        why_newsworthy="n/a", answer_type="place",
+    )
+    accepted, rejections = _ground([raw], corpus)
+    assert rejections == []
+    [cand] = accepted
+    assert cand.group == "body_sports"
+    assert cand.article_id == "sports-b"
+    assert cand.evidence_quote == "The atmosphere at Ibrox was electric all afternoon."
+
+
+def test_unpleasant_terms_are_whole_words_in_title_trail_and_first_100_body_words():
+    from engine.creator.grounding import UNPLEASANT_SCAN_WORDS, is_unpleasant_source, unpleasant_terms_in
+
+    assert unpleasant_terms_in(_taiz_article()) == ["DRONE", "STRIKE"]
+    # Whole words only: "award", "Warner", "strikers" and "deadline" are fine.
+    harmless = make_article(
+        "ent-x", "Warner award for strikers ahead of deadline", "A cheerful evening.", "entertainment",
+    )
+    assert not is_unpleasant_source(harmless)
+    # Plurals count.
+    assert is_unpleasant_source(make_article("x-1", "Floods close roads", "Calm now.", "other"))
+    # The trail text counts.
+    trail = make_article("x-2", "A quiet day", "Calm.", "other").model_copy(update={"trail_text": "Two died."})
+    assert is_unpleasant_source(trail)
+    # Body words past the first 100 don't.
+    late = " ".join(["calm"] * UNPLEASANT_SCAN_WORDS) + " the war"
+    assert not is_unpleasant_source(make_article("x-3", "A quiet day", late, "other").model_copy(update={"trail_text": ""}))
+    early = "the war " + " ".join(["calm"] * UNPLEASANT_SCAN_WORDS)
+    assert is_unpleasant_source(make_article("x-4", "A quiet day", early, "other").model_copy(update={"trail_text": ""}))

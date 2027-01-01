@@ -12,6 +12,7 @@ from engine.player.llm_utils import resolve_llm
 
 from .prompts import get_sections
 from .strategy import Strategy
+from .words import word_tokens
 
 # A candidate's self-reported newsworthiness classification. Only the
 # first six values describe an acceptable answer (a named, specific
@@ -81,12 +82,33 @@ def render_corpus_for_extraction(corpus: DayCorpus, visible_body_words: int = VI
     return "\n".join(lines)
 
 
-def render_headline_list(corpus: DayCorpus) -> str:
-    """Every article's own title, one per line -- shown to a targeted
-    retry so it can avoid proposing an answer that appears in any of
-    them (such an answer is always classified "headline" visibility,
-    regardless of which group the retry is trying to fill)."""
-    return "\n".join(f"- {a.title}" for a in sorted(corpus.articles, key=lambda a: a.id))
+def headline_words(corpus: DayCorpus, min_len: int, max_len: int) -> list[str]:
+    """Every answer-length word of the day's headlines -- single words and
+    runs of up to three consecutive words joined ("Al Jazeera" ->
+    ALJAZEERA) -- normalized, unique, sorted. A body/stretch candidate must
+    avoid all of them: any answer found whole in a title is always
+    classified "headline" visibility, whatever article it is sourced from."""
+    words: set[str] = set()
+    for article in corpus.articles:
+        tokens = word_tokens(article.title)
+        for i in range(len(tokens)):
+            joined = ""
+            for token in tokens[i:i + 3]:
+                joined += token
+                if min_len <= len(joined) <= max_len:
+                    words.add(joined)
+    return sorted(words)
+
+
+def render_group_instructions(missing_groups: list[str]) -> str:
+    """One instruction block per missing group, from the prompt file's
+    extra.group.<group> sections (groups without one are just listed)."""
+    sections = get_sections()
+    blocks = []
+    for group in missing_groups:
+        text = sections.get(f"extra.group.{group}")
+        blocks.append(f"- {group}: {' '.join(text.split())}" if text else f"- {group}")
+    return "\n".join(blocks)
 
 
 def _parse_candidates(data: object) -> list[RawCandidate]:
@@ -163,9 +185,10 @@ def extract_targeted_candidates(
         articles=articles_text,
         count=max(strategy.candidates.count, 10),
         groups=", ".join(missing_groups),
+        group_instructions=render_group_instructions(missing_groups),
         min_len=strategy.answers.min_len,
         max_len=strategy.answers.max_len,
-        avoid_headlines=render_headline_list(corpus),
+        avoid_words=", ".join(headline_words(corpus, strategy.answers.min_len, strategy.answers.max_len)),
     )
     result = llm(
         role="creator_bulk", system=system, user=user, schema=EXTRACT_SCHEMA,

@@ -172,6 +172,8 @@ def render_markdown(entries: list[dict]) -> str:
             for attempt in e.get("creator_attempts") or []:
                 lines.append(f"  - creator seed {attempt['seed']}: {attempt['error']}")
             continue
+        for group in e.get("floor_relaxed") or []:
+            lines.append(f"- floor_relaxed: {group} (no candidate in that group, so its floor dropped to 0 for this puzzle)")
         if e.get("creator_failed_attempts"):
             lines.append(
                 f"- creator succeeded with seed {e.get('creator_seed')} after: "
