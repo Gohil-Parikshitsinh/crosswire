@@ -1,62 +1,8 @@
 {
   "date": "2026-12-25",
-  "corpus_sha256": "eb6c57f3e81bbd9065abf00a630d8ec8587f78cea832b4f5d9700986fe67d12e",
-  "fetched_at": "2026-12-31T14:30:23.521244+00:00",
+  "corpus_sha256": "12b3a5dff7476f331f3a60886d6d7a4bea37887b75145f99100bc56011c42cef",
+  "fetched_at": "2027-01-01T09:35:53.085788+00:00",
   "articles": [
-    {
-      "id": "australia-news/2026/dec/25/brothers-dead-bodies-of-three-children-located-search-missing-boat-bicheno-tasmania-ntwnfb",
-      "title": "Two men found dead after bodies of three children located in search for missing boat off Tasmania",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/25/brothers-dead-bodies-of-three-children-located-search-missing-boat-bicheno-tasmania-ntwnfb",
-      "date": "2026-12-25",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 367
-    },
-    {
-      "id": "australia-news/2026/dec/25/christmas-day-warnings-issued-to-avoid-dangerous-surf-on-nsw-beaches-amid-windy-wet-weather",
-      "title": "‘People should stay well away’: strong winds, dangerous surf and high tides usher in a wet Christmas for south-east Australia",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/25/christmas-day-warnings-issued-to-avoid-dangerous-surf-on-nsw-beaches-amid-windy-wet-weather",
-      "date": "2026-12-25",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 648
-    },
-    {
-      "id": "australia-news/2026/dec/25/christmas-day-wheels-of-justice-in-cyberspace-as-prisoners-make-bid-for-freedom-ntwnfb",
-      "title": "Even on Christmas Day, the wheels of justice turn as people make their bid for freedom in online courtrooms",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/25/christmas-day-wheels-of-justice-in-cyberspace-as-prisoners-make-bid-for-freedom-ntwnfb",
-      "date": "2026-12-25",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 888
-    },
-    {
-      "id": "australia-news/2026/dec/26/antisemitism-after-bondi-terror-attack-delicate-balance-how-will-australia-achieve-it-in-2027-ntwnfb",
-      "title": "Tackling antisemitism after the Bondi terror attack is a delicate balance. How will Australia achieve it in 2027?",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/26/antisemitism-after-bondi-terror-attack-delicate-balance-how-will-australia-achieve-it-in-2027-ntwnfb",
-      "date": "2026-12-25",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 871
-    },
-    {
-      "id": "australia-news/2026/dec/26/from-world-first-teen-social-media-ban-to-ai-fuelled-cyber-attacks-australia-faces-2027-in-tech-turmoil",
-      "title": "From world-first teen social media ban to AI-fuelled cyber-attacks, Australia faces 2027 in tech turmoil",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/26/from-world-first-teen-social-media-ban-to-ai-fuelled-cyber-attacks-australia-faces-2027-in-tech-turmoil",
-      "date": "2026-12-25",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 892
-    },
-    {
-      "id": "australia-news/2026/dec/26/my-summer-happy-place-queensland-house-up-north",
-      "title": "My summer happy place: the house up north I’ve visited almost every year of my life",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/26/my-summer-happy-place-queensland-house-up-north",
-      "date": "2026-12-25",
-      "topic": "current_affairs",
-      "subtopic": "world",
-      "word_count": 926
-    },
     {
       "id": "books/2026/dec/25/childrens-and-teens-roundup-the-best-new-picture-books-and-novels",
       "title": "Children’s and teens roundup – the best new picture books and novels",
