@@ -1,0 +1,154 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "round-3",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "39dfa5b8311be167be009edfda34f1f52bba1b84b6b44e3fcb35d98ee14ad6c6",
+  "context_token_estimate": 20310,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "1D": 0,
+    "2D": 0,
+    "3A": 0,
+    "4D": 0,
+    "5A": 0,
+    "6A": 0,
+    "7A": 0
+  },
+  "order": [
+    "3A",
+    "1A",
+    "2D",
+    "7A",
+    "4D",
+    "5A",
+    "6A",
+    "1D"
+  ],
+  "attempts": [
+    {
+      "word": "3A",
+      "clue": "Punch, playing the daughter driving Felicity to the airport",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Prestigious red wine label targeted in the Marchesi Antinori heist",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "TIGNAN",
+          "evidence_quote": "family-owned business founded in the late 1300s and best known for its prestigious Tignanello and Solaia reds",
+          "normalized": "TIGNAN"
+        }
+      ],
+      "rejections": [],
+      "guess": "TIGNAN",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Supporters' association head linking Lausanne and Man Utd",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Powerful weather pattern nicknamed Godzilla",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "EL NINO",
+          "evidence_quote": "The current “Godzilla” El Niño is set to be the strongest ever recorded and may surpass any such event of the past 1,000 years.",
+          "normalized": "ELNINO"
+        }
+      ],
+      "rejections": [],
+      "guess": "ELNINO",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Fantasy adventure franchise in this week's viewing guide",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ I . Known: letter 7 = I",
+      "candidates_tried": [
+        {
+          "answer": "JUMANJI",
+          "evidence_quote": "From Jumanji to The Traitors: your complete entertainment guide to the week ahead",
+          "normalized": "JUMANJI"
+        }
+      ],
+      "rejections": [],
+      "guess": "JUMANJI",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Racehorse that won the King George",
+      "pattern": "Length 7. Pattern: _ _ _ _ M _ _ . Known: letter 5 = M",
+      "candidates_tried": [
+        {
+          "answer": "LULAMBA",
+          "evidence_quote": "Lulamba makes serious Gold Cup statement with outstanding King George win",
+          "normalized": "LULAMBA"
+        }
+      ],
+      "rejections": [],
+      "guess": "LULAMBA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Club whose fans added to the pressure on Moyes",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ N . Known: letter 7 = N",
+      "candidates_tried": [
+        {
+          "answer": "SUNDERLAND",
+          "evidence_quote": "Everton fans pile misery on Moyes as Sadiki ensures Sunderland win",
+          "normalized": "SUNDERLAND"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "SUNDERLAND",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Spurs striker urged by his manager to show more belief",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    }
+  ]
+}

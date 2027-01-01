@@ -6,6 +6,7 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2026-12-24 | 5 | 5 | 5 | 0 | 3/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} |
 | 2 | 2026-12-25 | 3 | 5 | 3 | 4 | 1/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 4, 'stretch': 1} -> {'body_current_affairs': 2, 'body_entertainment': 2, 'body_sports': 1, 'headline': 3, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.directness(llm)->5 |
+| 3 | 2026-12-26 | 4 | 4 | 3 | 4 | 0/3 | {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0} -> {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 2, 'headline': 4, 'stretch': 0} | llm | composition.move(allocator)->{'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}; clues.wordplay_max(llm)->0 |
 
 ## Per-round notes
 
@@ -27,3 +28,13 @@ One row per training round. E is the band-error sum (lower is better, 0 is the t
   - knob `clues.directness` (llm) -> `5`: applied -- 1D (headline) was missed by all three personas and 1A (body_current_affairs) was missed by current_affairs_fan, indicating clues need maximum directness.
 - lessons added: ['Round 2 (1D): headline answers can still be missed by all three personas when the clue is not direct enough.', 'Round 2 (1A): body_current_affairs answers can miss current_affairs_fan while being solved by another fan, contributing to under-solving.']
 - lessons removed: ['Round 1 (3A, 6D): body_sports and body_entertainment clues/answers can still miss their own topic fans, so monitor whether this recurs before raising directness.']
+- next round outcome: {'band_error_sum': 4, 'improved': True, 'personas_in_band': 0, 'round': 3, 'signed_bias': -1.8333333333333335}
+
+### Round 3 (2026-12-26)
+- strategy: v2 -> v3
+- reverted base to v0 (this round's E=4 >= best prior E=0 + 2)
+- allocator: composition {'body_current_affairs': 1, 'body_entertainment': 1, 'body_sports': 1, 'headline': 5, 'stretch': 0}, expected_solves {'current_affairs_fan': 4.67948717948718, 'entertainment_fan': 5.17948717948718, 'sports_fan': 4.846153846153846} (moved stretch -> headline, expected E 0.47, was 1.60)
+- reflection diagnosis: All three personas under-solved (sports_fan 4, entertainment_fan 4, current_affairs_fan 3; E=4) with no early give-ups (all 8 words reached). The shortfall was driven by two factors: first, realized composition fell back from 5 headlines to 4 headlines and 2 body_sports, and the extra body_sports word (1D) plus body_current_affairs (1A) were missed by all three personas including their own topic fans; second, two headline words failed to be universally solved (6A missed by entertainment_fan and current_affairs_fan; 7A missed by sports_fan). With clues.directness already at 5, remaining clue obscurity from wordplay likely hurt solvability on 1A, 1D, 6A, and 7A.
+  - knob `composition.move` (allocator) -> `{'from': 'stretch', 'to': 'headline'}`: applied -- model-based allocation from pooled per-group solve-rate history
+  - knob `clues.wordplay_max` (llm) -> `0`: applied -- With directness maxed at 5, reducing wordplay_max from 1 to 0 removes tricky wordplay clues that likely caused topic fans to miss their own body words (1A, 1D) and out-of-topic personas to miss headlines (6A, 7A).
+- lessons added: ['Round 3 (1A, 1D): body_current_affairs and body_sports words can still be missed by their own topic fans, pushing scores below 5.', 'Round 3 (6A, 7A): headline answers are not always solved universally and can miss out-of-topic personas when clues are not straightforward.']

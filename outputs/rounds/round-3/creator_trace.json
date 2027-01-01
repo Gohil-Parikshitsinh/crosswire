@@ -1,0 +1,345 @@
+{
+  "puzzle_id": "round-3",
+  "strategy_version": "v2",
+  "news_date": "2026-12-26",
+  "candidates_extracted": 22,
+  "candidates_accepted": 9,
+  "rejections": [
+    {
+      "answer": "CIRENCESTER",
+      "article_id": "books/2026/dec/26/english-town-cirencester-two-new-romance-bookshops",
+      "evidence_quote": "Holly Irwin, 20, who runs Hollyhocks on Cricklade Street in Cirencester.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "FINLAND",
+      "article_id": "world/2026/dec/25/nato-bolster-defences-suspected-russian-missile-shot-down-over-finland",
+      "evidence_quote": "Nato has said it will continue ⁠to strengthen its eastern defences after Finland reported that an airspace violation ⁠two days ago was likely to ‌have been ‌a Russian cruise missile.",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "TOTTENHAM",
+      "article_id": "football/2026/dec/25/de-zerbi-says-tottenham-must-spend-in-january-to-keep-up-with-competition",
+      "evidence_quote": "Roberto De Zerbi says Tottenham must look to spend in the January transfer market to keep their project on track.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "AMANDALAND",
+      "article_id": "tv-and-radio/2026/dec/25/amandaland-the-ghost-of-christmas-past-review-a-perfectly-curled-ribbon-of-festive-ridiculousness",
+      "evidence_quote": "Amandaland: The Ghost of Christmas Past review – a perfectly curled ribbon of festive ridiculousness",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "TIGNANEL",
+      "article_id": "world/2026/dec/26/great-italian-wine-heist-30000-bottles-crime-marchesi-antinori",
+      "evidence_quote": "Marchesi Antinori, a family-owned business founded in the late 1300s and best known for its prestigious Tignanello and Solaia reds",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "EBOLA",
+      "article_id": "tv-and-radio/2026/dec/26/the-trust-review-netflix-idris-elba-king-charles-brilliant-chemistry",
+      "evidence_quote": "It’s presented by Idris Elba – whose career was essentially enabled by a Trust grant",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "SUDAN",
+      "article_id": "football/2026/dec/26/everton-sunderland-premier-league-match-report",
+      "evidence_quote": "Everton fans pile misery on Moyes as Sadiki ensures Sunderland win",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "DAKAR",
+      "article_id": "football/2026/dec/25/united-in-struggle-how-lausanne-another-ineos-club-also-sit-rock-bottom",
+      "evidence_quote": "The Swiss team that wear blue and white have earned a reputation for being a yo-yo club – and this season they are staring at relegation again.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "TAIZ",
+      "article_id": "world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+      "evidence_quote": "A Houthi drone strike killed seven civilians and wounded 60 others at a school hosting displaced people in the Yemeni city of Taiz",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "HEART",
+      "article_id": "culture/2026/dec/22/dont-listen-to-us-these-are-your-favourite-films-music-and-tv-of-2026",
+      "evidence_quote": "Heartstopper Forever (pictured above, Netflix) made me cry",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "NASDAQ",
+      "article_id": "business/2026/dec/26/ai-crash-el-nino-threats-global-economy-2027",
+      "evidence_quote": "The AI bubble has already begun to deflate: the value of the Nasdaq peaked in October",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "BRISTOL",
+      "article_id": "business/2026/dec/26/drugs-britain-economy-burnham-10-year-plan",
+      "evidence_quote": "And yet how we think about and deal with illegal drugs is the great unmentionable of British politics. If the rise in deaths were the result of road accidents, MPs would be up in arms. But the doubling of ketamine-related deaths from 60 in 2024 to 115 in 2025 goes unmentioned. The Green party has the only considered, coherent policy – one that supports legalisation and regulation – but",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "POCHET",
+      "article_id": "football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league",
+      "evidence_quote": "Mauricio Pochettino has called Manchester United’s clash with Nottingham Forest a “must-win”",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "HENDERSON",
+      "article_id": "sport/2026/dec/26/lulamba-serious-gold-cup-statement-outstanding-king-george-vi-chase-win-horse-racing-tips",
+      "evidence_quote": "Nicky Henderson said after Lulamba’s 13-length romp in the King George VI Chase on Saturday.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "CENTURION",
+      "article_id": "sport/2026/dec/26/england-seize-upper-hand-against-south-africa-in-second-test-despite-bavuma-defiance",
+      "evidence_quote": "For much of the day a meaty fog plumed from the chimney of the burger restaurant that sits just yards from Centurion’s boundary rope",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "KOKTAIL",
+      "article_id": "sport/2026/dec/26/lulamba-serious-gold-cup-statement-outstanding-king-george-vi-chase-win-horse-racing-tips",
+      "evidence_quote": "Koktail Divin, who was also stepping up to the three-mile trip for the first time, was a distant second",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "KITZBUHEL",
+      "article_id": "sport/2026/dec/26/lulamba-serious-gold-cup-statement-outstanding-king-george-vi-chase-win-horse-racing-tips",
+      "evidence_quote": "Kitzbuhel, the favourite for the race until late money arrived for Lulamba, was fourth.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "BOINVILLE",
+      "article_id": "sport/2026/dec/26/lulamba-serious-gold-cup-statement-outstanding-king-george-vi-chase-win-horse-racing-tips",
+      "evidence_quote": "but Nico [de Boinville] got him in the rhythm exactly as we hoped.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "FARKE",
+      "article_id": "football/2026/dec/26/aston-villa-leeds-premier-league-match-report",
+      "evidence_quote": "“It’s heartbreaking for Ilia,” said Daniel Farke.",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "HINSHELWOOD",
+      "article_id": "football/2026/dec/26/fulham-brighton-premier-league-match-report",
+      "evidence_quote": "For Brighton Jack Hinshelwood provided the cutting edge, scoring early in each half",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "AUSILIO",
+      "article_id": "football/2026/dec/25/de-zerbi-says-tottenham-must-spend-in-january-to-keep-up-with-competition",
+      "evidence_quote": "Spurs have lined up Piero Ausilio to become their new sporting director",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "SESKO",
+      "article_id": "football/2026/dec/26/manchester-united-forest-must-win-pochettino-premier-league",
+      "evidence_quote": "United will be without defensive duo Matthijs de Ligt and Lisandro Martínez on Sunday, while Carlos Baleba and Benjamin Sesko remain absent.",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "FERNANDES",
+      "article_id": "football/2026/dec/26/tottenham-bournemouth-premier-league-match-report",
+      "evidence_quote": "Mateus Fernandes was everywhere in midfield",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "TUILIERE",
+      "article_id": "football/2026/dec/25/united-in-struggle-how-lausanne-another-ineos-club-also-sit-rock-bottom",
+      "evidence_quote": "There is a song often sung by away supporters at the Stade de la Tuilière, home of Lausanne-Sport",
+      "reason": "article_already_used"
+    }
+  ],
+  "selection_rung": "relaxed_composition",
+  "target_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "realized_composition": {
+    "headline": 4,
+    "body_sports": 2,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "composition_bounds": {
+    "headline": [
+      3,
+      5
+    ],
+    "body_sports": [
+      1,
+      8
+    ],
+    "body_entertainment": [
+      1,
+      8
+    ],
+    "body_current_affairs": [
+      1,
+      8
+    ],
+    "stretch": [
+      0,
+      1
+    ]
+  },
+  "floor_relaxed": [],
+  "placed_words": [
+    {
+      "id": "1A",
+      "answer": "SOLAIA",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "1D",
+      "answer": "SOLANKE",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
+      "id": "2D",
+      "answer": "BOVARD",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
+      "id": "3A",
+      "answer": "LUCY",
+      "group": "body_entertainment",
+      "topic": "entertainment"
+    },
+    {
+      "id": "4D",
+      "answer": "JUMANJI",
+      "group": "headline",
+      "topic": "entertainment"
+    },
+    {
+      "id": "5A",
+      "answer": "LULAMBA",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "6A",
+      "answer": "EVERTON",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "7A",
+      "answer": "ELNINO",
+      "group": "headline",
+      "topic": "current_affairs"
+    }
+  ],
+  "judge_results": {
+    "1A": {
+      "word_id": "1A",
+      "supported": true,
+      "unique_fit": false,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": false,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 3,
+      "passed": false
+    },
+    "1D": {
+      "word_id": "1D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "2D": {
+      "word_id": "2D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "3A": {
+      "word_id": "3A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "4D": {
+      "word_id": "4D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "5A": {
+      "word_id": "5A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "6A": {
+      "word_id": "6A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "7A": {
+      "word_id": "7A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    }
+  },
+  "excluded_after_judge": [],
+  "llm_calls": {
+    "creator_bulk": 4,
+    "creator_polish": 1,
+    "judge": 1
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "words": [
+    {
+      "word_id": "1A",
+      "answer": "SOLAIA",
+      "group": "body_current_affairs",
+      "topic": "current_affairs",
+      "clue": "Prestigious red wine label targeted in the Marchesi Antinori heist",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "1D",
+      "answer": "SOLANKE",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Spurs striker urged by his manager to show more belief",
+      "solved_by": [],
+      "missed_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "2D",
+      "answer": "BOVARD",
+      "group": "body_sports",
+      "topic": "sports",
+      "clue": "Supporters' association head linking Lausanne and Man Utd",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "3A",
+      "answer": "LUCY",
+      "group": "body_entertainment",
+      "topic": "entertainment",
+      "clue": "Punch, playing the daughter driving Felicity to the airport",
+      "solved_by": [
+        "entertainment_fan"
+      ],
+      "missed_by": [
+        "sports_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "4D",
+      "answer": "JUMANJI",
+      "group": "headline",
+      "topic": "entertainment",
+      "clue": "Fantasy adventure franchise in this week's viewing guide",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "5A",
+      "answer": "LULAMBA",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Racehorse that won the King George",
+      "solved_by": [
+        "sports_fan",
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "6A",
+      "answer": "EVERTON",
+      "group": "headline",
+      "topic": "sports",
+      "clue": "Club whose fans added to the pressure on Moyes",
+      "solved_by": [
+        "sports_fan"
+      ],
+      "missed_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    },
+    {
+      "word_id": "7A",
+      "answer": "ELNINO",
+      "group": "headline",
+      "topic": "current_affairs",
+      "clue": "Powerful weather pattern nicknamed Godzilla",
+      "solved_by": [
+        "entertainment_fan",
+        "current_affairs_fan"
+      ],
+      "missed_by": [
+        "sports_fan"
+      ],
+      "never_reached_by": [],
+      "closed_book_solved_by": []
+    }
+  ],
+  "personas": {
+    "sports_fan": {
+      "persona": "sports_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "entertainment_fan": {
+      "persona": "entertainment_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_sports",
+        "headline"
+      ]
+    },
+    "current_affairs_fan": {
+      "persona": "current_affairs_fan",
+      "gave_up": false,
+      "give_up_streak_words": [],
+      "give_up_streak_groups": [],
+      "missed_groups": [
+        "body_current_affairs",
+        "body_entertainment",
+        "body_sports",
+        "headline"
+      ]
+    }
+  }
+}
