@@ -1,0 +1,154 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "eval-v0-s1-2026-12-31",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "d9a61e2df186a6eca07a6ed42fcd9305c35a0f2ed934cbeba99265c72e6d455f",
+  "context_token_estimate": 10523,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1D": 0,
+    "2D": 0,
+    "3A": 0,
+    "3D": 0,
+    "4A": 0,
+    "4D": 0,
+    "5D": 0,
+    "6A": 0
+  },
+  "order": [
+    "2D",
+    "1D",
+    "3A",
+    "3D",
+    "4A",
+    "4D",
+    "6A",
+    "5D"
+  ],
+  "attempts": [
+    {
+      "word": "2D",
+      "clue": "High-street brand worn by Bad Bunny during his Super Bowl set",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1D",
+      "clue": "Former president whose pet projects are facing a special committee meeting",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "TRUMP",
+          "evidence_quote": "Key planning committee holds ‘special meeting’ to discuss Trump’s pet projects",
+          "normalized": "TRUMP"
+        }
+      ],
+      "rejections": [],
+      "guess": "TRUMP",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3A",
+      "clue": "Mayor whose postcode-focused growth plan is faulted by a thinktank",
+      "pattern": "Length 7. Pattern: _ _ R _ _ _ _ . Known: letter 3 = R",
+      "candidates_tried": [
+        {
+          "answer": "BURNHAM",
+          "evidence_quote": "Burnham’s ‘growth in every postcode’ goal will fail unless less is spent in London, says thinktank",
+          "normalized": "BURNHAM"
+        }
+      ],
+      "rejections": [],
+      "guess": "BURNHAM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Aggressive England cricket style that regressed before the decider",
+      "pattern": "Length 7. Pattern: B _ _ _ _ _ _ . Known: letter 1 = B",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "Governor who signed the youth social media law last September",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Tech firm that viewed user consent as a billion-dollar speed bump",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "GOOGLE",
+          "evidence_quote": "Google treated consent as a ‘speed bump’ in the AI race – a $1bn miscalculation",
+          "normalized": "GOOGLE"
+        }
+      ],
+      "rejections": [],
+      "guess": "GOOGLE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Artist cited as a recommended listen alongside D'Leesa (pop music)",
+      "pattern": "Length 6. Pattern: _ _ _ E _ _ . Known: letter 4 = E",
+      "candidates_tried": [
+        {
+          "answer": "TIRZAH",
+          "evidence_quote": "From Atlanta, Georgia Recommended if you like Kelela, Tirzah, Lady Gaga Up next The Lovestruck Tour 2027",
+          "normalized": "TIRZAH"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "TIRZAH",
+          "reason": "known_letter_mismatch"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Racing driver named in the latest new year honours list",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "NORRIS",
+          "evidence_quote": "Nick Park, Sarah Storey and Lando Norris recognised in new year honours",
+          "normalized": "NORRIS"
+        }
+      ],
+      "rejections": [],
+      "guess": "NORRIS",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

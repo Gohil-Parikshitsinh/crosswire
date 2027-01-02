@@ -1,0 +1,279 @@
+{
+  "puzzle_id": "eval-v0-s1-2026-12-31",
+  "strategy_version": "v0",
+  "news_date": "2026-12-31",
+  "candidates_extracted": 22,
+  "candidates_accepted": 12,
+  "rejections": [
+    {
+      "answer": "ZELENSKY",
+      "article_id": "world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
+      "evidence_quote": "According to Ukraine’s president, Volodymyr Zelenskyy, Moscow launched more than 50 missiles",
+      "reason": "answer_not_whole_word"
+    },
+    {
+      "answer": "BYD",
+      "article_id": "world/2026/dec/31/us-bans-chinese-car-sales-until-at-least-2042-trump-signs-bill",
+      "evidence_quote": "The Chinese automaker BYD has said it wants to become the world’s biggest carmaker.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "GREENPEACE",
+      "article_id": "environment/2026/dec/31/challenging-states-datacentres-fossil-fuel-offenders-climate-court-wins-2026",
+      "evidence_quote": "A group of Caribbean islanders, with Greenpeace Nederland, brought a claim against the Netherlands in early 2024",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "CAMEROON",
+      "article_id": "global-development/2026/dec/31/cameroon-africa-femicide-domestic-violence-law-women-girls",
+      "evidence_quote": "In that one week in August, Crescence was one of eight women killed in Cameroon and among at least 80 killed there this year",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "ARTIFICIAL",
+      "article_id": "film/2026/dec/31/andrew-garfield-simon-rich-artificial-interview-ai-sam-altman",
+      "evidence_quote": "Of the two screenings we’ve done,” says Andrew Garfield, who stars in Artificial",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "LOVESTRUCK",
+      "article_id": "culture/2026/dec/31/the-musicians-you-need-to-know-in-2027-dleesa",
+      "evidence_quote": "Her recently released debut album, Lovestruck, is the fullest showcase of her talent yet",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "PERSEPOLIS",
+      "article_id": "film/2026/dec/31/rehearsals-for-a-revolution-review-pegah-ahangarani-iran",
+      "evidence_quote": "It’s part of a valuable and distinctly female tradition of exiled Iranian autobiographical film-making that runs from Marjane Satrapi’s Persepolis",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "TRAINSPOTTING",
+      "article_id": "uk-news/2026/dec/30/hogmanay-revellers-scotland-snow-new-years-eve",
+      "evidence_quote": "an anthem mainlined into the Scottish psyche through its use in Danny Boyle’s 1996 film Trainspotting.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "COP",
+      "article_id": "environment/2026/dec/31/challenging-states-datacentres-fossil-fuel-offenders-climate-court-wins-2026",
+      "evidence_quote": "The Cop31 climate talks in Antalya collapsed in November after an impasse over the mention of fossil fuels.",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "PREDATOR",
+      "article_id": "world/2026/dec/31/greece-cabinet-ministers-barred-trial-predator-spyware-surveillance",
+      "evidence_quote": "The court is hearing an appeal by Tal Dilian, a former Israeli intelligence officer and founder of the surveillance firm Intellexa, his wife, and two others.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "TIRZAH",
+      "article_id": "culture/2026/dec/31/the-musicians-you-need-to-know-in-2027-dleesa",
+      "evidence_quote": "Recommended if you like Kelela, Tirzah, Lady Gaga",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "VOKS",
+      "article_id": "environment/2026/dec/31/spain-goes-all-out-for-solar-as-it-keeps-electricity-prices-low",
+      "evidence_quote": "The incoming rightwing coalition government has yet to announce its energy policy but Vox, its far-right partner, has vowed to curb what it calls “climate fanaticism”",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "FABLE",
+      "article_id": "books/2026/dec/31/why-book-lovers-leaving-goodreads-storygraph-fable",
+      "evidence_quote": "But the increased popularity of alternatives such as Fable and StoryGraph could be a sign that some readers are seeking something different.",
+      "reason": "article_already_used"
+    }
+  ],
+  "selection_rung": "targeted_extraction",
+  "target_composition": {
+    "headline": 4,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 1
+  },
+  "realized_composition": {
+    "headline": 4,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 1
+  },
+  "composition_bounds": {
+    "headline": [
+      3,
+      5
+    ],
+    "body_sports": [
+      1,
+      8
+    ],
+    "body_entertainment": [
+      1,
+      8
+    ],
+    "body_current_affairs": [
+      1,
+      8
+    ],
+    "stretch": [
+      0,
+      1
+    ]
+  },
+  "floor_relaxed": [],
+  "placed_words": [
+    {
+      "id": "1D",
+      "answer": "TRUMP",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "2D",
+      "answer": "ZARA",
+      "group": "stretch",
+      "topic": "other"
+    },
+    {
+      "id": "3A",
+      "answer": "BURNHAM",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "3D",
+      "answer": "BAZBALL",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
+      "id": "4A",
+      "answer": "GAVIN",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "4D",
+      "answer": "GOOGLE",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "5D",
+      "answer": "NORRIS",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "6A",
+      "answer": "KELELA",
+      "group": "body_entertainment",
+      "topic": "entertainment"
+    }
+  ],
+  "judge_results": {
+    "1D": {
+      "word_id": "1D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": false,
+      "solvable_from_title": true,
+      "fairness": 3,
+      "passed": false
+    },
+    "2D": {
+      "word_id": "2D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "3A": {
+      "word_id": "3A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": false,
+      "solvable_from_title": false,
+      "fairness": 2,
+      "passed": false
+    },
+    "3D": {
+      "word_id": "3D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "4A": {
+      "word_id": "4A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "4D": {
+      "word_id": "4D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "5D": {
+      "word_id": "5D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "6A": {
+      "word_id": "6A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": false,
+      "solvable_from_title": true,
+      "fairness": 4,
+      "passed": false
+    }
+  },
+  "excluded_after_judge": [],
+  "llm_calls": {
+    "creator_bulk": 6,
+    "creator_polish": 1,
+    "judge": 1
+  }
+}

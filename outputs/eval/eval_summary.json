@@ -1,0 +1,139 @@
+{
+  "latest_strategy_version": "v5",
+  "seeds": [
+    1
+  ],
+  "dates_covered": [
+    "2026-12-31",
+    "2027-01-01"
+  ],
+  "complete": false,
+  "missing": [
+    "2027-01-02/s1"
+  ],
+  "creator_failed_pairs": [],
+  "per_seed": [
+    {
+      "seed": 1,
+      "dates": [
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "mean_E_v0": 2.5,
+      "mean_E_latest": 0.0,
+      "mean_E_diff": -2.5,
+      "sign_count": {
+        "latest_improved": 2,
+        "latest_worse": 0,
+        "tied": 0
+      },
+      "rows": [
+        {
+          "seed": 1,
+          "news_date": "2026-12-31",
+          "v0_puzzle_id": "eval-v0-s1-2026-12-31",
+          "latest_puzzle_id": "eval-v5-s1-2026-12-31",
+          "v0_creator_seed": 101,
+          "latest_creator_seed": 101,
+          "v0": {
+            "E": 2,
+            "in_band": 1,
+            "give_ups": 0,
+            "leakage_words": 0,
+            "validator_errors": []
+          },
+          "latest": {
+            "E": 0,
+            "in_band": 3,
+            "give_ups": 0,
+            "leakage_words": 0,
+            "validator_errors": []
+          },
+          "E_diff": -2
+        },
+        {
+          "seed": 1,
+          "news_date": "2027-01-01",
+          "v0_puzzle_id": "eval-v0-s1-2027-01-01",
+          "latest_puzzle_id": "eval-v5-s1-2027-01-01",
+          "v0_creator_seed": 1,
+          "latest_creator_seed": 1,
+          "v0": {
+            "E": 3,
+            "in_band": 1,
+            "give_ups": 0,
+            "leakage_words": 0,
+            "validator_errors": []
+          },
+          "latest": {
+            "E": 0,
+            "in_band": 3,
+            "give_ups": 0,
+            "leakage_words": 0,
+            "validator_errors": []
+          },
+          "E_diff": -3
+        }
+      ]
+    }
+  ],
+  "mean_over_seeds": {
+    "mean_E_v0": 2.5,
+    "mean_E_latest": 0.0,
+    "mean_E_diff": -2.5
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "news_date": "2026-12-31",
+      "v0_puzzle_id": "eval-v0-s1-2026-12-31",
+      "latest_puzzle_id": "eval-v5-s1-2026-12-31",
+      "v0_creator_seed": 101,
+      "latest_creator_seed": 101,
+      "v0": {
+        "E": 2,
+        "in_band": 1,
+        "give_ups": 0,
+        "leakage_words": 0,
+        "validator_errors": []
+      },
+      "latest": {
+        "E": 0,
+        "in_band": 3,
+        "give_ups": 0,
+        "leakage_words": 0,
+        "validator_errors": []
+      },
+      "E_diff": -2
+    },
+    {
+      "seed": 1,
+      "news_date": "2027-01-01",
+      "v0_puzzle_id": "eval-v0-s1-2027-01-01",
+      "latest_puzzle_id": "eval-v5-s1-2027-01-01",
+      "v0_creator_seed": 1,
+      "latest_creator_seed": 1,
+      "v0": {
+        "E": 3,
+        "in_band": 1,
+        "give_ups": 0,
+        "leakage_words": 0,
+        "validator_errors": []
+      },
+      "latest": {
+        "E": 0,
+        "in_band": 3,
+        "give_ups": 0,
+        "leakage_words": 0,
+        "validator_errors": []
+      },
+      "E_diff": -3
+    }
+  ],
+  "mean_E_diff": -2.5,
+  "sign_count": {
+    "latest_improved": 2,
+    "latest_worse": 0,
+    "tied": 0
+  }
+}

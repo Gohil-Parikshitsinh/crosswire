@@ -1,0 +1,160 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "eval-v5-s1-2026-12-31",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "069543a85dbc5eb6ab5d991ec683111212f3567963535cd9425981e16f85e775",
+  "context_token_estimate": 33327,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4D": 0,
+    "5A": 0,
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "1A",
+    "2D",
+    "5A",
+    "8A",
+    "6D",
+    "7A",
+    "3D",
+    "4D"
+  ],
+  "attempts": [
+    {
+      "word": "1A",
+      "clue": "Governor who signed the September California law on social media",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Gavin Newsom",
+          "evidence_quote": "California’s governor, Gavin Newsom, signed the law in September, saying children’s safety should be central to any discussion about technology",
+          "normalized": "GAVINNEWSOM"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "Gavin Newsom",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Country ordering mass expulsion of minority Arabs",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Niger",
+          "evidence_quote": "Tens of thousands of Arab nomads have fled Niger ahead of a 31 December deadline for them to leave the country over alleged support for jihadists.",
+          "normalized": "NIGER"
+        }
+      ],
+      "rejections": [],
+      "guess": "NIGER",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Artist whose soft R&B sound is suggested for fans of newcomer D’Leesa",
+      "pattern": "Length 6. Pattern: _ _ _ E _ _ . Known: letter 4 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Title-chasing club ruling out WSL2 promotion under a billionaire owner",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Stoke",
+          "evidence_quote": "Title-chasing Stoke City rule out promotion to WSL2 under billionaire owner",
+          "normalized": "STOKE"
+        }
+      ],
+      "rejections": [],
+      "guess": "STOKE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Weather pattern causing Indian crop failure",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ O . Known: letter 6 = O",
+      "candidates_tried": [
+        {
+          "answer": "EL NINO",
+          "evidence_quote": "More than 50 farmers in India have threatened to kill themselves as El Niño devastates crops.",
+          "normalized": "ELNINO"
+        }
+      ],
+      "rejections": [],
+      "guess": "ELNINO",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Formula One racer named in the New Year Honours",
+      "pattern": "Length 6. Pattern: _ _ _ _ I _ . Known: letter 5 = I",
+      "candidates_tried": [
+        {
+          "answer": "NORRIS",
+          "evidence_quote": "Nick Park, Sarah Storey and Lando Norris recognised in new year honours",
+          "normalized": "NORRIS"
+        }
+      ],
+      "rejections": [],
+      "guess": "NORRIS",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Scottish celebration facing a yellow weather warning for snow",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ N _ _ . Known: letter 6 = N",
+      "candidates_tried": [
+        {
+          "answer": "HOGMANAY",
+          "evidence_quote": "Hogmanay set for snow as Met Office issues yellow weather warning across Scotland",
+          "normalized": "HOGMANAY"
+        }
+      ],
+      "rejections": [],
+      "guess": "HOGMANAY",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Aggressive England cricket tactic that backfired against South Africa",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    }
+  ]
+}

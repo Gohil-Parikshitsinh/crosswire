@@ -1,0 +1,154 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "eval-v0-s1-2027-01-01",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "f3462bff5598f52ca0e7bb6016c885327e8d479fe6336535188d9484f122c6b4",
+  "context_token_estimate": 30555,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4A": 0,
+    "4D": 0,
+    "5A": 0,
+    "6D": 0,
+    "7A": 0
+  },
+  "order": [
+    "5A",
+    "1A",
+    "2D",
+    "4A",
+    "6D",
+    "3D",
+    "4D",
+    "7A"
+  ],
+  "attempts": [
+    {
+      "word": "5A",
+      "clue": "Baking contestant alongside Matty on the show's New Year special",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Tennis champion who turns 40 in 2027",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Train drivers' union weighing an 18% pay hike",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ASLEF",
+          "evidence_quote": "If the offer is accepted by members of the train drivers’ union Aslef, Sundays would be considered part of the working week, with drivers no longer paid a premium to work them.",
+          "normalized": "ASLEF"
+        }
+      ],
+      "rejections": [],
+      "guess": "ASLEF",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "Publisher of Durs Grünbein's poetry collection",
+      "pattern": "Length 5. Pattern: _ _ _ E _ . Known: letter 4 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Weather event leaving UK drivers stranded",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "STORME",
+          "evidence_quote": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
+          "normalized": "STORME"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "STORME",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Focus of new UK tariffs on imported goods",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "CARBON",
+          "evidence_quote": "The green tariff mechanism, which will initially cover the aluminium, cement, fertiliser, hydrogen and iron and steel sectors, is intended to level the playing field between goods produced in the UK and imports from countries with lax controls on greenhouse gases.",
+          "normalized": "CARBON"
+        }
+      ],
+      "rejections": [],
+      "guess": "CARBON",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Bird whose flight serves as a Country Diary antidote",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "FULMAR",
+          "evidence_quote": "Country diary: The flight of the fulmar is an antidote to the gloom",
+          "normalized": "FULMAR"
+        }
+      ],
+      "rejections": [],
+      "guess": "FULMAR",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Political group hiring after a £72m donation",
+      "pattern": "Length 6. Pattern: R _ _ _ _ _ . Known: letter 1 = R",
+      "candidates_tried": [
+        {
+          "answer": "REFORM",
+          "evidence_quote": "How £72m from crypto billionaires is transforming Reform UK’s gameplan",
+          "normalized": "REFORM"
+        }
+      ],
+      "rejections": [],
+      "guess": "REFORM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

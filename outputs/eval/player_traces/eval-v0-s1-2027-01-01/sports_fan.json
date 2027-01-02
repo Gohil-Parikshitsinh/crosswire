@@ -1,0 +1,170 @@
+{
+  "persona": "sports_fan",
+  "puzzle_id": "eval-v0-s1-2027-01-01",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "22e9b9c71ee7b157a19e5a386763d3e9002c615d3e0371ef1cb05d4a1649f26c",
+  "context_token_estimate": 15582,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4A": 0,
+    "4D": 0,
+    "5A": 0,
+    "6D": 0,
+    "7A": 0
+  },
+  "order": [
+    "5A",
+    "1A",
+    "2D",
+    "4A",
+    "6D",
+    "3D",
+    "4D",
+    "7A"
+  ],
+  "attempts": [
+    {
+      "word": "5A",
+      "clue": "Baking contestant alongside Matty on the show's New Year special",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Tennis champion who turns 40 in 2027",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Djokovic",
+          "evidence_quote": "That certainly makes life easier for Carlos Alcaraz as he attempts to retain the title he won via a four-set victory over Novak Djokovic, who in the year he turns 40 is also set to take part.",
+          "normalized": "DJOKOVIC"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "Djokovic",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Train drivers' union weighing an 18% pay hike",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ASLEF",
+          "evidence_quote": "GWR train drivers offered 18% pay rise and end to Sunday premium",
+          "normalized": "ASLEF"
+        }
+      ],
+      "rejections": [],
+      "guess": "ASLEF",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "Publisher of Durs Grünbein's poetry collection",
+      "pattern": "Length 5. Pattern: _ _ _ E _ . Known: letter 4 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Weather event leaving UK drivers stranded",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ERIC",
+          "evidence_quote": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
+          "normalized": "ERIC"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "ERIC",
+          "reason": "wrong_length"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Focus of new UK tariffs on imported goods",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "CARBON",
+          "evidence_quote": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
+          "normalized": "CARBON"
+        }
+      ],
+      "rejections": [],
+      "guess": "CARBON",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Bird whose flight serves as a Country Diary antidote",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "FULMAR",
+          "evidence_quote": "Country diary: The flight of the fulmar is an antidote to the gloom",
+          "normalized": "FULMAR"
+        }
+      ],
+      "rejections": [],
+      "guess": "FULMAR",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Political group hiring after a £72m donation",
+      "pattern": "Length 6. Pattern: R _ _ _ _ _ . Known: letter 1 = R",
+      "candidates_tried": [
+        {
+          "answer": "REFORM",
+          "evidence_quote": "Reform UK rapidly increases online ads and goes on hiring spree after &pound;72m donation",
+          "normalized": "REFORM"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "REFORM",
+          "reason": "ungrounded"
+        }
+      ],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    }
+  ]
+}

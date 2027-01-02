@@ -1,0 +1,71 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "eval-v5-s1-2027-01-01",
+  "closed_book": true,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "context_token_estimate": 0,
+  "visible_body_words": 0,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4A": 0,
+    "5D": 0,
+    "6A": 0,
+    "7D": 0,
+    "8A": 0
+  },
+  "order": [
+    "8A",
+    "1A",
+    "3D",
+    "7D"
+  ],
+  "attempts": [
+    {
+      "word": "8A",
+      "clue": "Bake Off contestant paired with Matty in the New Year special",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Weather system like Eric causing travel chaos and warnings across the UK",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Luxury fashion brand facing falling sales despite its online aura",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 3,
+      "llm_error": false
+    },
+    {
+      "word": "7D",
+      "clue": "Tennis champion who will reach the age of 40 in 2027",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 4,
+      "llm_error": false
+    }
+  ]
+}

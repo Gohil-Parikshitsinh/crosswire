@@ -1,0 +1,165 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "eval-v5-s1-2026-12-31",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "d9a61e2df186a6eca07a6ed42fcd9305c35a0f2ed934cbeba99265c72e6d455f",
+  "context_token_estimate": 10523,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4D": 0,
+    "5A": 0,
+    "6D": 0,
+    "7A": 0,
+    "8A": 0
+  },
+  "order": [
+    "1A",
+    "2D",
+    "5A",
+    "6D",
+    "8A",
+    "7A",
+    "4D",
+    "3D"
+  ],
+  "attempts": [
+    {
+      "word": "1A",
+      "clue": "Governor who signed the September California law on social media",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Country ordering mass expulsion of minority Arabs",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "NIGER",
+          "evidence_quote": "Tens of thousands of minority Arabs flee Niger ahead of mass expulsion order",
+          "normalized": "NIGER"
+        }
+      ],
+      "rejections": [],
+      "guess": "NIGER",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Artist whose soft R&B sound is suggested for fans of newcomer D’Leesa",
+      "pattern": "Length 6. Pattern: _ _ _ E _ _ . Known: letter 4 = E",
+      "candidates_tried": [
+        {
+          "answer": "TIRZAH",
+          "evidence_quote": "From Atlanta, Georgia Recommended if you like Kelela, Tirzah, Lady Gaga Up next The Lovestruck Tour 2027",
+          "normalized": "TIRZAH"
+        },
+        {
+          "answer": "KELELA",
+          "evidence_quote": "From Atlanta, Georgia Recommended if you like Kelela, Tirzah, Lady Gaga Up next The Lovestruck Tour 2027",
+          "normalized": "KELELA"
+        }
+      ],
+      "rejections": [
+        {
+          "answer": "TIRZAH",
+          "reason": "known_letter_mismatch"
+        }
+      ],
+      "guess": "KELELA",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Weather pattern causing Indian crop failure",
+      "pattern": "Length 6. Pattern: E _ _ _ _ _ . Known: letter 1 = E",
+      "candidates_tried": [
+        {
+          "answer": "EL NINO",
+          "evidence_quote": "Indian farmers ask for permission to kill themselves after El Niño ruins crops",
+          "normalized": "ELNINO"
+        }
+      ],
+      "rejections": [],
+      "guess": "ELNINO",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Title-chasing club ruling out WSL2 promotion under a billionaire owner",
+      "pattern": "Length 5. Pattern: _ _ O _ _ . Known: letter 3 = O",
+      "candidates_tried": [
+        {
+          "answer": "STOKE",
+          "evidence_quote": "Title-chasing Stoke City rule out promotion to WSL2 under billionaire owner",
+          "normalized": "STOKE"
+        }
+      ],
+      "rejections": [],
+      "guess": "STOKE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Formula One racer named in the New Year Honours",
+      "pattern": "Length 6. Pattern: _ _ _ _ I _ . Known: letter 5 = I",
+      "candidates_tried": [
+        {
+          "answer": "NORRIS",
+          "evidence_quote": "Nick Park, Sarah Storey and Lando Norris recognised in new year honours",
+          "normalized": "NORRIS"
+        }
+      ],
+      "rejections": [],
+      "guess": "NORRIS",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Aggressive England cricket tactic that backfired against South Africa",
+      "pattern": "Length 7. Pattern: _ A _ _ _ _ _ . Known: letter 2 = A",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Scottish celebration facing a yellow weather warning for snow",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ N _ _ . Known: letter 6 = N",
+      "candidates_tried": [
+        {
+          "answer": "HOGMANAY",
+          "evidence_quote": "Hogmanay set for snow as Met Office issues yellow weather warning across Scotland",
+          "normalized": "HOGMANAY"
+        }
+      ],
+      "rejections": [],
+      "guess": "HOGMANAY",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

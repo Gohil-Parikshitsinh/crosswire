@@ -1,0 +1,155 @@
+{
+  "persona": "current_affairs_fan",
+  "puzzle_id": "eval-v5-s1-2027-01-01",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "f3462bff5598f52ca0e7bb6016c885327e8d479fe6336535188d9484f122c6b4",
+  "context_token_estimate": 30555,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4A": 0,
+    "5D": 0,
+    "6A": 0,
+    "7D": 0,
+    "8A": 0
+  },
+  "order": [
+    "8A",
+    "1A",
+    "2D",
+    "4A",
+    "5D",
+    "6A",
+    "3D",
+    "7D"
+  ],
+  "attempts": [
+    {
+      "word": "8A",
+      "clue": "Bake Off contestant paired with Matty in the New Year special",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Weather system like Eric causing travel chaos and warnings across the UK",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "STORM",
+          "evidence_quote": "as Storm Eric swept through southern England and Wales.",
+          "normalized": "STORM"
+        }
+      ],
+      "rejections": [],
+      "guess": "STORM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "University where Ian McBride researched the Downing Street Declaration",
+      "pattern": "Length 6. Pattern: O _ _ _ _ _ . Known: letter 1 = O",
+      "candidates_tried": [
+        {
+          "answer": "OXFORD",
+          "evidence_quote": "Ian McBride, an Oxford history professor, drew on confidential correspondence and previously unpublished papers to produce The Downing Street Declaration and the Origins of the Northern Ireland Peace Process, published by the Royal Irish Academy.",
+          "normalized": "OXFORD"
+        }
+      ],
+      "rejections": [],
+      "guess": "OXFORD",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "Seabird whose flight is described as a remedy for low spirits",
+      "pattern": "Length 6. Pattern: F _ _ _ _ _ . Known: letter 1 = F",
+      "candidates_tried": [
+        {
+          "answer": "FULMAR",
+          "evidence_quote": "Country diary: The flight of the fulmar is an antidote to the gloom",
+          "normalized": "FULMAR"
+        }
+      ],
+      "rejections": [],
+      "guess": "FULMAR",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Political party ramping up hiring and digital ads after a £72m donation",
+      "pattern": "Length 6. Pattern: R _ _ _ _ _ . Known: letter 1 = R",
+      "candidates_tried": [
+        {
+          "answer": "REFORM",
+          "evidence_quote": "Reform UK has sharply increased its spending on online advertising and gone on a hiring spree since receiving £72m from two crypto billionaires, as the party seeks to reboot its flagging drive for power, Guardian analysis has found.",
+          "normalized": "REFORM"
+        }
+      ],
+      "rejections": [],
+      "guess": "REFORM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Type of imports targeted by new UK tariffs to protect domestic businesses",
+      "pattern": "Length 6. Pattern: _ _ R _ _ _ . Known: letter 3 = R",
+      "candidates_tried": [
+        {
+          "answer": "CARBON",
+          "evidence_quote": "The green tariff mechanism, which will initially cover the aluminium, cement, fertiliser, hydrogen and iron and steel sectors, is intended to level the playing field between goods produced in the UK and imports from countries with lax controls on greenhouse gases.",
+          "normalized": "CARBON"
+        }
+      ],
+      "rejections": [],
+      "guess": "CARBON",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Luxury fashion brand facing falling sales despite its online aura",
+      "pattern": "Length 5. Pattern: _ _ C _ _ . Known: letter 3 = C",
+      "candidates_tried": [
+        {
+          "answer": "GUCCI",
+          "evidence_quote": "Gucci has ‘unlimited aura’ online – so why aren’t people buying?",
+          "normalized": "GUCCI"
+        }
+      ],
+      "rejections": [],
+      "guess": "GUCCI",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7D",
+      "clue": "Tennis champion who will reach the age of 40 in 2027",
+      "pattern": "Length 5. Pattern: N _ _ _ _ . Known: letter 1 = N",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    }
+  ]
+}

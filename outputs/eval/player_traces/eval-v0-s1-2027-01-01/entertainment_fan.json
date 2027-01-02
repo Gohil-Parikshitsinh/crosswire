@@ -1,0 +1,155 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "eval-v0-s1-2027-01-01",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "c7c6f9d20317ed0d47a0d85620a38954ce8458a4c90ff077f39e7016983b8ba9",
+  "context_token_estimate": 11880,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4A": 0,
+    "4D": 0,
+    "5A": 0,
+    "6D": 0,
+    "7A": 0
+  },
+  "order": [
+    "5A",
+    "3D",
+    "4D",
+    "4A",
+    "7A",
+    "6D",
+    "1A",
+    "2D"
+  ],
+  "attempts": [
+    {
+      "word": "5A",
+      "clue": "Baking contestant alongside Matty on the show's New Year special",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Saku",
+          "evidence_quote": "Ruby and Antony, Lottie and Mark, Matty and Saku, and Toby and Iain face three New Year-themed challenges.",
+          "normalized": "SAKU"
+        }
+      ],
+      "rejections": [],
+      "guess": "SAKU",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Focus of new UK tariffs on imported goods",
+      "pattern": "Length 6. Pattern: _ A _ _ _ _ . Known: letter 2 = A",
+      "candidates_tried": [
+        {
+          "answer": "CARBON",
+          "evidence_quote": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
+          "normalized": "CARBON"
+        }
+      ],
+      "rejections": [],
+      "guess": "CARBON",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "Bird whose flight serves as a Country Diary antidote",
+      "pattern": "Length 6. Pattern: _ U _ _ _ _ . Known: letter 2 = U",
+      "candidates_tried": [
+        {
+          "answer": "FULMAR",
+          "evidence_quote": "Country diary: The flight of the fulmar is an antidote to the gloom",
+          "normalized": "FULMAR"
+        }
+      ],
+      "rejections": [],
+      "guess": "FULMAR",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "Publisher of Durs Grünbein's poetry collection",
+      "pattern": "Length 5. Pattern: F _ _ _ _ . Known: letter 1 = F",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Political group hiring after a £72m donation",
+      "pattern": "Length 6. Pattern: R _ _ _ _ _ . Known: letter 1 = R",
+      "candidates_tried": [
+        {
+          "answer": "REFORM",
+          "evidence_quote": "Reform UK rapidly increases online ads and goes on hiring spree after £72m donation",
+          "normalized": "REFORM"
+        }
+      ],
+      "rejections": [],
+      "guess": "REFORM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6D",
+      "clue": "Weather event leaving UK drivers stranded",
+      "pattern": "Length 5. Pattern: _ _ _ _ M . Known: letter 5 = M",
+      "candidates_tried": [
+        {
+          "answer": "STORM",
+          "evidence_quote": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
+          "normalized": "STORM"
+        }
+      ],
+      "rejections": [],
+      "guess": "STORM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Tennis champion who turns 40 in 2027",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Train drivers' union weighing an 18% pay hike",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ASLEF",
+          "evidence_quote": "GWR train drivers offered 18% pay rise and end to Sunday premium",
+          "normalized": "ASLEF"
+        }
+      ],
+      "rejections": [],
+      "guess": "ASLEF",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}
