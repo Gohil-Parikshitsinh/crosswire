@@ -221,10 +221,10 @@ python tools/check_puzzle.py outputs/rounds/round-5/puzzle.json
 
 ## Results
 
-> **Status:** training is complete. Run 5 is the final official run; its
-> strategy (v5) is the one `final` and `eval` use. The held-out eval and
-> final puzzles run on 2026-12-31..2027-01-02 once each IST day has ended;
-> `{{...}}` marks what is filled in then.
+> **Status:** training is complete; run 5 is the final official run and its
+> strategy (v5) is the one `final` and `eval` use. Held-out days 2026-12-31
+> and 2027-01-01 are done (final-1, final-2, eval). **2027-01-02 is pending**:
+> it runs once that IST day has ended.
 
 **Training runs** (same 5 days each; logs in `outputs/runs/run-N/` and, for
 run 5, `outputs/improvement_log.md`). S/E/C = words solved of 8 by the
@@ -270,15 +270,47 @@ The training curve is still noisy: E swings from 0 to 12 with the day's
 news, and all runs reuse the same 5 days. See
 [docs/writeup.md](docs/writeup.md).
 
-**Held-out evaluation: v0 vs final strategy, same 3 days, paired**
-(`outputs/eval/eval_table.md`):
+**Held-out evaluation: v0 vs final strategy (v5), same days, paired**
+(`outputs/eval/eval_table.md`; creator seed 1, player seed 1, closed-book
+play included):
 
-{{EVAL_TABLE}}
+| Day | v0 E | v5 E | Diff | In band (v0 → v5) | Give-ups | Closed-book leaks |
+|---|---|---|---|---|---|---|
+| 2026-12-31 | 2 | 0 | −2 | 1/3 → 3/3 | 0 / 0 | 0 / 0 |
+| 2027-01-01 | 3 | 0 | −3 | 1/3 → 3/3 | 0 / 0 | 0 / 0 |
+| 2027-01-02 | *pending* | *pending* | | | | |
+| **Mean (2 days)** | **2.5** | **0.0** | **−2.5** | v5 better on 2/2 days | | |
 
-{{EVAL_VERDICT}}
+**Verdict so far (2 Jan pending):** v5 beat v0 on both held-out days so
+far, with every persona in band on v5's puzzles. That is a strong result
+but a small sample: two days and one creator seed, so it is evidence, not
+proof, and no significance claim is made. A second seed (`eval --seeds 2`,
+seed 1 comes free from the cache) needs a fresh quota window.
+
+Two loop-side changes made this possible (creator and player code stayed
+frozen):
+
+- **Eval harness fix** (`engine/loop/eval.py`): each (strategy, day, seed)
+  now gets the same creator-seed retries as `train`/`final` (seed s, then
+  100+s, 200+s). A pair that still fails is recorded as `creator_failed`
+  instead of crashing, and the table is saved after every pair. Without it,
+  the eval would have crashed on 31 Dec, where creator seed 1 finds no grid
+  within the bounds for either strategy.
+- **Backup builder** (`engine/loop/backup.py`): builds a backup final-1..3
+  package into `outputs/backup/` only (spare day 2026-12-30 plus 31 Dec and
+  1 Jan, all with v5, all passing the checker) in case 2 Jan can't be built
+  in time.
 
 **Final puzzles** (`outputs/final/final-{1,2,3}.json`, each with all three
-personas' play logs): {{FINAL_PUZZLES_SUMMARY}}
+personas' play logs; words solved of 8 by sports / entertainment /
+current-affairs fans):
+
+- **final-1 (2026-12-31): 5 / 5 / 5, E 0.** SANDOZ, STOKE, GEMINI, GOOGLE,
+  BERLIN, EINSTEIN, BAZBALL, HOGMANAY. Built on creator seed 2 (seed 1 found
+  no in-bounds grid).
+- **final-2 (2027-01-01): 6 / 5 / 6, E 0.** STORM, OXFORD, GUCCI, FULMAR,
+  REFORM, CARBON, NOVAK, SAKU. Creator seed 1.
+- **final-3 (2027-01-02): pending.**
 
 ## Repo map
 
@@ -289,7 +321,7 @@ personas' play logs): {{FINAL_PUZZLES_SUMMARY}}
 | `engine/creator/` | Extract → ground → select → clue → polish → judge (`creator.py` is the entry point) |
 | `engine/grid/` | 9×9 grid solver, numbering, clue rules, validator |
 | `engine/player/` | Persona context, triage, ordering, guessing, give-up rule |
-| `engine/loop/` | Train / final / eval / replay, metrics, allocator, reflection, controller, log writer |
+| `engine/loop/` | Train / final / eval / replay / backup, metrics, allocator, reflection, controller, log writer |
 | `engine/llm/` | Provider clients, cache, rate limiter, schema validation |
 | `prompts/` | Versioned prompt templates (creator, player, reflection) |
 | `strategy/` | `strategy_v0.json` baseline, `strategy_vN.json` from the latest run, `runs/run-N/` older runs |
@@ -297,7 +329,8 @@ personas' play logs): {{FINAL_PUZZLES_SUMMARY}}
 | `outputs/rounds/`, `outputs/runs/run-N/` | Per-round puzzle, metrics, diagnosis, creator + player traces |
 | `outputs/corpus_index/` | Metadata-only article index (no bodies) |
 | `cache/llm/` | Committed LLM response cache (responses only, no prompts) |
-| `tools/` | `check_puzzle.py` (official checker), `check_local.py` |
+| `tools/` | `check_puzzle.py` (official checker), `check_local.py`, `writeup_pdf.py` (write-up → PDF) |
+| `submission/` | Submission package: final puzzles, improvement log, write-up (.md + .pdf); see `submission/SUBMISSION.md` |
 | `web/` | Static web player: training rounds + final puzzles, AI play logs |
 | `docs/writeup.md` | One-page write-up |
 | `tests/` | pytest suite, same layout as `engine/` |
@@ -308,7 +341,7 @@ personas' play logs): {{FINAL_PUZZLES_SUMMARY}}
 pytest -q
 ```
 
-358 tests, all passing at the run-5 snapshot, in about 15 s. Tests never
+362 tests, all passing, in about 15 s. Tests never
 call a live API: every HTTP call, LLM call and sleep is mocked, and a
 60-second timeout per test catches hangs. They cover grid solving and
 numbering, clue rules, grounding (including prompt-injection cases), the
@@ -339,6 +372,14 @@ See [SECURITY.md](SECURITY.md). In short:
   forbids, and the judge passed it. `PUTIN` (a Ukraine-truce story) and
   `SOLAIA` (a wine heist) got past the breakfast rules: the code filter is a
   word list, and the judge is an LLM.
+- **Held-out puzzles have rough edges too.** final-1's `EINSTEIN` clue ("Title
+  of the 1993 Philip Glass recording to clear your evening for") is
+  awkward, and final-1 has both `GOOGLE` and `GEMINI` from the same article:
+  grounding allows one word per article within one extraction call, but the
+  extra-candidate pool is merged by answer only.
+- **Eval vs final on 31 Dec use different v5 puzzles.** Creator seed 1
+  fails there, so `final` built final-1 on retry seed 2 while the eval's
+  seed-1 pair used retry seed 101. The 1 Jan eval puzzle *is* final-2.
 - **Day-to-day noise.** 5 rounds per run, one puzzle per day, and E swings
   0–12 with the news, so the held-out paired eval, not the training curve,
   is the real test.
