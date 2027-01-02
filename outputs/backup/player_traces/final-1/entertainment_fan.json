@@ -1,0 +1,155 @@
+{
+  "persona": "entertainment_fan",
+  "puzzle_id": "final-1",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "fc893321a1ba2edbc0e4577f060fac0c6d08f9f5f73678a8e78008cc5c2baee8",
+  "context_token_estimate": 11335,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4D": 0,
+    "5D": 0,
+    "6A": 0,
+    "7D": 0,
+    "8A": 0
+  },
+  "order": [
+    "4D",
+    "6A",
+    "5D",
+    "7D",
+    "8A",
+    "2D",
+    "1A",
+    "3D"
+  ],
+  "attempts": [
+    {
+      "word": "4D",
+      "clue": "Grocer with flat takings despite 65 million holiday transactions",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "ALDI",
+          "evidence_quote": "Aldi’s takings in run-up to Christmas flatline despite record 65m transactions",
+          "normalized": "ALDI"
+        }
+      ],
+      "rejections": [],
+      "guess": "ALDI",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Tech firm whose co-founder predicts major medical AI advances by 2027",
+      "pattern": "Length 8. Pattern: D _ _ _ _ _ _ _ . Known: letter 1 = D",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Team that dropped Donnarumma and drew at Everton",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "CITY",
+          "evidence_quote": "Manchester City drop Donnarumma then two points at improved Everton",
+          "normalized": "CITY"
+        }
+      ],
+      "rejections": [],
+      "guess": "CITY",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7D",
+      "clue": "Film franchise helping push the UK box office past £1 billion",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "DUNE",
+          "evidence_quote": "The latest instalments in the Avengers and Dune franchises are poised to round out a barnstorming year that will se the UK box office topping £1bn for the first time in seven years.",
+          "normalized": "DUNE"
+        }
+      ],
+      "rejections": [],
+      "guess": "DUNE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "8A",
+      "clue": "Artist featured in a 2027 show alongside radical Rembrandt works",
+      "pattern": "Length 5. Pattern: _ _ N _ _ . Known: letter 3 = N",
+      "candidates_tried": [
+        {
+          "answer": "MONET",
+          "evidence_quote": "Modern Monet, radical Rembrandt and burnished Bauhaus: the best art shows and architecture in 2027",
+          "normalized": "MONET"
+        }
+      ],
+      "rejections": [],
+      "guess": "MONET",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "App settling a privacy lawsuit for up to $500 million",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ _ _ T . Known: letter 8 = T",
+      "candidates_tried": [
+        {
+          "answer": "SNAPCHAT",
+          "evidence_quote": "Snapchat owner settles child privacy lawsuit for up to $500m and agrees to add safety features",
+          "normalized": "SNAPCHAT"
+        }
+      ],
+      "rejections": [],
+      "guess": "SNAPCHAT",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Club where Max Dowman may play a role in their title defense",
+      "pattern": "Length 7. Pattern: _ _ S _ _ _ _ . Known: letter 3 = S",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Team that rose to fourth by ending Hull's unbeaten home run",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "LEEDS",
+          "evidence_quote": "Leeds march up to fourth with crushing win to end Hull’s unbeaten home run",
+          "normalized": "LEEDS"
+        }
+      ],
+      "rejections": [],
+      "guess": "LEEDS",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-30",
+  "grid": [
+    "##ARSENAL",
+    "#A##N###E",
+    "#L##A#C#E",
+    "#DEEPMIND",
+    "#I##C#T#S",
+    "##D#H#Y##",
+    "##U#A####",
+    "MONET####",
+    "##E######"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "ARSENAL",
+      "clue": "Club where Max Dowman may play a role in their title defense",
+      "topic": "sports",
+      "source": {
+        "title": "Premier League news: Arteta hints at playing Dowman more, Pochettino avoids the table",
+        "url": "https://www.theguardian.com/football/2026/dec/29/premier-league-news-mauricio-pochettino-premier-league-table-anoni-iraola-liverpool-finishing",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "SNAPCHAT",
+      "clue": "App settling a privacy lawsuit for up to $500 million",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Snapchat owner settles child privacy lawsuit for up to $500m and agrees to add safety features",
+        "url": "https://www.theguardian.com/technology/2026/dec/30/snapchat-child-privacy-lawsuit-settlement",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "LEEDS",
+      "clue": "Team that rose to fourth by ending Hull's unbeaten home run",
+      "topic": "sports",
+      "source": {
+        "title": "Leeds march up to fourth with crushing win to end Hull’s unbeaten home run",
+        "url": "https://www.theguardian.com/football/2026/dec/29/hull-leeds-premier-league-match-report",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "ALDI",
+      "clue": "Grocer with flat takings despite 65 million holiday transactions",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Aldi’s takings in run-up to Christmas flatline despite record 65m transactions",
+        "url": "https://www.theguardian.com/business/2026/dec/30/aldi-christmas-earnings-flatline-record-transactions",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "CITY",
+      "clue": "Team that dropped Donnarumma and drew at Everton",
+      "topic": "sports",
+      "source": {
+        "title": "Manchester City drop Donnarumma then two points at improved Everton",
+        "url": "https://www.theguardian.com/football/2026/dec/29/everton-manchester-city-premire-league-match-report",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "DEEPMIND",
+      "clue": "Tech firm whose co-founder predicts major medical AI advances by 2027",
+      "topic": "current_affairs",
+      "source": {
+        "title": "AI will bring ‘magical’ medical advances in 2027 but humans run risk of losing control, says expert",
+        "url": "https://www.theguardian.com/technology/2026/dec/30/ai-will-bring-magical-medical-advances-in-2027-but-humans-risk-of-losing-control-mustafa-suleyman",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "DUNE",
+      "clue": "Film franchise helping push the UK box office past £1 billion",
+      "topic": "entertainment",
+      "source": {
+        "title": "UK cinema is set to top £1bn at the box office – but has it really bounced back?",
+        "url": "https://www.theguardian.com/film/2026/dec/30/uk-cinema-box-office-boom-revenue",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "MONET",
+      "clue": "Artist featured in a 2027 show alongside radical Rembrandt works",
+      "topic": "entertainment",
+      "source": {
+        "title": "Modern Monet, radical Rembrandt and burnished Bauhaus: the best art shows and architecture in 2027",
+        "url": "https://www.theguardian.com/artanddesign/2026/dec/30/the-best-art-shows-and-architecture-in-2027",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "ALDI"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "CITY"
+        },
+        {
+          "word": "7D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "LEEDS"
+        },
+        {
+          "word": "1A",
+          "guess": "ARSENAL"
+        },
+        {
+          "word": "2D",
+          "guess": "SNAPCHAT"
+        },
+        {
+          "word": "8A",
+          "guess": "MONET"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "ALDI"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "CITY"
+        },
+        {
+          "word": "7D",
+          "guess": "DUNE"
+        },
+        {
+          "word": "8A",
+          "guess": "MONET"
+        },
+        {
+          "word": "2D",
+          "guess": "SNAPCHAT"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "LEEDS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "ALDI"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "CITY"
+        },
+        {
+          "word": "7D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "LEEDS"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "MONET"
+        },
+        {
+          "word": "2D",
+          "guess": "SNAPCHAT"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "puzzle_id": "final-1",
+  "strategy_version": "v5",
+  "news_date": "2026-12-30",
+  "candidates_extracted": 20,
+  "candidates_accepted": 9,
+  "rejections": [
+    {
+      "answer": "CASSATT",
+      "article_id": "artanddesign/2026/dec/30/the-best-art-shows-and-architecture-in-2027",
+      "evidence_quote": "Mary Cassatt: Radical Impressionist",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "TATE",
+      "article_id": "artanddesign/2026/dec/30/the-best-art-shows-and-architecture-in-2027",
+      "evidence_quote": "Monet at Tate Modern?",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "BAUHAUS",
+      "article_id": "artanddesign/2026/dec/30/the-best-art-shows-and-architecture-in-2027",
+      "evidence_quote": "Modern Monet, radical Rembrandt and burnished Bauhaus",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "GUCCI",
+      "article_id": "business/2026/dec/30/gucci-battles-pr-disaster-after-boss-says-top-customers-milked-like-cows",
+      "evidence_quote": "Gucci battles PR disaster after boss says top customers ‘milked like cows’",
+      "reason": "unknown_article_id"
+    },
+    {
+      "answer": "KERING",
+      "article_id": "business/2026/dec/30/gucci-battles-pr-disaster-after-boss-says-top-customers-milked-like-cows",
+      "evidence_quote": "Luca de Meo, the chief executive of Gucci’s owner, Kering",
+      "reason": "unknown_article_id"
+    },
+    {
+      "answer": "BET365",
+      "article_id": "business/2026/dec/30/bet365-boss-pay-dividends-earnings-denise-coates-gambling",
+      "evidence_quote": "Bet365 boss receives £276m in pay and dividends",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "WIKIPEDIA",
+      "article_id": "books/2026/dec/30/the-last-best-place-on-the-internet-by-richard-cooke-review-how-wikipedia-conquered-the-world",
+      "evidence_quote": "how Wikipedia conquered the world",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "AVENGERS",
+      "article_id": "film/2026/dec/30/uk-cinema-box-office-boom-revenue",
+      "evidence_quote": "The latest instalments in the Avengers and Dune franchises",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "SPIDERMAN",
+      "article_id": "film/2026/dec/30/uk-cinema-box-office-boom-revenue",
+      "evidence_quote": "latest Spider-Man outing",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "ANTHROPIC",
+      "article_id": "technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+      "evidence_quote": "Anthropic turned off a fraud-prevention test",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "EVERTON",
+      "article_id": "football/2026/dec/29/everton-manchester-city-premire-league-match-report",
+      "evidence_quote": "Manchester City drop Donnarumma then two points at improved Everton",
+      "reason": "article_already_used"
+    }
+  ],
+  "selection_rung": "exact",
+  "target_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "realized_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "composition_bounds": {
+    "headline": [
+      3,
+      5
+    ],
+    "body_sports": [
+      1,
+      8
+    ],
+    "body_entertainment": [
+      1,
+      8
+    ],
+    "body_current_affairs": [
+      1,
+      8
+    ],
+    "stretch": [
+      0,
+      1
+    ]
+  },
+  "floor_relaxed": [],
+  "placed_words": [
+    {
+      "id": "1A",
+      "answer": "ARSENAL",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
+      "id": "2D",
+      "answer": "SNAPCHAT",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "3D",
+      "answer": "LEEDS",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "4D",
+      "answer": "ALDI",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "5D",
+      "answer": "CITY",
+      "group": "headline",
+      "topic": "sports"
+    },
+    {
+      "id": "6A",
+      "answer": "DEEPMIND",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "7D",
+      "answer": "DUNE",
+      "group": "body_entertainment",
+      "topic": "entertainment"
+    },
+    {
+      "id": "8A",
+      "answer": "MONET",
+      "group": "headline",
+      "topic": "entertainment"
+    }
+  ],
+  "judge_results": {
+    "1A": {
+      "word_id": "1A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "2D": {
+      "word_id": "2D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "3D": {
+      "word_id": "3D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "4D": {
+      "word_id": "4D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "5D": {
+      "word_id": "5D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "6A": {
+      "word_id": "6A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "7D": {
+      "word_id": "7D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "8A": {
+      "word_id": "8A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    }
+  },
+  "excluded_after_judge": [],
+  "llm_calls": {
+    "creator_bulk": 2,
+    "creator_polish": 1,
+    "judge": 1
+  }
+}

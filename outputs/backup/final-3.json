@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2027-01-01",
+  "grid": [
+    "#STORM###",
+    "###X#####",
+    "#G#FULMAR",
+    "#U#O####E",
+    "#CARBON#F",
+    "#C#D##O#O",
+    "#I####V#R",
+    "######A#M",
+    "####SAKU#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "STORM",
+      "clue": "Weather system like Eric causing travel chaos and warnings across the UK",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
+        "url": "https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "OXFORD",
+      "clue": "University where Ian McBride researched the Downing Street Declaration",
+      "topic": "current_affairs",
+      "source": {
+        "title": "The linguistic finesse of a sentence that changed Irish and UK history for ever ",
+        "url": "https://www.theguardian.com/uk-news/2027/jan/01/linguistic-finesse-sentence-that-changed-irish-uk-history-for-ever",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "GUCCI",
+      "clue": "Luxury fashion brand facing falling sales despite its online aura",
+      "topic": "other",
+      "source": {
+        "title": "Gucci has ‘unlimited aura’ online – so why aren’t people buying?",
+        "url": "https://www.theguardian.com/fashion/2027/jan/01/gucci-has-unlimited-aura-online-why-arent-people-buying",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "FULMAR",
+      "clue": "Seabird whose flight is described as a remedy for low spirits",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Country diary: The flight of the fulmar is an antidote to the gloom",
+        "url": "https://www.theguardian.com/environment/2027/jan/01/country-diary-the-flight-of-the-fulmar-is-an-antidote-to-the-gloom",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "REFORM",
+      "clue": "Political party ramping up hiring and digital ads after a £72m donation",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Reform UK rapidly increases online ads and goes on hiring spree after £72m donation",
+        "url": "https://www.theguardian.com/politics/2027/jan/01/reform-uk-rapidly-increases-online-ads-and-goes-on-hiring-spree-after-72m-donation",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "CARBON",
+      "clue": "Type of imports targeted by new UK tariffs to protect domestic businesses",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
+        "url": "https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 5,
+      "col": 7,
+      "answer": "NOVAK",
+      "clue": "Tennis champion who will reach the age of 40 in 2027",
+      "topic": "sports",
+      "source": {
+        "title": "27 for 2027: unmissable sporting events over the next 12 months",
+        "url": "https://www.theguardian.com/sport/2027/jan/01/27-for-2027-unmissable-sporting-events-over-the-next-12-months",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "SAKU",
+      "clue": "Bake Off contestant paired with Matty in the New Year special",
+      "topic": "entertainment",
+      "source": {
+        "title": "New Year’s Day TV: Suranne Jones returns as vengeful Doctor Foster – and she’s getting married",
+        "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/new-years-day-tv-suranne-jones-returns-as-vengeful-doctor-foster-and-shes-getting-married",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "STORM"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "GUCCI"
+        },
+        {
+          "word": "6A",
+          "guess": "CARBON"
+        },
+        {
+          "word": "7D",
+          "guess": "NOVAK"
+        },
+        {
+          "word": "4A",
+          "guess": "FULMAR"
+        },
+        {
+          "word": "5D",
+          "guess": "REFORM"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": "SAKU"
+        },
+        {
+          "word": "7D",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "STORM"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "GUCCI"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "FULMAR"
+        },
+        {
+          "word": "5D",
+          "guess": "REFORM"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "STORM"
+        },
+        {
+          "word": "2D",
+          "guess": "OXFORD"
+        },
+        {
+          "word": "4A",
+          "guess": "FULMAR"
+        },
+        {
+          "word": "5D",
+          "guess": "REFORM"
+        },
+        {
+          "word": "6A",
+          "guess": "CARBON"
+        },
+        {
+          "word": "3D",
+          "guess": "GUCCI"
+        },
+        {
+          "word": "7D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}
