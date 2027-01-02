@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-31",
+  "grid": [
+    "#SANDOZ#G",
+    "#T######E",
+    "GOOGLE##M",
+    "#K####B#I",
+    "#EINSTEIN",
+    "######R#I",
+    "#BAZBALL#",
+    "######I##",
+    "#HOGMANAY"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "SANDOZ",
+      "clue": "Swiss firm representing global generic medicine makers",
+      "topic": "other",
+      "source": {
+        "title": "‘Abusive patent games’ to delay cheaper drugs cost NHS millions, makers of generics say",
+        "url": "https://www.theguardian.com/society/2026/dec/31/patent-games-delay-cheaper-medicines-cost-nhs-millions",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "STOKE",
+      "clue": "Title-chasing club passing on WSL2 promotion",
+      "topic": "sports",
+      "source": {
+        "title": "Title-chasing Stoke City rule out promotion to WSL2 under billionaire owner",
+        "url": "https://www.theguardian.com/football/2026/dec/31/stoke-rule-out-promotion-womens-team-wsl2-billionaire-owner",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "GEMINI",
+      "clue": "Google AI assistant whose slow growth caused executive worry",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Google treated consent as a ‘speed bump’ in the AI race – a $1bn miscalculation",
+        "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "GOOGLE",
+      "clue": "Tech giant behind a billion-dollar AI consent error",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Google treated consent as a ‘speed bump’ in the AI race – a $1bn miscalculation",
+        "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "BERLIN",
+      "clue": "City whose central neighbourhood was built on a river island",
+      "topic": "other",
+      "source": {
+        "title": "Berlin’s low-key river island: a tour of Moabit, the central neighbourhood surrounded by water",
+        "url": "https://www.theguardian.com/travel/2026/dec/31/berlin-moabit-neighbourhood-tour-river-island",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "EINSTEIN",
+      "clue": "Title of the 1993 Philip Glass recording to clear your evening for",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘I’ve spent a good portion of my life seeking out the particular ecstasy of Philip Glass’s music’",
+        "url": "https://www.theguardian.com/music/2026/dec/31/ive-spent-a-good-portion-of-my-life-seeking-out-the-particular-ecstasy-of-philip-glasss-music",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "BAZBALL",
+      "clue": "Aggressive English cricket style blamed for recent losses",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa learn lessons and leave England looking for answers before decider",
+        "url": "https://www.theguardian.com/sport/2026/dec/31/south-africa-learn-lessons-and-leave-england-looking-for-answers-before-decider",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "HOGMANAY",
+      "clue": "Scottish New Year celebration facing a snowy forecast",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Hogmanay set for snow as Met Office issues yellow weather warning across Scotland",
+        "url": "https://www.theguardian.com/uk-news/2026/dec/30/hogmanay-revellers-scotland-snow-new-years-eve",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "STOKE"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "BERLIN"
+        },
+        {
+          "word": "6A",
+          "guess": "BAZBALL"
+        },
+        {
+          "word": "7A",
+          "guess": "HOGMANAY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "STOKE"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "5A",
+          "guess": "EINSTEIN"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "BERLIN"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "HOGMANAY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "STOKE"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "GEMINI"
+        },
+        {
+          "word": "4D",
+          "guess": "BERLIN"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "HOGMANAY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

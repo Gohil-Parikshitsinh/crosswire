@@ -1,0 +1,155 @@
+{
+  "persona": "sports_fan",
+  "puzzle_id": "final-2",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "22e9b9c71ee7b157a19e5a386763d3e9002c615d3e0371ef1cb05d4a1649f26c",
+  "context_token_estimate": 15582,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "2D": 0,
+    "3D": 0,
+    "4A": 0,
+    "5D": 0,
+    "6A": 0,
+    "7D": 0,
+    "8A": 0
+  },
+  "order": [
+    "8A",
+    "1A",
+    "2D",
+    "3D",
+    "6A",
+    "7D",
+    "4A",
+    "5D"
+  ],
+  "attempts": [
+    {
+      "word": "8A",
+      "clue": "Bake Off contestant paired with Matty in the New Year special",
+      "pattern": "Length 4. Pattern: _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Weather system like Eric causing travel chaos and warnings across the UK",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "STORM",
+          "evidence_quote": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
+          "normalized": "STORM"
+        }
+      ],
+      "rejections": [],
+      "guess": "STORM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "University where Ian McBride researched the Downing Street Declaration",
+      "pattern": "Length 6. Pattern: O _ _ _ _ _ . Known: letter 1 = O",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "3D",
+      "clue": "Luxury fashion brand facing falling sales despite its online aura",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "GUCCI",
+          "evidence_quote": "Gucci has ‘unlimited aura’ online – so why aren’t people buying?",
+          "normalized": "GUCCI"
+        }
+      ],
+      "rejections": [],
+      "guess": "GUCCI",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Type of imports targeted by new UK tariffs to protect domestic businesses",
+      "pattern": "Length 6. Pattern: C _ _ _ _ _ . Known: letter 1 = C",
+      "candidates_tried": [
+        {
+          "answer": "CARBON",
+          "evidence_quote": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
+          "normalized": "CARBON"
+        }
+      ],
+      "rejections": [],
+      "guess": "CARBON",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7D",
+      "clue": "Tennis champion who will reach the age of 40 in 2027",
+      "pattern": "Length 5. Pattern: N _ _ _ _ . Known: letter 1 = N",
+      "candidates_tried": [
+        {
+          "answer": "Novak",
+          "evidence_quote": "That certainly makes life easier for Carlos Alcaraz as he attempts to retain the title he won via a four-set victory over Novak Djokovic, who in the year he turns 40 is also set to take part.",
+          "normalized": "NOVAK"
+        }
+      ],
+      "rejections": [],
+      "guess": "NOVAK",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "4A",
+      "clue": "Seabird whose flight is described as a remedy for low spirits",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "FULMAR",
+          "evidence_quote": "Country diary: The flight of the fulmar is an antidote to the gloom",
+          "normalized": "FULMAR"
+        }
+      ],
+      "rejections": [],
+      "guess": "FULMAR",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5D",
+      "clue": "Political party ramping up hiring and digital ads after a £72m donation",
+      "pattern": "Length 6. Pattern: R _ _ _ _ _ . Known: letter 1 = R",
+      "candidates_tried": [
+        {
+          "answer": "REFORM",
+          "evidence_quote": "Reform UK rapidly increases online ads and goes on hiring spree after £72m donation",
+          "normalized": "REFORM"
+        }
+      ],
+      "rejections": [],
+      "guess": "REFORM",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}

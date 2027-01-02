@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "file": "final-1.json",
+    "puzzle_id": "final-1",
+    "news_date": "2026-12-31"
+  },
+  {
+    "file": "final-2.json",
+    "puzzle_id": "final-2",
+    "news_date": "2027-01-01"
+  }
+]

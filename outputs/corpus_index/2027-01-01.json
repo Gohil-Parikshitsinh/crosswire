@@ -1,0 +1,1069 @@
+{
+  "date": "2027-01-01",
+  "corpus_sha256": "d68221d0613dc2572755323ec9677546409b8d694bc9e0ef92f3f2a310f18845",
+  "fetched_at": "2027-01-02T10:27:49.200485+00:00",
+  "articles": [
+    {
+      "id": "books/2027/jan/01/alice-winn-bridget-joness-diary-is-still-one-of-the-funniest-books-ive-ever-read",
+      "title": "Alice Winn: ‘Bridget Jones’s Diary is still one of the funniest books I’ve ever read’",
+      "url": "https://www.theguardian.com/books/2027/jan/01/alice-winn-bridget-joness-diary-is-still-one-of-the-funniest-books-ive-ever-read",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "books",
+      "word_count": 486
+    },
+    {
+      "id": "books/2027/jan/01/fleeting-encounters-on-london-buses-by-michele-roberts-review-a-brilliant-portrait-of-connection",
+      "title": "Fleeting: Encounters on London Buses by Michèle Roberts review – a brilliant portrait of connection",
+      "url": "https://www.theguardian.com/books/2027/jan/01/fleeting-encounters-on-london-buses-by-michele-roberts-review-a-brilliant-portrait-of-connection",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "books",
+      "word_count": 726
+    },
+    {
+      "id": "books/2027/jan/01/the-best-recent-poetry-review-roundup",
+      "title": "The best recent poetry – review roundup",
+      "url": "https://www.theguardian.com/books/2027/jan/01/the-best-recent-poetry-review-roundup",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "books",
+      "word_count": 803
+    },
+    {
+      "id": "business/2027/jan/01/city-of-london-wall-street-analysts-predictions-2027-markets-global-economy",
+      "title": "Steady growth or rough landing? What City and Wall Street analysts are predicting for 2027",
+      "url": "https://www.theguardian.com/business/2027/jan/01/city-of-london-wall-street-analysts-predictions-2027-markets-global-economy",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 1426
+    },
+    {
+      "id": "business/2027/jan/01/evs-electricity-use-great-britain-ai-air-conditioning",
+      "title": "EVs cause electricity use in Great Britain to climb for third year in a row",
+      "url": "https://www.theguardian.com/business/2027/jan/01/evs-electricity-use-great-britain-ai-air-conditioning",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 684
+    },
+    {
+      "id": "business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out",
+      "title": "Subsidiary of veterinary group ‘unlawfully’ collected direct debits from pet owners, legal filings set out",
+      "url": "https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 845
+    },
+    {
+      "id": "business/2027/jan/01/sunshine-saturday-britons-holiday-plans-iran-war-ai-prices",
+      "title": "‘Sunshine Saturday’: Britons’ holiday plans clouded by Iran war, AI and climate crisis",
+      "url": "https://www.theguardian.com/business/2027/jan/01/sunshine-saturday-britons-holiday-plans-iran-war-ai-prices",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 744
+    },
+    {
+      "id": "culture/2027/jan/01/books-to-look-out-for-in-2027-nonfiction",
+      "title": "Books to look out for in 2027 – nonfiction",
+      "url": "https://www.theguardian.com/culture/2027/jan/01/books-to-look-out-for-in-2027-nonfiction",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
+      "word_count": 1211
+    },
+    {
+      "id": "culture/2027/jan/01/kiefer-sutherland-charged-alleged-assault-uber-driver",
+      "title": "Kiefer Sutherland charged with three misdemeanors after alleged assault of Uber driver",
+      "url": "https://www.theguardian.com/culture/2027/jan/01/kiefer-sutherland-charged-alleged-assault-uber-driver",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
+      "word_count": 360
+    },
+    {
+      "id": "culture/2027/jan/01/the-musicians-you-need-to-know-in-2027-leeds-tronica-duo-kiosk-dance-with-the-ghosts-of-cabaret-voltaire",
+      "title": "The musicians you need to know in 2027: ‘Leeds-tronica’ duo Kiosk dance with the ghosts of Cabaret Voltaire",
+      "url": "https://www.theguardian.com/culture/2027/jan/01/the-musicians-you-need-to-know-in-2027-leeds-tronica-duo-kiosk-dance-with-the-ghosts-of-cabaret-voltaire",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
+      "word_count": 623
+    },
+    {
+      "id": "education/2027/jan/01/us-alpha-school-group-ai-london",
+      "title": "US school group that educates children using AI prepares to open London branch",
+      "url": "https://www.theguardian.com/education/2027/jan/01/us-alpha-school-group-ai-london",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "education",
+      "word_count": 1082
+    },
+    {
+      "id": "environment/2021/aug/27/nature-lovers-guardian-young-country-diary-writers",
+      "title": "Nature boys and girls – here’s your chance to get published in the Guardian",
+      "url": "https://www.theguardian.com/environment/2021/aug/27/nature-lovers-guardian-young-country-diary-writers",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
+      "word_count": 678
+    },
+    {
+      "id": "environment/2027/jan/01/could-we-fix-the-climate-crisis-by-2050-what-it-would-take",
+      "title": "Could we fix the climate crisis by 2050? This is what it would take",
+      "url": "https://www.theguardian.com/environment/2027/jan/01/could-we-fix-the-climate-crisis-by-2050-what-it-would-take",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
+      "word_count": 2161
+    },
+    {
+      "id": "environment/2027/jan/01/country-diary-the-flight-of-the-fulmar-is-an-antidote-to-the-gloom",
+      "title": "Country diary: The flight of the fulmar is an antidote to the gloom",
+      "url": "https://www.theguardian.com/environment/2027/jan/01/country-diary-the-flight-of-the-fulmar-is-an-antidote-to-the-gloom",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
+      "word_count": 376
+    },
+    {
+      "id": "environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff",
+      "title": "Nuclear plant could be built in south Wales without UK government signoff",
+      "url": "https://www.theguardian.com/environment/2027/jan/01/nuclear-plant-could-be-built-in-south-wales-without-uk-government-signoff",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
+      "word_count": 882
+    },
+    {
+      "id": "environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports",
+      "title": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
+      "url": "https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
+      "word_count": 827
+    },
+    {
+      "id": "fashion/2027/jan/01/gucci-has-unlimited-aura-online-why-arent-people-buying",
+      "title": "Gucci has ‘unlimited aura’ online – so why aren’t people buying?",
+      "url": "https://www.theguardian.com/fashion/2027/jan/01/gucci-has-unlimited-aura-online-why-arent-people-buying",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "fashion",
+      "word_count": 768
+    },
+    {
+      "id": "food/2027/jan/01/citrus-granola-cookies-recipe-benjamina-ebuehi",
+      "title": "Benjamina Ebuehi’s recipe for citrus granola cookies",
+      "url": "https://www.theguardian.com/food/2027/jan/01/citrus-granola-cookies-recipe-benjamina-ebuehi",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "food",
+      "word_count": 332
+    },
+    {
+      "id": "football/2026/dec/31/fleetwood-town-terminate-harrison-neals-contract-over-non-football-incident",
+      "title": "Fleetwood Town terminate Harrison Neal’s contract over ‘non-football incident’",
+      "url": "https://www.theguardian.com/football/2026/dec/31/fleetwood-town-terminate-harrison-neals-contract-over-non-football-incident",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 317
+    },
+    {
+      "id": "football/2027/jan/01/arthur-sales-mamelodi-sundowns-dies-aged-24-training-collision-head-injury-brazilian-forward",
+      "title": "Arthur Sales, Mamelodi Sundowns’ Brazilian forward, dies aged 24 after training collision",
+      "url": "https://www.theguardian.com/football/2027/jan/01/arthur-sales-mamelodi-sundowns-dies-aged-24-training-collision-head-injury-brazilian-forward",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 235
+    },
+    {
+      "id": "football/2027/jan/01/bristol-city-west-ham-championship-match-report",
+      "title": "Aaron Ramsey’s Bristol City reign starts with painful late defeat to West Ham",
+      "url": "https://www.theguardian.com/football/2027/jan/01/bristol-city-west-ham-championship-match-report",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 898
+    },
+    {
+      "id": "football/2027/jan/01/football-transfer-rumours-manchester-united-jarrell-quansah-john-stones",
+      "title": "Football transfer rumours: Manchester United to move for Quansah or Stones?",
+      "url": "https://www.theguardian.com/football/2027/jan/01/football-transfer-rumours-manchester-united-jarrell-quansah-john-stones",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 618
+    },
+    {
+      "id": "football/2027/jan/01/pochettino-thanks-pogba-for-defence-of-manchester-united-squad-from-pundit-barbs",
+      "title": "Pochettino thanks Pogba for defence of Manchester United squad from pundit barbs",
+      "url": "https://www.theguardian.com/football/2027/jan/01/pochettino-thanks-pogba-for-defence-of-manchester-united-squad-from-pundit-barbs",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 399
+    },
+    {
+      "id": "football/2027/jan/01/premier-league-10-things-to-look-out-for-this-weekend",
+      "title": "Premier League: 10 things to look out for this weekend",
+      "url": "https://www.theguardian.com/football/2027/jan/01/premier-league-10-things-to-look-out-for-this-weekend",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 1615
+    },
+    {
+      "id": "football/2027/jan/01/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+      "title": "Premier League team news: predicted lineups for the weekend action",
+      "url": "https://www.theguardian.com/football/2027/jan/01/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 986
+    },
+    {
+      "id": "global-development/2027/jan/01/india-phangane-aajibaichi-shala-grandmothers-school-women-education-literacy",
+      "title": "Ten years ago a ‘grandmothers school’ opened in India. Its teachers hope it becomes redundant",
+      "url": "https://www.theguardian.com/global-development/2027/jan/01/india-phangane-aajibaichi-shala-grandmothers-school-women-education-literacy",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1137
+    },
+    {
+      "id": "law/2027/jan/01/pimlico-plumbers-mischief-avoid-classing-engineers-as-workers-supreme-court-rules",
+      "title": "Pimlico Plumbers used workaround to avoid classing engineers as workers, tribunal finds",
+      "url": "https://www.theguardian.com/law/2027/jan/01/pimlico-plumbers-mischief-avoid-classing-engineers-as-workers-supreme-court-rules",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "other_ca",
+      "word_count": 715
+    },
+    {
+      "id": "lifeandstyle/2027/jan/01/blueberry-bush-perfect-addition-to-edible-garden",
+      "title": "The next best addition to your edible garden? The humble blueberry bush",
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/blueberry-bush-perfect-addition-to-edible-garden",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 438
+    },
+    {
+      "id": "lifeandstyle/2027/jan/01/experience-new-year-trapped-overnight-cable-car-albuquerque",
+      "title": "Experience: I spent new year trapped overnight in a cable car",
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/experience-new-year-trapped-overnight-cable-car-albuquerque",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 774
+    },
+    {
+      "id": "lifeandstyle/2027/jan/01/how-to-make-new-year-resolutions-that-stick-experts-scientists",
+      "title": "Set small goals, start something new: how to make new year resolutions that stick, from the experts",
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/how-to-make-new-year-resolutions-that-stick-experts-scientists",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 908
+    },
+    {
+      "id": "lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
+      "title": "London offers ‘message of togetherness’ as world welcomes in new year",
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 717
+    },
+    {
+      "id": "lifeandstyle/2027/jan/01/rise-of-ripped-older-man-get-fit-later-life",
+      "title": "What’s behind the rise of the ROM (ripped older man)?",
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/rise-of-ripped-older-man-get-fit-later-life",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 2057
+    },
+    {
+      "id": "lifeandstyle/2027/jan/01/the-relationship-that-made-me-bryn-my-hairdresser-who-helped-me-enjoy-being-myself",
+      "title": "The relationship that made me: Bryn, my hairdresser, who helped me enjoy being myself",
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/the-relationship-that-made-me-bryn-my-hairdresser-who-helped-me-enjoy-being-myself",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 701
+    },
+    {
+      "id": "lifeandstyle/2027/jan/01/the-resolution-i-kept-i-quit-being-a-vegetarian-and-never-looked-back",
+      "title": "The resolution I kept: I decided to eat more adventurously – and never looked back",
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/01/the-resolution-i-kept-i-quit-being-a-vegetarian-and-never-looked-back",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 578
+    },
+    {
+      "id": "lifeandstyle/2027/jan/02/i-attempt-to-follow-australia-diet-health-exercise-guidelines-for-one-week",
+      "title": "‘I feel cursed’: my attempt to follow all of Australia’s diet and exercise guidelines for one week",
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/02/i-attempt-to-follow-australia-diet-health-exercise-guidelines-for-one-week",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 2491
+    },
+    {
+      "id": "lifeandstyle/2027/jan/02/my-sultry-summer-at-25-i-slept-with-men-across-europe-nursed-several-broken-hearts-and-it-felt-great",
+      "title": "My sultry summer: At 25, I slept with men across Europe, nursed several broken hearts – and it felt great",
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/02/my-sultry-summer-at-25-i-slept-with-men-across-europe-nursed-several-broken-hearts-and-it-felt-great",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "lifeandstyle",
+      "word_count": 792
+    },
+    {
+      "id": "money/2027/jan/01/energy-bills-shock-savings-tax-changes-uk-households-2027",
+      "title": "Energy bills shock and savings tax changes: the key dates for British households in early 2027",
+      "url": "https://www.theguardian.com/money/2027/jan/01/energy-bills-shock-savings-tax-changes-uk-households-2027",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 1109
+    },
+    {
+      "id": "money/2027/jan/01/energy-debt-in-2026-citizens-advice-price-rise",
+      "title": "Record numbers sought help with energy debt in 2026, says Citizens Advice",
+      "url": "https://www.theguardian.com/money/2027/jan/01/energy-debt-in-2026-citizens-advice-price-rise",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 555
+    },
+    {
+      "id": "money/2027/jan/01/how-readers-cope-with-ever-higher-energy-bills",
+      "title": "‘I’ve completely stopped using the oven’: how British households cope with ever-higher energy bills",
+      "url": "https://www.theguardian.com/money/2027/jan/01/how-readers-cope-with-ever-higher-energy-bills",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "business",
+      "word_count": 868
+    },
+    {
+      "id": "music/2027/jan/01/louie-perez-la-bamba-los-lobos-dies",
+      "title": "Louie Pérez, co-founder of La Bamba hit makers Los Lobos, dies aged 73",
+      "url": "https://www.theguardian.com/music/2027/jan/01/louie-perez-la-bamba-los-lobos-dies",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "music",
+      "word_count": 436
+    },
+    {
+      "id": "music/2027/jan/01/punk-class-and-creating-a-riot-of-ones-own",
+      "title": "Punk, class and creating a riot of one’s own ",
+      "url": "https://www.theguardian.com/music/2027/jan/01/punk-class-and-creating-a-riot-of-ones-own",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "music",
+      "word_count": 561
+    },
+    {
+      "id": "news/2027/jan/01/why-stoats-turn-white-in-winter",
+      "title": "Why stoats turn white in winter",
+      "url": "https://www.theguardian.com/news/2027/jan/01/why-stoats-turn-white-in-winter",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "news",
+      "word_count": 214
+    },
+    {
+      "id": "politics/2026/dec/31/cost-of-living-plans-2027-andy-burnham-new-year-message",
+      "title": "Tackling cost of living crisis at heart of plans for 2027, says Burnham",
+      "url": "https://www.theguardian.com/politics/2026/dec/31/cost-of-living-plans-2027-andy-burnham-new-year-message",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "politics",
+      "word_count": 534
+    },
+    {
+      "id": "politics/2027/jan/01/how-72m-from-crypto-billionaires-is-transforming-reforms-gameplan",
+      "title": "How £72m from crypto billionaires is transforming Reform UK’s gameplan",
+      "url": "https://www.theguardian.com/politics/2027/jan/01/how-72m-from-crypto-billionaires-is-transforming-reforms-gameplan",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "politics",
+      "word_count": 833
+    },
+    {
+      "id": "politics/2027/jan/01/nigel-farage-marries-laure-ferrari-george-cottrell-best-man",
+      "title": "Nigel Farage marries partner Laure Ferrari with Reform ally George Cottrell as best man",
+      "url": "https://www.theguardian.com/politics/2027/jan/01/nigel-farage-marries-laure-ferrari-george-cottrell-best-man",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "politics",
+      "word_count": 431
+    },
+    {
+      "id": "politics/2027/jan/01/poverty-and-homelessness-drive-crack-cocaine-addiction-in-britain",
+      "title": "Poverty and homelessness drive crack cocaine addiction in Britain",
+      "url": "https://www.theguardian.com/politics/2027/jan/01/poverty-and-homelessness-drive-crack-cocaine-addiction-in-britain",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "politics",
+      "word_count": 250
+    },
+    {
+      "id": "politics/2027/jan/01/reform-uk-rapidly-increases-online-ads-and-goes-on-hiring-spree-after-72m-donation",
+      "title": "Reform UK rapidly increases online ads and goes on hiring spree after £72m donation",
+      "url": "https://www.theguardian.com/politics/2027/jan/01/reform-uk-rapidly-increases-online-ads-and-goes-on-hiring-spree-after-72m-donation",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "politics",
+      "word_count": 1190
+    },
+    {
+      "id": "science/2027/jan/01/a-hidden-gem-quadrantid-meteor-shower-set-to-peak-on-sunday-night",
+      "title": "‘A hidden gem’: Quadrantid meteor shower set to peak on Sunday night",
+      "url": "https://www.theguardian.com/science/2027/jan/01/a-hidden-gem-quadrantid-meteor-shower-set-to-peak-on-sunday-night",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "science",
+      "word_count": 593
+    },
+    {
+      "id": "science/2027/jan/01/ct-scans-on-asymptomatic-patients-are-not-the-best-use-of-resources",
+      "title": "CT scans on asymptomatic patients are not the best use of resources",
+      "url": "https://www.theguardian.com/science/2027/jan/01/ct-scans-on-asymptomatic-patients-are-not-the-best-use-of-resources",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "science",
+      "word_count": 263
+    },
+    {
+      "id": "society/2027/jan/01/baby-boomers-had-it-all-but-they-didnt-keep-it-all",
+      "title": "Baby boomers had it all, but they didn’t keep it all",
+      "url": "https://www.theguardian.com/society/2027/jan/01/baby-boomers-had-it-all-but-they-didnt-keep-it-all",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "society",
+      "word_count": 1075
+    },
+    {
+      "id": "society/2027/jan/01/british-teenagers-carve-out-futures-in-medieval-building-skills-beverley",
+      "title": "A role in stone: British teenagers carve out futures in medieval building skills",
+      "url": "https://www.theguardian.com/society/2027/jan/01/british-teenagers-carve-out-futures-in-medieval-building-skills-beverley",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "society",
+      "word_count": 837
+    },
+    {
+      "id": "society/2027/jan/01/how-to-inspire-young-black-people-give-blood",
+      "title": "‘Community is fundamental’: how to inspire young black people to give blood",
+      "url": "https://www.theguardian.com/society/2027/jan/01/how-to-inspire-young-black-people-give-blood",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "society",
+      "word_count": 843
+    },
+    {
+      "id": "society/2027/jan/01/more-than-1000-under-fives-with-obesity-treated-in-english-hospitals-in-2026",
+      "title": "More than 1,000 under-fives with obesity treated in English hospitals in 2026",
+      "url": "https://www.theguardian.com/society/2027/jan/01/more-than-1000-under-fives-with-obesity-treated-in-english-hospitals-in-2026",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "society",
+      "word_count": 603
+    },
+    {
+      "id": "society/2027/jan/01/uk-new-smoking-tobacco-ban-sales-anyone-born-after-2008",
+      "title": "UK bans sale of cigarettes and other tobacco products to anyone born after 2008",
+      "url": "https://www.theguardian.com/society/2027/jan/01/uk-new-smoking-tobacco-ban-sales-anyone-born-after-2008",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "society",
+      "word_count": 490
+    },
+    {
+      "id": "sport/2027/jan/01/2027-watchlist-talents-breakthrough-year-rugby-union-james-pater-james-mcnabney-england-ireland",
+      "title": "The 2027 watchlist: six top rugby union talents on track for breakthrough year",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/2027-watchlist-talents-breakthrough-year-rugby-union-james-pater-james-mcnabney-england-ireland",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "rugby",
+      "word_count": 1043
+    },
+    {
+      "id": "sport/2027/jan/01/27-for-2027-unmissable-sporting-events-over-the-next-12-months",
+      "title": "27 for 2027: unmissable sporting events over the next 12 months",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/27-for-2027-unmissable-sporting-events-over-the-next-12-months",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "other_sport",
+      "word_count": 2866
+    },
+    {
+      "id": "sport/2027/jan/01/bold-sports-predictions-2027",
+      "title": "Biles comes back, Stephen A checks out and Taylor buys in: our bold sports predictions for 2027",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/bold-sports-predictions-2027",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 2154
+    },
+    {
+      "id": "sport/2027/jan/01/cheltenham-horse-racing-abandonment",
+      "title": "Cheltenham left to count cost after sell-out New Year’s Day meeting abandoned",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/cheltenham-horse-racing-abandonment",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "other_sport",
+      "word_count": 416
+    },
+    {
+      "id": "sport/2027/jan/01/england-stuck-on-no-3-for-decider-as-south-africa-return-to-happy-hunting-ground",
+      "title": "England stuck on No 3 for decider as South Africa return to happy hunting ground",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/england-stuck-on-no-3-for-decider-as-south-africa-return-to-happy-hunting-ground",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "cricket",
+      "word_count": 937
+    },
+    {
+      "id": "sport/2027/jan/01/from-under-11s-to-the-big-time-emma-raducanu-and-arthur-ferys-reunion-for-team-gb-at-united-cup",
+      "title": "From under 11s to the big time: Emma Raducanu and Arthur Fery’s reunion for Team GB at United Cup",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/from-under-11s-to-the-big-time-emma-raducanu-and-arthur-ferys-reunion-for-team-gb-at-united-cup",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "tennis",
+      "word_count": 810
+    },
+    {
+      "id": "sport/2027/jan/01/gus-atkinson-england-cricket-mccullum-fleming",
+      "title": "Gus Atkinson says ‘there’s a lot more thought’ under new England regime",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/gus-atkinson-england-cricket-mccullum-fleming",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "cricket",
+      "word_count": 921
+    },
+    {
+      "id": "sport/2027/jan/01/in-defence-harry-brook-england-south-africa-cricket",
+      "title": "In defence of Harry Brook: a wild, luminous talent trapped in cricket’s identity crisis",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/in-defence-harry-brook-england-south-africa-cricket",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "cricket",
+      "word_count": 1437
+    },
+    {
+      "id": "sport/2027/jan/01/jarman-impey-speedboat-death-examined-victoria-police-marine-investigation-unit-ntwnfb",
+      "title": "Jarman Impey’s speedboat death to be examined by Victoria police’s marine investigation unit",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/jarman-impey-speedboat-death-examined-victoria-police-marine-investigation-unit-ntwnfb",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "other_sport",
+      "word_count": 306
+    },
+    {
+      "id": "sport/2027/jan/01/new-zealand-beige-brigade-adding-new-noise-to-international-test-cricket",
+      "title": "New Zealand’s ‘Beige Brigade’ adding new noise to international Test cricket",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/new-zealand-beige-brigade-adding-new-noise-to-international-test-cricket",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "cricket",
+      "word_count": 919
+    },
+    {
+      "id": "sport/2027/jan/01/nfl-playoff-race-bears-lions-nfc-north",
+      "title": "NFL playoff race: Bears and Lions set for winner-take-all NFC North clash",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/nfl-playoff-race-bears-lions-nfc-north",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "other_sport",
+      "word_count": 1025
+    },
+    {
+      "id": "sport/2027/jan/01/the-ability-to-leave-is-crucial-in-cricket",
+      "title": "The ability to leave is crucial in cricket",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/the-ability-to-leave-is-crucial-in-cricket",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "cricket",
+      "word_count": 217
+    },
+    {
+      "id": "sport/2027/jan/01/womens-world-blitz-chess-organisers-admit-mistake-11-year-old-bodhana-sivanandan-groundbreaking-final",
+      "title": "World Blitz chess organisers admit mistake in 11-year-old Sivanandan’s groundbreaking final",
+      "url": "https://www.theguardian.com/sport/2027/jan/01/womens-world-blitz-chess-organisers-admit-mistake-11-year-old-bodhana-sivanandan-groundbreaking-final",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "other_sport",
+      "word_count": 1076
+    },
+    {
+      "id": "sport/2027/jan/02/australia-most-watched-tv-afl-nrl-matildas-wallabies",
+      "title": "AFL returns to TV summit but Matildas and Wallabies eye 2027 breakthroughs",
+      "url": "https://www.theguardian.com/sport/2027/jan/02/australia-most-watched-tv-afl-nrl-matildas-wallabies",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "cricket",
+      "word_count": 968
+    },
+    {
+      "id": "stage/2027/jan/01/ballet-without-barriers-smart-fashion-evolving-wheelchair-dancers",
+      "title": "Ballet without barriers: how smart fashion is evolving for dancers in wheelchairs",
+      "url": "https://www.theguardian.com/stage/2027/jan/01/ballet-without-barriers-smart-fashion-evolving-wheelchair-dancers",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
+      "word_count": 673
+    },
+    {
+      "id": "stage/2027/jan/01/theatre-streaming-tamsin-greig-cranford-ian-mckellen-lear-cate-blanchett-electra-persona",
+      "title": "The best theatre to stream this month: Tamsin Greig welcomes you to Cranford",
+      "url": "https://www.theguardian.com/stage/2027/jan/01/theatre-streaming-tamsin-greig-cranford-ian-mckellen-lear-cate-blanchett-electra-persona",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "other_ent",
+      "word_count": 443
+    },
+    {
+      "id": "technology/2027/jan/01/ai-company-chatbot-fights-define-2026-lawsuit",
+      "title": "‘We demand accountability’: how a wave of lawsuits took on AI chatbots’ harms in 2026",
+      "url": "https://www.theguardian.com/technology/2027/jan/01/ai-company-chatbot-fights-define-2026-lawsuit",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "tech",
+      "word_count": 1439
+    },
+    {
+      "id": "technology/2027/jan/01/ai-job-lobbyists",
+      "title": "Inside the lobbying war over the US AI laws",
+      "url": "https://www.theguardian.com/technology/2027/jan/01/ai-job-lobbyists",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "tech",
+      "word_count": 3152
+    },
+    {
+      "id": "technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website",
+      "title": "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website",
+      "url": "https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "tech",
+      "word_count": 489
+    },
+    {
+      "id": "technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+      "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
+      "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "tech",
+      "word_count": 616
+    },
+    {
+      "id": "technology/2027/jan/01/used-smartphones-secondhand-electronics",
+      "title": "Secondhand electronics marketplaces boomed in 2026 as device prices soared",
+      "url": "https://www.theguardian.com/technology/2027/jan/01/used-smartphones-secondhand-electronics",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "tech",
+      "word_count": 894
+    },
+    {
+      "id": "travel/2027/jan/01/10-best-beach-holidays-europe-readers-travel-favourite",
+      "title": "10 blissful beach holidays: readers’ favourite European coastal escapes",
+      "url": "https://www.theguardian.com/travel/2027/jan/01/10-best-beach-holidays-europe-readers-travel-favourite",
+      "date": "2027-01-01",
+      "topic": "other",
+      "subtopic": "travel",
+      "word_count": 953
+    },
+    {
+      "id": "tv-and-radio/2027/jan/01/new-years-day-tv-suranne-jones-returns-as-vengeful-doctor-foster-and-shes-getting-married",
+      "title": "New Year’s Day TV: Suranne Jones returns as vengeful Doctor Foster – and she’s getting married",
+      "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/new-years-day-tv-suranne-jones-returns-as-vengeful-doctor-foster-and-shes-getting-married",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 379
+    },
+    {
+      "id": "tv-and-radio/2027/jan/01/the-52-must-see-tv-shows-for-2027",
+      "title": "The 52 must-see TV shows for 2027",
+      "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/the-52-must-see-tv-shows-for-2027",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 3774
+    },
+    {
+      "id": "tv-and-radio/2027/jan/01/the-enduring-appeal-of-harry-potter",
+      "title": "The enduring appeal of Harry Potter",
+      "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/the-enduring-appeal-of-harry-potter",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 276
+    },
+    {
+      "id": "tv-and-radio/2027/jan/01/the-seven-best-films-to-watch-on-tv-this-week",
+      "title": "The Good, the Bad and the Ugly to You Deserve Each Other: the seven best films to watch on TV this week",
+      "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/the-seven-best-films-to-watch-on-tv-this-week",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 743
+    },
+    {
+      "id": "tv-and-radio/2027/jan/01/the-seven-best-shows-to-stream-this-week",
+      "title": "The Pitt to The Wanted Man: the seven best shows to stream this week",
+      "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/the-seven-best-shows-to-stream-this-week",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 720
+    },
+    {
+      "id": "tv-and-radio/2027/jan/01/the-twin-review-double-jamie-dornan-makes-for-irresistible-fun",
+      "title": "The Twin review – double Jamie Dornan makes for irresistible fun",
+      "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/the-twin-review-double-jamie-dornan-makes-for-irresistible-fun",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 734
+    },
+    {
+      "id": "tv-and-radio/2027/jan/02/abc-muster-dogs-new-breed-huntaway",
+      "title": "‘People said we couldn’t do this show with a huntaway’: meet the new breed coming to ABC’s Muster Dogs",
+      "url": "https://www.theguardian.com/tv-and-radio/2027/jan/02/abc-muster-dogs-new-breed-huntaway",
+      "date": "2027-01-01",
+      "topic": "entertainment",
+      "subtopic": "tv",
+      "word_count": 572
+    },
+    {
+      "id": "uk-news/2026/dec/31/mary-bell-manslaughter-martin-brown-brian-howe-dies",
+      "title": "Mary Bell, Britain’s youngest female killer, dies aged 69",
+      "url": "https://www.theguardian.com/uk-news/2026/dec/31/mary-bell-manslaughter-martin-brown-brian-howe-dies",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 434
+    },
+    {
+      "id": "uk-news/2027/jan/01/ai-datacentre-rollout-risk-economy-environment-mp-toby-perkins",
+      "title": "Risks for economy and environment if datacentre rollout bungled, MP warns",
+      "url": "https://www.theguardian.com/uk-news/2027/jan/01/ai-datacentre-rollout-risk-economy-environment-mp-toby-perkins",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 969
+    },
+    {
+      "id": "uk-news/2027/jan/01/aslef-members-vote-pay-rise-gwr-train-drivers-sunday-working",
+      "title": "GWR train drivers offered 18% pay rise and end to Sunday premium",
+      "url": "https://www.theguardian.com/uk-news/2027/jan/01/aslef-members-vote-pay-rise-gwr-train-drivers-sunday-working",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 576
+    },
+    {
+      "id": "uk-news/2027/jan/01/darts-players-amputated-toe-pickled-in-vodka-for-27-years-sells-for-5000",
+      "title": "Darts player’s amputated toe, pickled in vodka for 27 years, sells for £5,000",
+      "url": "https://www.theguardian.com/uk-news/2027/jan/01/darts-players-amputated-toe-pickled-in-vodka-for-27-years-sells-for-5000",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "other_sport",
+      "word_count": 502
+    },
+    {
+      "id": "uk-news/2027/jan/01/digested-week-joy-of-missing-out-returned-wigs-2026-end-on-a-high",
+      "title": "Digested week: The joy of missing out and 88 returned wigs help 2026 end on a high",
+      "url": "https://www.theguardian.com/uk-news/2027/jan/01/digested-week-joy-of-missing-out-returned-wigs-2026-end-on-a-high",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1057
+    },
+    {
+      "id": "uk-news/2027/jan/01/how-hot-fuzz-reinvented-englands-smallest-city-wells",
+      "title": "‘It’s been brilliant for Wells’: How Hot Fuzz reinvented England’s smallest city",
+      "url": "https://www.theguardian.com/uk-news/2027/jan/01/how-hot-fuzz-reinvented-englands-smallest-city-wells",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 970
+    },
+    {
+      "id": "uk-news/2027/jan/01/hundreds-of-people-in-birmingham-attend-fake-nye-fireworks-for-third-year",
+      "title": "Hundreds of people in Birmingham attend fake NYE fireworks – for third year",
+      "url": "https://www.theguardian.com/uk-news/2027/jan/01/hundreds-of-people-in-birmingham-attend-fake-nye-fireworks-for-third-year",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 389
+    },
+    {
+      "id": "uk-news/2027/jan/01/linguistic-finesse-sentence-that-changed-irish-uk-history-for-ever",
+      "title": "The linguistic finesse of a sentence that changed Irish and UK history for ever ",
+      "url": "https://www.theguardian.com/uk-news/2027/jan/01/linguistic-finesse-sentence-that-changed-irish-uk-history-for-ever",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1032
+    },
+    {
+      "id": "uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings",
+      "title": "Icy weather warnings in place across UK as Storm Eric leaves drivers stranded",
+      "url": "https://www.theguardian.com/uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 533
+    },
+    {
+      "id": "us-news/2026/dec/31/ann-lawani-nurse-released-immigration-detention",
+      "title": "Beloved nurse and professor released after spending three months in ICE custody",
+      "url": "https://www.theguardian.com/us-news/2026/dec/31/ann-lawani-nurse-released-immigration-detention",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 569
+    },
+    {
+      "id": "us-news/2026/dec/31/southern-california-storm-new-year",
+      "title": "Potentially catastrophic new year storm bears down on California",
+      "url": "https://www.theguardian.com/us-news/2026/dec/31/southern-california-storm-new-year",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 915
+    },
+    {
+      "id": "us-news/2026/dec/31/trump-cuba-americans-stranded",
+      "title": "Trump says US working to get stranded Americans out of Cuba",
+      "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-americans-stranded",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 423
+    },
+    {
+      "id": "us-news/2026/dec/31/trump-golf-course-washington-dc-park-hearing",
+      "title": "Panel approves Trump’s Washington DC park renovation despite widespread local opposition",
+      "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-golf-course-washington-dc-park-hearing",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 697
+    },
+    {
+      "id": "us-news/2027/jan/01/democrats-voting-electoral-college",
+      "title": "Democrats won the states. Now, they have a chance to rewrite the US’s voting rules",
+      "url": "https://www.theguardian.com/us-news/2027/jan/01/democrats-voting-electoral-college",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 892
+    },
+    {
+      "id": "us-news/2027/jan/01/john-roberts-us-supreme-court-threats",
+      "title": "John Roberts warns of dangers of threats to judges in end-of-year message",
+      "url": "https://www.theguardian.com/us-news/2027/jan/01/john-roberts-us-supreme-court-threats",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 445
+    },
+    {
+      "id": "us-news/2027/jan/01/lawmakers-prosecute-defend-trump-administration",
+      "title": "The nine US lawmakers who will prosecute and defend the Trump administration in 2027",
+      "url": "https://www.theguardian.com/us-news/2027/jan/01/lawmakers-prosecute-defend-trump-administration",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1303
+    },
+    {
+      "id": "us-news/2027/jan/01/los-angeles-democratic-socialists-of-america",
+      "title": "How the Democratic Socialists of America built a political powerhouse in Los Angeles",
+      "url": "https://www.theguardian.com/us-news/2027/jan/01/los-angeles-democratic-socialists-of-america",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 2171
+    },
+    {
+      "id": "us-news/2027/jan/01/trump-anti-communist-law-reaction",
+      "title": "Outcry after Trump seeks use of cold war-era anti-communist law",
+      "url": "https://www.theguardian.com/us-news/2027/jan/01/trump-anti-communist-law-reaction",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 727
+    },
+    {
+      "id": "us-news/2027/jan/01/virginia-state-of-emergency-cyber-threats",
+      "title": "Virginia governor declares state of emergency to tackle cyber threats",
+      "url": "https://www.theguardian.com/us-news/2027/jan/01/virginia-state-of-emergency-cyber-threats",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 459
+    },
+    {
+      "id": "us-news/2027/jan/01/zohran-mamdani-first-year-mayor",
+      "title": "Mamdani’s first year: what the New York mayor delivered on – and where he stumbled",
+      "url": "https://www.theguardian.com/us-news/2027/jan/01/zohran-mamdani-first-year-mayor",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1547
+    },
+    {
+      "id": "world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends",
+      "title": "Ukrainians to enter new year with power outages and threat of attacks as ceasefire ends",
+      "url": "https://www.theguardian.com/world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 685
+    },
+    {
+      "id": "world/2027/jan/01/crans-montana-fire-anniversary-switzerland",
+      "title": "Crans-Montana bereaved have ‘right to justice’, says Swiss president on anniversary of fire",
+      "url": "https://www.theguardian.com/world/2027/jan/01/crans-montana-fire-anniversary-switzerland",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 916
+    },
+    {
+      "id": "world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+      "title": "DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups",
+      "url": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 411
+    },
+    {
+      "id": "world/2027/jan/01/friday-briefing-here-is-what-might-make-2027-a-year-to-remember",
+      "title": "Friday briefing: Here is what might make 2027 a year to remember",
+      "url": "https://www.theguardian.com/world/2027/jan/01/friday-briefing-here-is-what-might-make-2027-a-year-to-remember",
+      "date": "2027-01-01",
+      "topic": "sports",
+      "subtopic": "football",
+      "word_count": 1754
+    },
+    {
+      "id": "world/2027/jan/01/heavy-snow-hampers-rescue-efforts-after-deadly-kashmir-avalanche",
+      "title": "Heavy snow hampers rescue efforts after deadly Kashmir avalanche",
+      "url": "https://www.theguardian.com/world/2027/jan/01/heavy-snow-hampers-rescue-efforts-after-deadly-kashmir-avalanche",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 353
+    },
+    {
+      "id": "world/2027/jan/01/hong-kong-trade-unionist-lee-cheuk-yan-must-be-released",
+      "title": "Hong Kong trade unionist Lee Cheuk-yan must be released",
+      "url": "https://www.theguardian.com/world/2027/jan/01/hong-kong-trade-unionist-lee-cheuk-yan-must-be-released",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 288
+    },
+    {
+      "id": "world/2027/jan/01/israel-gaza-strikes-west-bank",
+      "title": "Israeli strikes in Gaza kill at least 20 Palestinians",
+      "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 966
+    },
+    {
+      "id": "world/2027/jan/01/its-history-repeating-donald-trump-is-not-the-first-us-president-to-want-to-control-cuba",
+      "title": "‘It’s history repeating’: Donald Trump is not the first US president to want to control Cuba",
+      "url": "https://www.theguardian.com/world/2027/jan/01/its-history-repeating-donald-trump-is-not-the-first-us-president-to-want-to-control-cuba",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1595
+    },
+    {
+      "id": "world/2027/jan/01/non-biological-mother-stripped-parental-rights-dangerous-precedent",
+      "title": "‘The gay family doesn’t matter’: how conception technicality stripped non-birth mother of her rights",
+      "url": "https://www.theguardian.com/world/2027/jan/01/non-biological-mother-stripped-parental-rights-dangerous-precedent",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1065
+    },
+    {
+      "id": "world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles",
+      "title": "Raúl Castro expresses confidence that Cubans can ‘overcome all obstacles’",
+      "url": "https://www.theguardian.com/world/2027/jan/01/raul-castro-confidence-cubans-overcome-obstacles",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 438
+    },
+    {
+      "id": "world/2027/jan/01/russia-dmitry-glukhovsky-registration-ukraine-war",
+      "title": "Love, death and money: exiled novelist explores impact of Ukraine war on Russian society ",
+      "url": "https://www.theguardian.com/world/2027/jan/01/russia-dmitry-glukhovsky-registration-ukraine-war",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 885
+    },
+    {
+      "id": "world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine",
+      "title": "Russia violated new year ceasefire killing six people, says Ukraine ",
+      "url": "https://www.theguardian.com/world/2027/jan/01/russia-violated-new-year-ceasefire-killing-six-people-says-ukraine",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 664
+    },
+    {
+      "id": "world/2027/jan/01/tan-qindong-death-chinese-doctor-outpouring-sadness-china",
+      "title": "Death of doctor jailed by China for criticising traditional medicine sparks grief and anger ",
+      "url": "https://www.theguardian.com/world/2027/jan/01/tan-qindong-death-chinese-doctor-outpouring-sadness-china",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 658
+    },
+    {
+      "id": "world/2027/jan/01/ukraine-war-briefing-russia-made-almost-no-battlefield-advances-in-2026-isw-analysis",
+      "title": "Ukraine war briefing: Russia made almost no battlefield advances in 2026, analysis shows",
+      "url": "https://www.theguardian.com/world/2027/jan/01/ukraine-war-briefing-russia-made-almost-no-battlefield-advances-in-2026-isw-analysis",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 625
+    },
+    {
+      "id": "world/2027/jan/01/venezuela-one-year-on-democracy-nicolas-maduro",
+      "title": "Venezuela one year on: hopes of a swift return to democracy after Maduro’s downfall remain unfulfilled",
+      "url": "https://www.theguardian.com/world/2027/jan/01/venezuela-one-year-on-democracy-nicolas-maduro",
+      "date": "2027-01-01",
+      "topic": "current_affairs",
+      "subtopic": "world",
+      "word_count": 1379
+    }
+  ]
+}

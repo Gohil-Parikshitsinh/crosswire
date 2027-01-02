@@ -23,7 +23,9 @@ from pathlib import Path
 from typing import Callable
 
 from engine.creator.creator import create_puzzle
+from engine.creator.errors import CreatorError
 from engine.creator.strategy import Strategy, load_strategy
+from engine.loop.creator_retry import CreatorRetriesExhausted, create_with_seed_retries
 from engine.loop.final import latest_strategy
 from engine.loop.metrics import compute_round_metrics
 from engine.news import corpus as corpus_mod
@@ -45,15 +47,44 @@ def eval_puzzle_id(version: str, creator_seed: int, news_date: date) -> str:
     return f"eval-{version}-s{creator_seed}-{news_date.isoformat()}"
 
 
+def eval_creator_seeds(seed: int) -> tuple[int, ...]:
+    """The creator seeds tried for eval seed `seed`, in order: the seed
+    itself, then two retry seeds that never coincide with another eval
+    seed's (so --seeds 2 can never turn seed 1 and seed 2 into the same
+    puzzle). Both strategies use the same sequence, keeping pairs fair."""
+    return (seed, 100 + seed, 200 + seed)
+
+
+class EvalCreatorFailed(Exception):
+    """create_puzzle failed with every creator seed for one (strategy, day)."""
+
+    def __init__(self, version: str, attempts: list[dict]):
+        self.version = version
+        self.attempts = attempts
+        super().__init__(f"{version}: creator failed with seeds {[a['seed'] for a in attempts]}")
+
+
 def _play_one(strategy: Strategy, news_date: date, puzzle_id: str, seed: int, eval_dir: Path = EVAL_DIR):
+    """Build (with the same creator-seed retries as train/final) and play one
+    eval puzzle. Returns (puzzle, metrics, validator_errors, creator_seed)."""
     client = GuardianClient()
     with client:
         corpus = corpus_mod.build_day(news_date, client, refresh=False)
 
-    puzzle, trace = create_puzzle(
-        corpus, strategy, llm=None, puzzle_id=puzzle_id, seed=seed,
-        traces_dir=eval_dir / "creator_traces",
-    )
+    def _create(creator_seed: int):
+        return create_puzzle(
+            corpus, strategy, llm=None, puzzle_id=puzzle_id, seed=creator_seed,
+            traces_dir=eval_dir / "creator_traces",
+        )
+
+    def _on_retry(creator_seed: int, exc: CreatorError) -> None:
+        print(f"{puzzle_id}: creator seed {creator_seed} failed ({exc}) -- retrying with the next seed")
+
+    try:
+        outcome = create_with_seed_retries(_create, eval_creator_seeds(seed), on_retry=_on_retry)
+    except CreatorRetriesExhausted as exc:
+        raise EvalCreatorFailed(strategy.version, exc.attempts) from exc
+    puzzle, trace = outcome.puzzle, outcome.trace
     results = play_all(
         puzzle, corpus, llm=None, seed=PLAYER_SEED, traces_dir=eval_dir / "player_traces" / puzzle_id
     )
@@ -69,7 +100,7 @@ def _play_one(strategy: Strategy, news_date: date, puzzle_id: str, seed: int, ev
         puzzle, trace.placed_words, closed_book_plays,
         target_composition=trace.target_composition, realized_composition=trace.realized_composition,
     )
-    return puzzle, metrics, errs
+    return puzzle, metrics, errs, outcome.creator_seed
 
 
 def _row_for(metrics, errs) -> dict:
@@ -95,6 +126,9 @@ def _sign_count(diffs: list[float]) -> dict[str, int]:
 
 
 def _summarize(rows: list[dict]) -> dict:
+    # A creator_failed pair has no E for one side: it is listed in the
+    # table but left out of every mean and sign count.
+    rows = [r for r in rows if r.get("E_diff") is not None]
     diffs = [r["E_diff"] for r in rows]
     return {
         "mean_E_v0": _mean([r["v0"]["E"] for r in rows]),
@@ -143,6 +177,12 @@ def render_table(summary: dict) -> str:
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for r in summary["rows"]:
+        if r.get("E_diff") is None:
+            lines.append(
+                f"| {r['news_date']} | {r['seed']} | creator_failed ({', '.join(r.get('creator_failed', []))}) "
+                f"| | | | | | |"
+            )
+            continue
         lines.append(
             f"| {r['news_date']} | {r['seed']} | {r['v0']['E']} | {r['latest']['E']} | {r['E_diff']:+d} | "
             f"{r['v0']['in_band']}/3 | {r['latest']['in_band']}/3 | {r['v0']['give_ups']} | {r['latest']['give_ups']} |"
@@ -169,6 +209,46 @@ def render_table(summary: dict) -> str:
         f"{', '.join(summary['missing']) or 'none'}.",
     ]
     return "\n".join(lines) + "\n"
+
+
+def _write_summary(rows: list[dict], latest_version: str, summary_path: Path, eval_dir: Path) -> dict:
+    rows = sorted(rows, key=lambda r: (r["news_date"], r["seed"]))
+    seed_list = sorted({r["seed"] for r in rows})
+    per_seed = []
+    for creator_seed in seed_list:
+        seed_rows = [r for r in rows if r["seed"] == creator_seed]
+        per_seed.append({
+            "seed": creator_seed,
+            "dates": [r["news_date"] for r in seed_rows],
+            **_summarize(seed_rows),
+            "rows": seed_rows,
+        })
+
+    covered = {(r["seed"], r["news_date"]) for r in rows}
+    missing = [
+        f"{d.isoformat()}/s{s}" for s in seed_list for d in HELDOUT_DATES if (s, d.isoformat()) not in covered
+    ]
+    overall = _summarize(rows)
+    summary = {
+        "latest_strategy_version": latest_version,
+        "seeds": seed_list,
+        "dates_covered": sorted({r["news_date"] for r in rows}),
+        "complete": not missing,
+        "missing": missing,
+        "creator_failed_pairs": [f"{r['news_date']}/s{r['seed']}" for r in rows if r.get("E_diff") is None],
+        "per_seed": per_seed,
+        "mean_over_seeds": {
+            "mean_E_v0": _mean([s["mean_E_v0"] for s in per_seed]),
+            "mean_E_latest": _mean([s["mean_E_latest"] for s in per_seed]),
+            "mean_E_diff": _mean([s["mean_E_diff"] for s in per_seed]),
+        },
+        "rows": rows,
+        "mean_E_diff": overall["mean_E_diff"],
+        "sign_count": overall["sign_count"],
+    }
+    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    (eval_dir / "eval_table.md").write_text(render_table(summary), encoding="utf-8")
+    return summary
 
 
 def run_eval(
@@ -200,59 +280,41 @@ def run_eval(
     summary_path = eval_dir / "eval_summary.json"
     existing_rows = _load_existing_rows(summary_path, latest.version)
 
-    new_rows: list[dict] = []
+    rows = list(existing_rows)
+    summary: dict = {}
     for creator_seed in range(1, seeds + 1):
         for news_date in run_dates:
             v0_id = eval_puzzle_id(strategy_v0.version, creator_seed, news_date)
             latest_id = eval_puzzle_id(latest.version, creator_seed, news_date)
-            _puzzle_v0, metrics_v0, errs_v0 = play_one(strategy_v0, news_date, v0_id, creator_seed, eval_dir)
-            _puzzle_latest, metrics_latest, errs_latest = play_one(latest, news_date, latest_id, creator_seed, eval_dir)
-            new_rows.append({
+            row: dict = {
                 "seed": creator_seed,
                 "news_date": news_date.isoformat(),
                 "v0_puzzle_id": v0_id,
                 "latest_puzzle_id": latest_id,
-                "v0": _row_for(metrics_v0, errs_v0),
-                "latest": _row_for(metrics_latest, errs_latest),
-                "E_diff": metrics_latest.band_error_sum - metrics_v0.band_error_sum,
-            })
-
-    replaced = {(r["seed"], r["news_date"]) for r in new_rows}
-    rows = [r for r in existing_rows if (r["seed"], r["news_date"]) not in replaced] + new_rows
-    rows.sort(key=lambda r: (r["news_date"], r["seed"]))
-
-    seed_list = sorted({r["seed"] for r in rows})
-    per_seed = []
-    for creator_seed in seed_list:
-        seed_rows = [r for r in rows if r["seed"] == creator_seed]
-        per_seed.append({
-            "seed": creator_seed,
-            "dates": [r["news_date"] for r in seed_rows],
-            **_summarize(seed_rows),
-            "rows": seed_rows,
-        })
-
-    covered = {(r["seed"], r["news_date"]) for r in rows}
-    missing = [
-        f"{d.isoformat()}/s{s}" for s in seed_list for d in HELDOUT_DATES if (s, d.isoformat()) not in covered
-    ]
-    overall = _summarize(rows)
-    summary = {
-        "latest_strategy_version": latest.version,
-        "seeds": seed_list,
-        "dates_covered": sorted({r["news_date"] for r in rows}),
-        "complete": not missing,
-        "missing": missing,
-        "per_seed": per_seed,
-        "mean_over_seeds": {
-            "mean_E_v0": _mean([s["mean_E_v0"] for s in per_seed]),
-            "mean_E_latest": _mean([s["mean_E_latest"] for s in per_seed]),
-            "mean_E_diff": _mean([s["mean_E_diff"] for s in per_seed]),
-        },
-        "rows": rows,
-        "mean_E_diff": overall["mean_E_diff"],
-        "sign_count": overall["sign_count"],
-    }
-    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
-    (eval_dir / "eval_table.md").write_text(render_table(summary), encoding="utf-8")
+            }
+            sides: dict[str, tuple] = {}
+            failed: list[str] = []
+            for side, strategy, puzzle_id in (("v0", strategy_v0, v0_id), ("latest", latest, latest_id)):
+                try:
+                    result = play_one(strategy, news_date, puzzle_id, creator_seed, eval_dir)
+                except EvalCreatorFailed as exc:
+                    failed.append(strategy.version)
+                    row[f"{side}_creator_attempts"] = exc.attempts
+                    continue
+                _puzzle, metrics, errs = result[:3]
+                sides[side] = (metrics, errs)
+                if len(result) > 3:
+                    row[f"{side}_creator_seed"] = result[3]
+            if failed:
+                row.update({"v0": None, "latest": None, "E_diff": None, "creator_failed": failed})
+                for side, (metrics, errs) in sides.items():
+                    row[side] = _row_for(metrics, errs)
+            else:
+                row["v0"] = _row_for(*sides["v0"])
+                row["latest"] = _row_for(*sides["latest"])
+                row["E_diff"] = sides["latest"][0].band_error_sum - sides["v0"][0].band_error_sum
+            rows = [r for r in rows if (r["seed"], r["news_date"]) != (creator_seed, news_date.isoformat())]
+            rows.append(row)
+            # Saved after every pair, so a quota stop mid-eval keeps what's done.
+            summary = _write_summary(rows, latest.version, summary_path, eval_dir)
     return summary

@@ -1,0 +1,327 @@
+{
+  "puzzle_id": "final-2",
+  "strategy_version": "v5",
+  "news_date": "2027-01-01",
+  "candidates_extracted": 20,
+  "candidates_accepted": 9,
+  "rejections": [
+    {
+      "answer": "KIOSK",
+      "article_id": "culture/2027/jan/01/the-musicians-you-need-to-know-in-2027-leeds-tronica-duo-kiosk-dance-with-the-ghosts-of-cabaret-voltaire",
+      "evidence_quote": "Leeds-tronica duo Kiosk dance with the ghosts of Cabaret Voltaire",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "ALPHA",
+      "article_id": "education/2027/jan/01/us-alpha-school-group-ai-london",
+      "evidence_quote": "US private school group that replaces teachers with motivational “guides” and boasts of educating children at double speed using AI-powered apps",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "BRUNHILD",
+      "article_id": "politics/2026/dec/31/cost-of-living-plans-2027-andy-burnham-new-year-message",
+      "evidence_quote": "prime minister Andy Burnham",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "SUNSHINE",
+      "article_id": "business/2027/jan/01/sunshine-saturday-britons-holiday-plans-iran-war-ai-prices",
+      "evidence_quote": "travel industry gears up for “Sunshine Saturday”, one of the busiest days of the year for booking trips",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "MAMDI",
+      "article_id": "us-news/2027/jan/01/zohran-mamdani-first-year-mayor",
+      "evidence_quote": "Zohran Mamdani has been mayor of New York City for just one year.",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "CRAIL",
+      "article_id": "environment/2027/jan/01/country-diary-the-flight-of-the-fulmar-is-an-antidote-to-the-gloom",
+      "evidence_quote": "the tide was out at this old fishing port... Crail",
+      "reason": "quote_not_verbatim"
+    },
+    {
+      "answer": "GUREZ",
+      "article_id": "world/2027/jan/01/heavy-snow-hampers-rescue-efforts-after-deadly-kashmir-avalanche",
+      "evidence_quote": "Gurez valley of Indian-administered Kashmir",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "EBOOK",
+      "article_id": "books/2027/jan/01/alice-winn-bridget-joness-diary-is-still-one-of-the-funniest-books-ive-ever-read",
+      "evidence_quote": "Bridget Jones’s Diary",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "CLIFTON",
+      "article_id": "uk-news/2027/jan/01/storm-eric-ushers-in-uk-new-year-with-snow-ice-and-wind-warnings",
+      "evidence_quote": "The Cotswolds and parts of south Wales recorded the most snow",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "CLARK",
+      "article_id": "business/2027/jan/01/city-of-london-wall-street-analysts-predictions-2027-markets-global-economy",
+      "evidence_quote": "Ben May, the head of global macro at Oxford Economics",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "STORM",
+      "article_id": "world/2027/jan/01/heavy-snow-hampers-rescue-efforts-after-deadly-kashmir-avalanche",
+      "evidence_quote": "California is being battered by a powerful storm",
+      "reason": "duplicate_answer"
+    },
+    {
+      "answer": "Syz",
+      "article_id": "business/2027/jan/01/city-of-london-wall-street-analysts-predictions-2027-markets-global-economy",
+      "evidence_quote": "Charles-Henry Monchau, the chief investment officer of Syz Group",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "UBS",
+      "article_id": "business/2027/jan/01/city-of-london-wall-street-analysts-predictions-2027-markets-global-economy",
+      "evidence_quote": "UBS’s base case is for growth to remain solid in 2027",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "E3G",
+      "article_id": "environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports",
+      "evidence_quote": "Ellie Belton, the programme lead at the E3G climate thinktank",
+      "reason": "length_out_of_bounds"
+    },
+    {
+      "answer": "Baleba",
+      "article_id": "football/2027/jan/01/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+      "evidence_quote": "Injured Mount (foot, 16 Jan), Ugarte (knee, unknown), Yoro (thigh, 16 Jan), Baleba (thigh, 1 Feb)",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "Zirkzee",
+      "article_id": "football/2027/jan/01/premier-league-team-news-predicted-lineups-for-the-weekend-action",
+      "evidence_quote": "Manchester Utd Subs from Darlow, Heaton, Dalot, Munro, Amass, Heaven, T Fletcher, J Fletcher, Lacey, Zirkzee",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "Boonie",
+      "article_id": "lifeandstyle/2027/jan/01/new-year-london-message-of-togetherness-david-attenborough-pope-leo-uae-fireworks",
+      "evidence_quote": "The display featured the music of the late singer Bonnie",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "Sohkiev",
+      "article_id": "tv-and-radio/2027/jan/01/new-years-day-tv-suranne-jones-returns-as-vengeful-doctor-foster-and-shes-getting-married",
+      "evidence_quote": "this year will see Russian conductor Tugan Sokhiev preside",
+      "reason": "answer_not_in_quote"
+    },
+    {
+      "answer": "Petroc",
+      "article_id": "tv-and-radio/2027/jan/01/new-years-day-tv-suranne-jones-returns-as-vengeful-doctor-foster-and-shes-getting-married",
+      "evidence_quote": "Petroc Trelawny presents this prestigious concert",
+      "reason": "article_already_used"
+    },
+    {
+      "answer": "Bratton",
+      "article_id": "tv-and-radio/2027/jan/01/the-seven-best-films-to-watch-on-tv-this-week",
+      "evidence_quote": "this visceral fact-based thriller from Elegance Bratton",
+      "reason": "unpleasant_source"
+    },
+    {
+      "answer": "Usyk",
+      "article_id": "sport/2027/jan/01/27-for-2027-unmissable-sporting-events-over-the-next-12-months",
+      "evidence_quote": "after Oleksandr Usyk",
+      "reason": "article_already_used"
+    }
+  ],
+  "selection_rung": "targeted_extraction",
+  "target_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "realized_composition": {
+    "headline": 5,
+    "body_sports": 1,
+    "body_entertainment": 1,
+    "body_current_affairs": 1,
+    "stretch": 0
+  },
+  "composition_bounds": {
+    "headline": [
+      3,
+      5
+    ],
+    "body_sports": [
+      1,
+      8
+    ],
+    "body_entertainment": [
+      1,
+      8
+    ],
+    "body_current_affairs": [
+      1,
+      8
+    ],
+    "stretch": [
+      0,
+      1
+    ]
+  },
+  "floor_relaxed": [],
+  "placed_words": [
+    {
+      "id": "1A",
+      "answer": "STORM",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "2D",
+      "answer": "OXFORD",
+      "group": "body_current_affairs",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "3D",
+      "answer": "GUCCI",
+      "group": "headline",
+      "topic": "other"
+    },
+    {
+      "id": "4A",
+      "answer": "FULMAR",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "5D",
+      "answer": "REFORM",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "6A",
+      "answer": "CARBON",
+      "group": "headline",
+      "topic": "current_affairs"
+    },
+    {
+      "id": "7D",
+      "answer": "NOVAK",
+      "group": "body_sports",
+      "topic": "sports"
+    },
+    {
+      "id": "8A",
+      "answer": "SAKU",
+      "group": "body_entertainment",
+      "topic": "entertainment"
+    }
+  ],
+  "judge_results": {
+    "1A": {
+      "word_id": "1A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "2D": {
+      "word_id": "2D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "3D": {
+      "word_id": "3D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "4A": {
+      "word_id": "4A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "5D": {
+      "word_id": "5D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "6A": {
+      "word_id": "6A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "7D": {
+      "word_id": "7D",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    },
+    "8A": {
+      "word_id": "8A",
+      "supported": true,
+      "unique_fit": true,
+      "leaks_answer": false,
+      "breakfast_ok": true,
+      "news_specific": true,
+      "all_claims_supported": true,
+      "solvable_from_title": true,
+      "fairness": 5,
+      "passed": true
+    }
+  },
+  "excluded_after_judge": [],
+  "llm_calls": {
+    "creator_bulk": 3,
+    "creator_polish": 1,
+    "judge": 1
+  }
+}

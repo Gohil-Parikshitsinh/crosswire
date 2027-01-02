@@ -187,3 +187,91 @@ def test_eval_still_refuses_a_day_whose_ist_day_has_not_ended(tmp_path, monkeypa
     summary = eval_mod.run_eval(strategy_dir=strategy_dir, eval_dir=tmp_path / "eval",
                                 play_one=FakePlayOne(), dates=list(HELDOUT_DATES[:2]))
     assert summary["dates_covered"] == [d.isoformat() for d in HELDOUT_DATES[:2]]
+
+
+# --- creator retries, failed pairs, incremental save --------------------------
+
+
+def test_eval_retry_seeds_never_coincide_across_eval_seeds():
+    seqs = [eval_mod.eval_creator_seeds(s) for s in range(1, 6)]
+    assert seqs[0] == (1, 101, 201)
+    flat = [x for seq in seqs for x in seq]
+    assert len(flat) == len(set(flat))
+
+
+def test_play_one_retries_creator_seeds_like_final(tmp_path, monkeypatch):
+    from engine.creator.errors import CreatorError
+
+    tried = []
+
+    class _Client:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def create_puzzle(corpus, strategy, llm, puzzle_id, seed, traces_dir):
+        tried.append(seed)
+        if seed == 1:
+            raise CreatorError("no grid within the bounds")
+        trace = SimpleNamespace(placed_words=[], target_composition={}, realized_composition={})
+        return SimpleNamespace(plays=[], model_dump_json=lambda: "{}"), trace
+
+    monkeypatch.setattr(eval_mod, "GuardianClient", _Client)
+    monkeypatch.setattr(eval_mod.corpus_mod, "build_day", lambda *a, **k: SimpleNamespace())
+    monkeypatch.setattr(eval_mod, "create_puzzle", create_puzzle)
+    monkeypatch.setattr(eval_mod, "play_all", lambda *a, **k: [])
+    monkeypatch.setattr(eval_mod, "check", lambda puzzle: [])
+    monkeypatch.setattr(eval_mod, "compute_round_metrics", lambda *a, **k: _metrics(2))
+
+    strategy = json.loads(V0_PATH.read_text(encoding="utf-8"))
+    from engine.creator.strategy import Strategy
+
+    _p, metrics, errs, creator_seed = eval_mod._play_one(
+        Strategy.model_validate(strategy), HELDOUT_DATES[0], "eval-v0-s1-x", 1, tmp_path
+    )
+    assert tried == [1, 101]
+    assert creator_seed == 101
+    assert metrics.band_error_sum == 2
+
+
+class FailingPlayOne(FakePlayOne):
+    """v3 cannot build a puzzle on the first held-out day (any seed)."""
+
+    def __call__(self, strategy, news_date, puzzle_id, seed, eval_dir):
+        if strategy.version == "v3" and news_date == HELDOUT_DATES[0]:
+            self.calls.append((strategy.version, news_date.isoformat(), seed, puzzle_id))
+            raise eval_mod.EvalCreatorFailed("v3", [{"seed": s, "error": "no grid"} for s in (1, 101, 201)])
+        return super().__call__(strategy, news_date, puzzle_id, seed, eval_dir)
+
+
+def test_creator_failed_pair_is_recorded_excluded_from_means_and_the_run_continues(tmp_path):
+    summary = eval_mod.run_eval(
+        allow_not_ended=True, strategy_dir=_strategy_dir(tmp_path), eval_dir=tmp_path / "eval",
+        play_one=FailingPlayOne(), dates=list(HELDOUT_DATES[:2]),
+    )
+    failed_row, ok_row = summary["rows"]
+    assert failed_row["E_diff"] is None and failed_row["creator_failed"] == ["v3"]
+    assert failed_row["v0"]["E"] == 4  # the side that did build is kept
+    assert ok_row["E_diff"] == -2
+    assert summary["creator_failed_pairs"] == [f"{HELDOUT_DATES[0].isoformat()}/s1"]
+    assert summary["mean_E_diff"] == -2  # only the complete pair counts
+    assert "creator_failed (v3)" in (tmp_path / "eval" / "eval_table.md").read_text(encoding="utf-8")
+
+
+class QuotaStopPlayOne(FakePlayOne):
+    def __call__(self, strategy, news_date, puzzle_id, seed, eval_dir):
+        if news_date == HELDOUT_DATES[1]:
+            raise RuntimeError("quota exhausted")
+        return super().__call__(strategy, news_date, puzzle_id, seed, eval_dir)
+
+
+def test_rows_are_saved_after_every_pair(tmp_path):
+    with pytest.raises(RuntimeError):
+        eval_mod.run_eval(
+            allow_not_ended=True, strategy_dir=_strategy_dir(tmp_path), eval_dir=tmp_path / "eval",
+            play_one=QuotaStopPlayOne(), dates=list(HELDOUT_DATES[:2]),
+        )
+    saved = json.loads((tmp_path / "eval" / "eval_summary.json").read_text(encoding="utf-8"))
+    assert [r["news_date"] for r in saved["rows"]] == [HELDOUT_DATES[0].isoformat()]

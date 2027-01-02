@@ -1,0 +1,149 @@
+{
+  "persona": "sports_fan",
+  "puzzle_id": "final-1",
+  "closed_book": false,
+  "prompt_version": "52c89ebbe3d5",
+  "context_sha256": "37f9ad7773bd8bd10bda795677874d3f1a1b7f1c3898434b9974316b9ae9edbb",
+  "context_token_estimate": 17154,
+  "visible_body_words": 250,
+  "triage_scores": {
+    "1A": 0,
+    "1D": 0,
+    "2D": 0,
+    "3A": 0,
+    "4D": 0,
+    "5A": 0,
+    "6A": 0,
+    "7A": 0
+  },
+  "order": [
+    "1D",
+    "1A",
+    "3A",
+    "5A",
+    "2D",
+    "4D",
+    "6A",
+    "7A"
+  ],
+  "attempts": [
+    {
+      "word": "1D",
+      "clue": "Title-chasing club passing on WSL2 promotion",
+      "pattern": "Length 5. Pattern: _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "Stoke",
+          "evidence_quote": "Title-chasing Stoke City rule out promotion to WSL2 under billionaire owner",
+          "normalized": "STOKE"
+        }
+      ],
+      "rejections": [],
+      "guess": "STOKE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "1A",
+      "clue": "Swiss firm representing global generic medicine makers",
+      "pattern": "Length 6. Pattern: S _ _ _ _ _ . Known: letter 1 = S",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "3A",
+      "clue": "Tech giant behind a billion-dollar AI consent error",
+      "pattern": "Length 6. Pattern: _ O _ _ _ _ . Known: letter 2 = O",
+      "candidates_tried": [
+        {
+          "answer": "GOOGLE",
+          "evidence_quote": "Google treated consent as a ‘speed bump’ in the AI race – a $1bn miscalculation",
+          "normalized": "GOOGLE"
+        }
+      ],
+      "rejections": [],
+      "guess": "GOOGLE",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "5A",
+      "clue": "Title of the 1993 Philip Glass recording to clear your evening for",
+      "pattern": "Length 8. Pattern: E _ _ _ _ _ _ _ . Known: letter 1 = E",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 1,
+      "llm_error": false
+    },
+    {
+      "word": "2D",
+      "clue": "Google AI assistant whose slow growth caused executive worry",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [],
+      "rejections": [],
+      "guess": "",
+      "correct": false,
+      "streak_after": 2,
+      "llm_error": false
+    },
+    {
+      "word": "4D",
+      "clue": "City whose central neighbourhood was built on a river island",
+      "pattern": "Length 6. Pattern: _ _ _ _ _ _ . Known: none",
+      "candidates_tried": [
+        {
+          "answer": "BERLIN",
+          "evidence_quote": "Berlin’s low-key river island: a tour of Moabit, the central neighbourhood surrounded by water",
+          "normalized": "BERLIN"
+        }
+      ],
+      "rejections": [],
+      "guess": "BERLIN",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "6A",
+      "clue": "Aggressive English cricket style blamed for recent losses",
+      "pattern": "Length 7. Pattern: _ _ _ _ _ L _ . Known: letter 6 = L",
+      "candidates_tried": [
+        {
+          "answer": "BAZBALL",
+          "evidence_quote": "England, meanwhile, regressed to the worst excesses of Bazball.",
+          "normalized": "BAZBALL"
+        }
+      ],
+      "rejections": [],
+      "guess": "BAZBALL",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    },
+    {
+      "word": "7A",
+      "clue": "Scottish New Year celebration facing a snowy forecast",
+      "pattern": "Length 8. Pattern: _ _ _ _ _ N _ _ . Known: letter 6 = N",
+      "candidates_tried": [
+        {
+          "answer": "HOGMANAY",
+          "evidence_quote": "Hogmanay set for snow as Met Office issues yellow weather warning across Scotland",
+          "normalized": "HOGMANAY"
+        }
+      ],
+      "rejections": [],
+      "guess": "HOGMANAY",
+      "correct": true,
+      "streak_after": 0,
+      "llm_error": false
+    }
+  ]
+}
